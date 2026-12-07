@@ -1,279 +1,332 @@
-# **Testing – Complete Interview Questions & Answers**
+# SUBJECT 1 — TESTING
+## Complete Interview Questions and Answers
 
-# **Section 1 – Testing Fundamentals**
+---
 
-### **Q1. What is software testing, and why is testing important?**
+# SECTION 1 — TESTING FUNDAMENTALS
+
+## Q1. What is Software Testing, and why is it important?
 
 **Answer:**
 
-Software testing is the process of verifying whether a software product or application is working according to the expected behaviour or not.
+Software testing is the process of verifying and validating whether a software application or product works according to the specified requirements and expected behaviour.
 
-Developers develop the product, and testers or QA engineers test the product to identify defects and verify its functionality.
+The main objective of testing is to identify defects, verify functionality and ensure that the product meets quality expectations before it is released to customers.
 
 **Why is testing important?**
 
-1. Testing helps improve the quality of the product.
-2. It helps identify defects before releasing the product to customers.
-3. It reduces the chances of customers facing issues after release.
-4. It helps improve customer satisfaction.
-5. It improves the overall quality and reputation of the company.
+1. It helps identify defects before product release.
+2. It improves product quality and reliability.
+3. It reduces the risk of failures in production.
+4. It ensures that the product meets customer requirements.
+5. It improves customer satisfaction.
 
-If we release a product without proper testing, there are high chances that customers may experience issues or bugs.
+**Practical example:**
 
-### **Q2. What are the different ways of testing? Explain manual testing and automation testing with advantages and disadvantages.**
+Suppose a company develops a storage management application that supports RAID creation.
 
-**Answer:**
+As a tester, I verify whether:
 
-There are two main ways of testing:
+- RAID 0, RAID 1 and RAID 5 configurations can be created successfully.
+- Invalid RAID configurations are rejected.
+- RAID status is displayed correctly.
+- Data remains accessible under supported operating conditions.
 
-1. Manual Testing.
-2. Automation Testing.
+This ensures that the product works according to its requirements.
 
-**1. Manual Testing:**
+**Likely follow-up: What is the difference between Verification and Validation?**
 
-Manual testing is the process of verifying a software product manually to check whether it is working according to the expected behaviour.
+- Verification checks whether we are building the product correctly according to specifications.
+- Validation checks whether we are building the right product that satisfies user requirements.
 
-In manual testing, testers execute test cases without depending on automation scripts or tools.
+---
 
-*Advantages:*
-
-- Easy to perform testing without writing scripts.
-- Useful for manual interaction and exploratory testing.
-- Helps testers understand the product functionality.
-
-*Disadvantages:*
-
-- It takes more time.
-- It is less efficient for repetitive execution.
-- It is not suitable for long-term repetitive test cases.
-
-**2. Automation Testing:**
-
-Automation testing is the process of verifying a software product using scripts or tools to check whether it is working according to the expected behaviour.
-
-In automation testing, test cases are executed with the help of automation scripts or tools.
-
-*Advantages:*
-
-- More efficient.
-- Saves execution time.
-- Reduces manual interaction.
-- Useful for repetitive test execution.
-- Helps execute regression test cases repeatedly.
-
-*Disadvantages:*
-
-- 100% test coverage cannot be achieved through automation alone.
-- Implementation cost can be high.
-- Automation scripts require development and maintenance.
-
-### **Q3. When should we choose manual testing and when should we choose automation testing?**
+## Q2. How is Software Testing performed? Explain the general testing process.
 
 **Answer:**
 
-We choose manual testing or automation testing depending on the type of test case and testing requirements.
+Software testing is performed through a systematic process.
 
-**Manual Testing:**
+The general testing process includes:
 
-We use manual testing when:
-
-1. We need to understand new product functionality.
-2. We need exploratory testing.
-3. We need to verify manual interactions.
-4. The test case requires human observation and judgement.
-5. The test cases are executed occasionally.
-
-**Automation Testing:**
-
-We use automation testing when:
-
-1. Test cases need to be executed repeatedly.
-2. We perform regression testing frequently.
-3. Test cases are time-consuming.
-4. We need repeatable test execution.
-5. We need to reduce manual execution effort.
+1. **Understand Requirements:** Study the customer requirements and understand the expected functionality.
+2. **Test Planning:** Decide what needs to be tested, testing scope, resources and schedule.
+3. **Test Case Design:** Prepare test scenarios, test cases and test data.
+4. **Test Environment Setup:** Prepare the required hardware, software and configurations.
+5. **Test Execution:** Execute the test cases and observe the actual behaviour.
+6. **Result Comparison:** Compare actual behaviour with expected behaviour.
+7. **Defect Reporting:** Investigate failures and raise bugs when product defects are identified.
+8. **Retesting and Regression:** Verify defect fixes and check whether existing functionality is affected.
+9. **Test Reporting:** Prepare the execution summary and report testing status.
 
 **Example:**
 
-Suppose we have 1,000 test cases.
+For RAID functionality testing:
 
-We may execute some important test cases manually during initial testing and automate stable, frequently repeated test cases for regression testing.
+- Understand the RAID requirements.
+- Prepare RAID creation and failure test cases.
+- Configure the test server and RAID controller.
+- Create RAID configurations.
+- Verify RAID status and data accessibility.
+- Report any unexpected behaviour.
 
-### **Q4. What are the different methods of testing? Explain White Box, Black Box and Grey Box testing.**
+---
 
-**Answer:**
-
-There are three main testing methods:
-
-1. White Box Testing.
-2. Black Box Testing.
-3. Grey Box Testing.
-
-**1. White Box Testing:**
-
-White Box Testing is a testing method used to identify issues in the software source code.
-
-Testers need knowledge of the developer's code.
-
-*Advantages:*
-
-- Helps identify issues in the source code.
-- Helps optimize developer code.
-
-*Disadvantages:*
-
-- Requires skilled engineers.
-- Implementation cost can be high.
-
-**2. Black Box Testing:**
-
-Black Box Testing is a testing method used to identify issues in software functionality without requiring knowledge of the internal source code.
-
-Testers verify the product functionality using inputs and expected outputs.
-
-*Advantages:*
-
-- Testers do not need knowledge of developer code.
-- Useful for validating product functionality.
-
-*Disadvantages:*
-
-- Some internal code-related issues may not be identified.
-- Inefficient testing may occur without proper test coverage.
-
-**3. Grey Box Testing:**
-
-Grey Box Testing combines the benefits of White Box and Black Box testing.
-
-Testers have knowledge of both the product functionality and some internal implementation details.
-
-*Advantages:*
-
-- Combines the benefits of both testing methods.
-- Helps improve testing coverage.
-
-*Disadvantages:*
-
-- Requires skilled engineers.
-- It may take more time to complete.
-
-### **Q5. What is the difference between Functional Testing and Non-Functional Testing?**
+## Q3. What is Manual Testing? Explain its advantages and disadvantages.
 
 **Answer:**
 
-**Functional Testing:**
+Manual testing is the process of testing a software application manually without using automation scripts to execute the test cases.
 
-Functional testing verifies whether the product or software is working according to the functional requirements.
+In manual testing, testers understand the requirements, prepare test cases, execute them step by step and compare actual results with expected results.
 
-It checks what the system is supposed to do.
+**Advantages:**
 
-Examples:
+1. No automation scripting is required for execution.
+2. Useful for exploratory testing.
+3. Helps understand newly developed functionality.
+4. Suitable for testing user interactions and visual behaviour.
+5. Test cases can be modified easily during execution.
 
-- Functional Verification Testing.
-- Unit Testing.
-- Smoke Testing.
-- Regression Testing.
-- Retesting.
-- Integration Testing.
-- System Testing.
+**Disadvantages:**
 
-**Non-Functional Testing:**
+1. Execution takes more time.
+2. Repetitive execution requires more manual effort.
+3. Human errors may occur.
+4. Not efficient for large regression suites.
+5. Repeated execution across multiple configurations can be time-consuming.
 
-Non-functional testing verifies how the product or software behaves under different conditions.
+**Practical example:**
 
-It checks aspects that are not directly covered by functional testing.
+Suppose a new RAID configuration feature is introduced.
 
-Examples:
+Initially, I manually explore the feature, create different RAID configurations, verify the interface and check error messages.
 
-- Performance Testing.
-- Load Testing.
-- Stress Testing.
-- Security Testing.
-- Scalability Testing.
+This helps me understand the feature before deciding which test cases should be automated.
 
-| Functional Testing               | Non-Functional Testing                              |
-| -------------------------------- | --------------------------------------------------- |
-| Verifies functionality           | Verifies product behaviour and quality attributes   |
-| Checks expected functionality    | Checks performance and other non-functional aspects |
-| Based on functional requirements | Based on non-functional requirements                |
-| Example: RAID creation           | Example: RAID performance under workload            |
+---
 
-# **Section 2 – SDLC, STLC and Testing Types**
+## Q4. What is Automation Testing? Explain its advantages and disadvantages.
 
-### **Q6. What is SDLC? Explain all stages of the Software Development Life Cycle.**
+**Answer:**
+
+Automation testing is the process of executing test cases using automation scripts and tools instead of performing every testing step manually.
+
+We write automation scripts to perform predefined operations, validate actual results against expected results and generate execution reports.
+
+**Advantages:**
+
+1. Reduces repetitive manual effort.
+2. Saves execution time.
+3. Improves repeatability and consistency.
+4. Useful for regression testing.
+5. Helps execute a large number of test cases.
+6. Test execution can be integrated into CI/CD pipelines.
+
+**Disadvantages:**
+
+1. Initial development cost can be high.
+2. Automation scripts require maintenance.
+3. Scripts may fail when application functionality or interfaces change.
+4. Not every test case can be automated effectively.
+5. Human observation and exploratory testing are still necessary.
+
+**Practical example:**
+
+Suppose we have 500 RAID regression test cases.
+
+Instead of manually executing all 500 test cases for every new firmware build, we can develop automation scripts to configure RAID, execute operations, verify results and generate reports.
+
+---
+
+## Q5. What is the difference between Manual Testing and Automation Testing? When do you choose each?
+
+**Answer:**
+
+| Manual Testing | Automation Testing |
+|---|---|
+| Test cases are executed manually | Test cases are executed using scripts and tools |
+| No automation scripting is required for manual execution | Requires automation scripts |
+| Suitable for exploratory testing | Suitable for repetitive testing |
+| Generally takes more execution time | Generally faster for repeated execution |
+| Human effort is required for each execution | Scripts can execute repeatedly |
+| Useful for visual and user interaction checks | Useful for regression and repetitive validation |
+| Less initial automation setup cost | Requires initial development and setup effort |
+
+**When do we choose Manual Testing?**
+
+- When testing newly introduced functionality.
+- When performing exploratory testing.
+- When human observation and judgement are necessary.
+- When test cases are executed occasionally.
+- When functionality is still changing frequently.
+
+**When do we choose Automation Testing?**
+
+- When test cases need repeated execution.
+- When regression testing is performed frequently.
+- When many test cases must be executed.
+- When consistent and repeatable execution is required.
+- When the functionality is stable enough for automation.
+
+**Example:**
+
+For a new firmware feature, I initially perform manual testing to understand its behaviour.
+
+After successful validation, I automate stable regression scenarios such as RAID creation, drive detection and basic read/write verification.
+
+---
+
+## Q6. Explain White Box, Black Box and Grey Box Testing.
+
+**Answer:**
+
+These are three testing approaches based on how much knowledge the tester has about the internal implementation of the application.
+
+### 1. White Box Testing
+
+White Box Testing is a testing approach in which the internal source code, logic and implementation are examined.
+
+The tester needs knowledge of the internal code.
+
+It helps identify:
+
+- Logic errors.
+- Incorrect conditions.
+- Code-level defects.
+- Issues in internal program flow.
+
+### 2. Black Box Testing
+
+Black Box Testing is a testing approach in which we verify the functionality of an application without requiring knowledge of its internal source code.
+
+We provide inputs and verify outputs against expected behaviour.
+
+It helps identify:
+
+- Functional defects.
+- Incorrect output.
+- Invalid input handling issues.
+- Missing functionality.
+
+### 3. Grey Box Testing
+
+Grey Box Testing combines the approaches of White Box and Black Box testing.
+
+The tester has partial knowledge of the internal implementation along with knowledge of the external functionality.
+
+It helps validate functionality while considering selected internal system details.
+
+**Practical example using a RAID application:**
+
+| Testing approach | Example |
+|---|---|
+| White Box | Examining internal RAID configuration code and logic |
+| Black Box | Selecting drives and verifying whether RAID creation succeeds |
+| Grey Box | Testing RAID creation while using knowledge of controller configuration and internal logs |
+
+**Difference:**
+
+| Factor | White Box | Black Box | Grey Box |
+|---|---|---|---|
+| Internal code knowledge | Required | Not required | Partial |
+| Focus | Internal logic | External functionality | Both |
+| Testing approach | Code-oriented | Requirement-oriented | Combination |
+| Main objective | Identify code-level defects | Identify functional defects | Identify functional and selected internal issues |
+
+---
+
+# SECTION 2 — SDLC AND STLC
+
+## Q7. What is SDLC? Explain all seven stages of the Software Development Life Cycle.
 
 **Answer:**
 
 SDLC stands for Software Development Life Cycle.
 
-It is the complete process followed to develop and maintain a software product.
+It is the complete process followed by an organization to develop, release and maintain a software product.
 
-According to my notes, SDLC contains seven stages.
+According to our class notes, SDLC contains seven stages.
 
-**1. Idea:**
+### 1. Idea
 
-Every software product or application starts with an idea.
+Every software product starts with an idea or requirement.
 
-The requirement or idea is identified and approved.
+The requirement is identified, analysed and approved.
 
-**2. Design:**
+### 2. Design
 
-Once the idea is approved, architects design the product.
+After the idea is approved, architects and designers prepare the product architecture and design.
 
-**3. Coding:**
+### 3. Coding
 
 Developers implement the design by writing the required code.
 
-**4. Testing:**
+### 4. Testing
 
-Testers perform testing to verify that the product is working correctly and identify defects.
+Testers verify the developed product against requirements and identify defects.
 
-**5. Release:**
+### 5. Release
 
-After testing is completed, the product is released to the market.
+After the product is sufficiently tested and approved, it is released to customers.
 
-**6. Support:**
+### 6. Support
 
-After release, the support team helps customers resolve issues.
+After release, the support team helps customers resolve product-related issues.
 
-**7. End of Life (EOL):**
+### 7. End of Life (EOL)
 
-After a certain period, the product reaches the end of its life, and further support may no longer be provided.
+After a certain period, the product reaches the end of its life, and further development or support may no longer be provided.
 
-The SDLC flow is:
-```
+**SDLC flow:**
 
-Idea\
-|\
-Design\
-|\
-Coding\
-|\
-Testing\
-|\
-Release\
-|\
-Support\
-|\
+```text
+Idea
+  |
+Design
+  |
+Coding
+  |
+Testing
+  |
+Release
+  |
+Support
+  |
 End of Life
-
 ```
 
-### **Q7. What is STLC? Explain all stages of the Software Testing Life Cycle.**
+**What is the tester's responsibility in SDLC?**
+
+The tester participates mainly in requirement understanding, test planning, test design, test execution, defect reporting, release validation and post-release issue investigation.
+
+Testing should not be considered an activity that starts only after coding. Testers can contribute from the requirement and design stages.
+
+---
+
+## Q8. What is STLC? Explain all six stages and the tester's responsibilities.
 
 **Answer:**
 
 STLC stands for Software Testing Life Cycle.
 
-It is the complete process followed by testers to perform software testing.
+It is the structured process followed by the testing team to perform software testing.
 
-According to my notes, STLC contains six stages.
+According to our class notes, STLC contains six stages.
 
-**1. Requirement Analysis:**
+### 1. Requirement Analysis
 
-In this phase, testers analyse customer requirements and work with developers to understand the requirements.
+In this phase, testers analyse customer requirements and understand the expected functionality.
 
-**2. Test Planning:**
+**Tester responsibilities:**
+
+- Understand requirements.
+- Review FVD/PVD documents.
+- Identify testable requirements.
+- Discuss unclear requirements with developers or business teams.
+- Identify possible test scenarios.
+
+### 2. Test Planning
 
 In this phase, testers plan the complete testing activities.
 
@@ -281,118 +334,805 @@ We decide:
 
 - What to test.
 - What not to test.
-- What testing strategy to follow.
-- What test environment is required.
-- What resources are required.
+- Testing scope and approach.
+- Required test environment.
+- Required resources.
 - Test schedule and estimation.
 
-**3. Test Design:**
+### 3. Test Design
 
-In this phase, testers prepare test cases.
+In this phase, testers prepare test scenarios and test cases.
 
-We can prepare:
+We prepare:
 
+- Positive test cases.
+- Negative test cases.
+- Test data.
 - Manual test cases.
-- Automation test cases.
+- Automation test cases, where applicable.
 
-**4. Test Environment Setup:**
+### 4. Test Environment Setup
 
-In this phase, we prepare the test environment or test bed for executing the test cases.
+In this phase, we prepare the test environment or test bed required for executing test cases.
 
-**5. Test Execution:**
+**Tester responsibilities:**
+
+- Configure the required hardware and software.
+- Install the required build.
+- Verify system readiness.
+- Prepare the required configurations.
+
+### 5. Test Execution
 
 In this phase, testers execute the test cases on the test environment.
 
-After execution, we record the result as PASS or FAIL.
+**Tester responsibilities:**
 
-If a test case fails, we investigate the issue and raise a bug when a product defect is identified.
+- Execute test cases.
+- Compare actual and expected behaviour.
+- Record results.
+- Collect evidence and logs.
+- Raise defects when product behaviour violates requirements.
 
-**6. Test Reporting:**
+### 6. Test Reporting
 
-In this phase, we prepare test reports.
+In this phase, testers prepare test execution reports.
 
-We report:
+Reports generally contain:
 
-- Number of test cases executed.
-- Number of test cases passed.
-- Number of test cases failed.
-- Number of defects raised.
-- Testing status.
+- Total test cases.
+- Executed test cases.
+- Passed test cases.
+- Failed test cases.
+- Blocked test cases.
+- Defects raised.
+- Current testing status.
 
-The STLC flow is:
+**STLC flow:**
+
+```text
+Requirement Analysis
+        |
+   Test Planning
+        |
+    Test Design
+        |
+Test Environment Setup
+        |
+  Test Execution
+        |
+  Test Reporting
 ```
 
-Requirement Analysis\
-|\
-Test Planning\
-|\
-Test Design\
-|\
-Test Environment Setup\
-|\
-Test Execution\
-|\
-Test Reporting
+---
 
-```
-
-### **Q8. What is the difference between SDLC and STLC?**
+## Q9. What is the difference between SDLC and STLC?
 
 **Answer:**
 
-| SDLC                                                             | STLC                                                                                        |
-| ---------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
-| Software Development Life Cycle                                  | Software Testing Life Cycle                                                                 |
-| Focuses on developing the software product                       | Focuses on testing the software product                                                     |
+| SDLC | STLC |
+|---|---|
+| Software Development Life Cycle | Software Testing Life Cycle |
+| Focuses on developing the product | Focuses on testing the product |
 | Includes idea, design, coding, testing, release, support and EOL | Includes requirement analysis, planning, design, environment setup, execution and reporting |
-| Developers and other project teams participate                   | Primarily testing team activities                                                           |
-| Produces a software product                                      | Produces testing results, defect reports and quality evidence                               |
+| Involves developers, testers, architects and other teams | Primarily focuses on testing team activities |
+| Produces a software product | Produces testing results, defect reports and quality evidence |
 
 **Example:**
 
-In SDLC, developers develop a product and release it.
+In SDLC, developers develop a storage management application and release it.
 
 In STLC, testers analyse the requirements, prepare test cases, configure the test environment, execute test cases and report defects.
 
-### **Q9. What is the difference between Unit Testing and Integration Testing? Explain System Testing as well.**
+---
+
+# SECTION 3 — BUILD AND TESTING WORKFLOW
+
+## Q10. What is a Build? What are DUT and SUT?
 
 **Answer:**
 
-**1. Unit Testing:**
+### Build
 
-Unit testing is also called Code Level Testing.
+A build is a particular working version of software or firmware created by developers.
 
-In unit testing, developers test individual units of source code before integrating them into the complete application.
+Whenever developers implement new functionality, fix defects or modify existing code, they generate a new build and release it to the testing team.
 
-It helps identify issues at the individual code-unit level.
+For software, source code is compiled into executable files.
 
-**2. Integration Testing:**
+For hardware products, firmware is commonly provided as a binary file.
 
-Integration testing is a level of software testing in which individual units are combined and tested as a group.
+### DUT — Device Under Test
 
-It helps identify issues related to communication and interaction between different modules.
+DUT means Device Under Test.
 
-Both developers and testers can perform integration testing.
+It is the hardware device on which we perform testing.
 
-**3. System Testing:**
+Example: An NVMe SSD, RAID controller or storage enclosure.
 
-System testing is a level of software testing in which we test the complete product or system.
+### SUT — System Under Test
 
-We verify end-to-end functionality and customer use cases.
+SUT means System Under Test.
 
-For example, we execute the complete workflow of a product to check whether all functionalities are working correctly.
+It is the complete system or software application that we are testing.
 
-| Unit Testing                   | Integration Testing        | System Testing                   |
-| ------------------------------ | -------------------------- | -------------------------------- |
-| Tests individual code units    | Tests combined modules     | Tests the complete system        |
-| Mainly performed by developers | Developers and testers     | Testing team                     |
-| Code-level testing             | Module interaction testing | End-to-end functionality testing |
+Example: A complete enterprise storage system containing controllers, drives and management software.
 
-### **Q10. What are DVT (Design Verification Testing) and FVT (Functional Verification Testing)?**
+---
+
+## Q11. How do developers release a build, and how does a tester receive and install it?
 
 **Answer:**
 
-**DVT – Design Verification Testing:**
+Developers release builds through different channels depending on the organization's development and release process.
+
+According to our notes, builds can be shared through:
+
+1. JIRA tools.
+2. Shared servers.
+3. Jenkins.
+4. Shared folders.
+5. Email.
+
+**Tester workflow:**
+
+1. Receive the build from the development team.
+2. Identify the build version and associated changes.
+3. Understand whether the build contains new features, defect fixes or existing functionality changes.
+4. Identify impacted test cases.
+5. Prepare the test environment.
+6. Install the build on the DUT/SUT.
+7. Verify that the build is installed correctly.
+8. Perform basic smoke testing.
+9. Continue with the planned test execution if the build is suitable.
+
+**Example:**
+
+Suppose a firmware developer fixes an NVMe drive initialization defect and provides a new firmware build.
+
+As a tester, I install the new firmware on the test drive and execute the relevant test cases to verify whether the issue has been resolved.
+
+---
+
+## Q12. Explain the complete testing workflow from receiving a new build to reporting test results.
+
+**Answer:**
+
+The testing workflow is:
+
+1. **Receive the Build:** Developers release a new software or firmware build.
+2. **Understand Changes:** Identify new functionality, defect fixes and modifications.
+3. **Impact Analysis:** Identify test cases affected by the changes.
+4. **Prepare Test Plan:** Select the required test cases for the release.
+5. **Prepare Test Environment:** Configure the required testbed and verify DUT/SUT readiness.
+6. **Install the Build:** Install the received build.
+7. **Perform Smoke Testing:** Verify basic build stability.
+8. **Execute Test Cases:** Run the planned test cases.
+9. **Compare Results:** Compare actual behaviour with expected behaviour.
+10. **Raise Defects:** Report product defects with reproduction steps and evidence.
+11. **Verify Fixes:** Perform retesting and regression testing when a new build is provided.
+12. **Prepare Test Report:** Share the execution status and outstanding defects.
+
+**How do you mark a test case PASS or FAIL?**
+
+- PASS: Actual behaviour matches the expected behaviour.
+- FAIL: Actual behaviour differs from the expected behaviour.
+
+We should not mark a test case as failed merely because an automation script or test environment has an issue. We must investigate the failure first.
+
+---
+
+## Q13. How do you identify whether a test failure is caused by a Script Issue, Setup Issue or Product Issue?
+
+**Answer:**
+
+Whenever a test case fails, we should not immediately conclude that the product has a defect.
+
+First, we investigate the failure source.
+
+### 1. Script Issue
+
+A script issue occurs when the automation script itself is incorrect.
+
+Examples:
+
+- Incorrect command.
+- Wrong input parameters.
+- Incorrect validation logic.
+- Wrong expected result defined in the script.
+
+**Investigation:**
+
+- Review the automation script.
+- Verify the input parameters.
+- Execute the same operation manually where possible.
+- Correct the script if the product works correctly.
+
+### 2. Setup Issue
+
+A setup issue occurs when the test environment is not configured correctly.
+
+Examples:
+
+- Incorrect hardware connections.
+- Missing device configuration.
+- Incorrect testbed settings.
+- Required services not running.
+
+**Investigation:**
+
+- Verify the test environment.
+- Check hardware connections.
+- Verify the configuration.
+- Correct the environment and execute the test again.
+
+### 3. Product Issue
+
+A product issue occurs when the product does not behave according to the expected requirements even though the script and setup are correct.
+
+**Investigation:**
+
+- Verify the requirement.
+- Reproduce the issue.
+- Execute the operation manually if required.
+- Collect relevant logs and evidence.
+- Raise a defect with complete reproduction steps.
+
+**Summary:**
+
+| Failure Type | Investigation |
+|---|---|
+| Script Issue | Validate automation code and execution logic |
+| Setup Issue | Validate test environment and configuration |
+| Product Issue | Validate product functionality against requirements |
+
+---
+
+# SECTION 4 — TEST CASE DESIGN AND DOCUMENTATION
+
+## Q14. What is a Test Scenario and what is a Test Case? Explain the difference.
+
+**Answer:**
+
+### Test Scenario
+
+A Test Scenario is a high-level description of a functionality that needs to be tested.
+
+It defines what functionality we need to verify.
+
+### Test Case
+
+A Test Case is a detailed set of instructions used to verify whether a particular functionality works according to the expected behaviour.
+
+**Example: Google Chrome Refresh Functionality**
+
+Test Scenario:
+
+Verify Google Chrome refresh functionality.
+
+Test Case:
+
+| Field | Details |
+|---|---|
+| Test Case ID | TC_CHROME_001 |
+| Summary | Verify that Chrome refreshes the currently opened webpage |
+| Preconditions | Chrome is installed and can be launched. A valid website is accessible, and network connectivity is available. |
+| Steps | 1. Open Chrome. 2. Navigate to a valid website. 3. Wait for the webpage to load. 4. Click the Refresh button. |
+| Expected Behavior | The currently opened webpage should refresh successfully without browser errors. |
+| Actual Result/Behavior | Not executed yet. |
+| Status | Not Executed |
+
+**Difference:**
+
+| Test Scenario | Test Case |
+|---|---|
+| High-level description | Detailed verification procedure |
+| Defines what to test | Defines how to test |
+| Can contain multiple test cases | Covers a specific test condition |
+| Focuses on functionality | Focuses on verification and execution |
+
+---
+
+## Q15. How do you write test cases using an FVD/PVD document?
+
+**Answer:**
+
+A Functional Verification Document (FVD) or Product Verification Document (PVD) contains detailed information about product functionality, requirements and expected behaviour.
+
+As a tester, I refer to these documents to understand the functionality and prepare appropriate test cases.
+
+**Process:**
+
+1. Read and understand the FVD/PVD.
+2. Identify all product functionalities.
+3. Identify requirements and expected behaviours.
+4. Prepare high-level test scenarios.
+5. Derive positive and negative test cases.
+6. Identify preconditions for each test case.
+7. Write detailed execution steps.
+8. Define expected behaviour.
+9. Assign a unique Test Case ID.
+10. Keep actual result and status fields ready for execution.
+11. Review test cases for requirement coverage.
+12. Map requirements to test cases using RTM.
+
+**Example: RAID 5 Functionality**
+
+Suppose the FVD specifies that RAID 5 supports three or more compatible drives.
+
+Test Scenario:
+
+Verify RAID 5 creation functionality.
+
+Derived Test Cases:
+
+- Verify RAID 5 creation using three compatible drives.
+- Verify RAID 5 creation using four compatible drives.
+- Verify RAID 5 creation with fewer than three drives.
+- Verify RAID 5 creation is rejected when no drives are selected.
+- Verify RAID status after successful creation.
+- Verify RAID behaviour when one member drive fails.
+
+Each test case should contain all mandatory test-case fields.
+
+---
+
+## Q16. What are the mandatory fields of a Test Case? Explain each field.
+
+**Answer:**
+
+A Test Case is a documented procedure used to verify whether a product functionality works according to expected behaviour.
+
+Our test-case format contains seven mandatory fields.
+
+### 1. Test Case ID
+
+A unique identifier assigned to every test case.
+
+Example: `TC_RAID_001`
+
+### 2. Summary
+
+A brief description of what functionality we are testing.
+
+Example: Verify RAID 5 creation using three compatible drives.
+
+### 3. Preconditions
+
+Conditions that must be satisfied before executing the test case.
+
+Examples:
+
+- Test environment should be ready.
+- Required hardware should be available.
+- Required firmware should be installed.
+- User should have necessary permissions.
+- Required configuration should be completed.
+
+### 4. Steps
+
+Step-by-step instructions that the tester follows while executing the test case.
+
+Example:
+
+1. Open RAID management utility.
+2. Select three compatible drives.
+3. Select RAID 5.
+4. Submit the configuration.
+5. Verify RAID Group status.
+
+### 5. Expected Behavior
+
+The behaviour that should occur according to product requirements.
+
+Example: RAID 5 should be created successfully and enter the expected healthy state.
+
+### 6. Actual Result/Behavior
+
+The behaviour actually observed when the test case is executed.
+
+For an unexecuted test case, record:
+
+`Not executed yet.`
+
+Never invent an actual result.
+
+### 7. Status
+
+The final execution status based on the comparison between expected and actual behaviour.
+
+| Status | Meaning |
+|---|---|
+| Not Executed | Test case has not been executed |
+| In Progress | Test execution is ongoing |
+| PASS | Actual behaviour matches expected behaviour |
+| FAIL | Actual behaviour differs from expected behaviour |
+| BLOCKED | Test cannot be executed because of an unmet precondition or dependency |
+| N/A | Test case is not applicable to the current configuration |
+
+**Complete Test Case Example:**
+
+| Field | Details |
+|---|---|
+| Test Case ID | TC_RAID_001 |
+| Summary | Verify RAID 5 creation |
+| Preconditions | Three compatible drives are available. RAID Controller is detected and healthy. Required permissions are available. |
+| Steps | 1. Open RAID management utility. 2. Select three available drives. 3. Select RAID 5. 4. Submit configuration. 5. Check RAID Group status. |
+| Expected Behavior | RAID 5 should be created successfully and enter the expected healthy state. |
+| Actual Result/Behavior | Not executed yet. |
+| Status | Not Executed |
+
+**Important interview point:**
+
+Expected behaviour is defined before execution.
+
+Actual behaviour is recorded after execution.
+
+We should never copy the expected result into the actual result without executing the test case.
+
+---
+
+## Q17. What is Positive Testing and Negative Testing? Why do we perform both?
+
+**Answer:**
+
+### Positive Testing
+
+Positive testing is performed by providing valid inputs and verifying whether the product works as expected.
+
+Example:
+
+If a password supports 8 to 15 characters, enter a valid password containing 10 characters.
+
+Expected result: The password should be accepted.
+
+### Negative Testing
+
+Negative testing is performed by providing invalid inputs and verifying whether the product handles them correctly.
+
+Example:
+
+For a password that supports 8 to 15 characters, provide:
+
+- 5 characters.
+- 20 characters.
+- Empty input.
+
+Expected result: Invalid inputs should be rejected, and the application should remain stable.
+
+We perform both types of testing to verify normal functionality and incorrect input handling.
+
+---
+
+## Q18. What is a Test Plan? What is a Master Test Suite?
+
+**Answer:**
+
+### Test Plan
+
+A Test Plan is a document that describes the testing activities planned for a particular release or testing cycle.
+
+It defines what needs to be tested during that testing cycle.
+
+A Test Plan generally includes:
+
+- Testing scope.
+- Testing objectives.
+- Selected test cases.
+- Test environment.
+- Resources.
+- Test schedule.
+- Entry and exit criteria.
+- Expected testing deliverables.
+
+### Master Test Suite
+
+A Master Test Suite is the central collection of test cases maintained for a product.
+
+It contains test cases covering different product functionalities.
+
+For example, an enterprise storage product may have test cases for:
+
+- RAID functionality.
+- Drive detection.
+- Performance testing.
+- Firmware testing.
+- Compatibility testing.
+- Fault recovery.
+
+For a particular release, we select the required test cases from the Master Test Suite and include them in the Test Plan.
+
+---
+
+## Q19. What is the difference between Test Suite, Test Cycle and Release Test Cycle?
+
+**Answer:**
+
+### 1. Test Suite
+
+A Test Suite is a collection of multiple related test cases.
+
+Example: RAID Test Suite containing RAID creation, RAID rebuild and degraded-state test cases.
+
+### 2. Test Cycle
+
+A Test Cycle is a collection of test cases selected for a particular testing execution.
+
+We select the required test cases from the Master Test Suite and execute them during the cycle.
+
+### 3. Release Test Cycle
+
+A Release Test Cycle is the execution of selected test cases for a particular product release.
+
+**Example:**
+
+Suppose we have 100 test cases.
+
+**Release 1:**
+
+- Create Release 1 Test Cycle.
+- Execute the selected test cases.
+- Record PASS/FAIL results.
+- Report defects.
+
+**Release 2:**
+
+- Create a new Release 2 Test Cycle.
+- Select the required test cases.
+- Execute them again.
+- Update execution results.
+
+The purpose is to maintain execution history and track product quality across releases.
+
+---
+
+# SECTION 5 — TEST CASE WRITING TECHNIQUES
+
+## Q20. What is Equivalence Partitioning? Explain with an example.
+
+**Answer:**
+
+Equivalence Partitioning is a test case design technique in which we divide input values into different groups or partitions.
+
+Values in the same partition are expected to behave similarly.
+
+Instead of testing every possible input, we select representative values from each partition.
+
+**Example:**
+
+Suppose a password must contain a minimum of 8 characters and a maximum of 15 characters.
+
+We divide the inputs into three partitions.
+
+| Partition | Input | Expected Result |
+|---|---|---|
+| Below range | Less than 8 characters | Invalid |
+| Valid range | 8–15 characters | Valid |
+| Above range | More than 15 characters | Invalid |
+
+We select representative values from each partition and execute test cases.
+
+**Why do we use it?**
+
+It helps reduce the number of test cases while maintaining useful input coverage.
+
+---
+
+## Q21. What is Boundary Value Analysis? Explain with an example.
+
+**Answer:**
+
+Boundary Value Analysis is a test case design technique in which we test values at and around the minimum and maximum supported limits.
+
+Defects commonly occur near boundaries because of incorrect conditions or limit handling.
+
+**Example:**
+
+Suppose the valid password length is 8 to 15 characters.
+
+We test:
+
+| Input Length | Expected Result |
+|---|---|
+| 7 | Invalid |
+| 8 | Valid |
+| 9 | Valid |
+| 14 | Valid |
+| 15 | Valid |
+| 16 | Invalid |
+
+This helps identify defects at the minimum and maximum supported limits.
+
+**Difference between Equivalence Partitioning and Boundary Value Analysis:**
+
+- Equivalence Partitioning divides inputs into groups and tests representative values.
+- Boundary Value Analysis focuses on values at and around the boundaries of those groups.
+
+---
+
+## Q22. What is Error Guessing?
+
+**Answer:**
+
+Error Guessing is a test case design technique in which testers use their previous experience and knowledge to predict possible failure conditions.
+
+It does not depend on a fixed mathematical technique. The tester uses experience to identify situations where the product may fail.
+
+**Example: RAID functionality**
+
+Suppose I have previous experience testing RAID configurations.
+
+I know that RAID 5 requires a minimum number of compatible drives.
+
+Based on that experience, I can design negative test cases such as:
+
+- Attempt RAID 5 creation with insufficient drives.
+- Attempt RAID creation without selecting any drives.
+- Attempt to use an unsupported drive configuration.
+- Verify RAID behaviour after a member drive failure.
+
+This helps identify issues that may not be covered through normal test case design techniques.
+
+---
+
+## Practical Test Case Exercise — Elevator
+
+**Question: Write five positive and five negative test cases for an elevator.**
+
+**Assumptions:**
+
+- The elevator serves floors 1 to 10.
+- The elevator is in normal operating mode.
+- Test execution is performed in an approved test environment.
+- Safety-related fault tests are performed using approved simulation methods, not by creating unsafe real-world conditions.
+
+### A. Positive Test Cases
+
+#### TC01 — Verify Elevator Moves to a Valid Selected Floor
+
+| Field | Details |
+|---|---|
+| Test Case ID | ELEVATOR_TC_001 |
+| Summary | Verify elevator moves to a valid selected destination floor |
+| Preconditions | Elevator is operational and currently at floor 1. |
+| Steps | 1. Enter the elevator. 2. Press floor 5. 3. Wait for elevator movement. 4. Observe the destination floor. |
+| Expected Behavior | Elevator should move to floor 5 and stop correctly. |
+| Actual Result/Behavior | Not executed yet. |
+| Status | Not Executed |
+
+#### TC02 — Verify Elevator Responds to an Upward Call Request
+
+| Field | Details |
+|---|---|
+| Test Case ID | ELEVATOR_TC_002 |
+| Summary | Verify elevator responds to an upward floor call |
+| Preconditions | Elevator is operational and located below the requested floor. |
+| Steps | 1. Stand at a floor below the elevator. 2. Press the Up button. 3. Wait for the elevator. 4. Observe its response. |
+| Expected Behavior | Elevator should respond to the upward request and arrive according to the configured dispatch logic. |
+| Actual Result/Behavior | Not executed yet. |
+| Status | Not Executed |
+
+#### TC03 — Verify Door Open Functionality
+
+| Field | Details |
+|---|---|
+| Test Case ID | ELEVATOR_TC_003 |
+| Summary | Verify elevator doors open when the Open button is pressed |
+| Preconditions | Elevator is stationary at a floor with doors closed. |
+| Steps | 1. Enter the elevator after it stops. 2. Press the Door Open button. 3. Observe the doors. |
+| Expected Behavior | Doors should open successfully while the elevator is stationary at the floor. |
+| Actual Result/Behavior | Not executed yet. |
+| Status | Not Executed |
+
+#### TC04 — Verify Door Close Functionality
+
+| Field | Details |
+|---|---|
+| Test Case ID | ELEVATOR_TC_004 |
+| Summary | Verify elevator doors close when the Close button is pressed |
+| Preconditions | Elevator is stationary at a floor with doors open and no obstruction present. |
+| Steps | 1. Press the Door Close button. 2. Observe the doors. 3. Verify the door-closed indicator. |
+| Expected Behavior | Doors should close correctly, and the door-closed status should be indicated. |
+| Actual Result/Behavior | Not executed yet. |
+| Status | Not Executed |
+
+#### TC05 — Verify Multiple Floor Requests
+
+| Field | Details |
+|---|---|
+| Test Case ID | ELEVATOR_TC_005 |
+| Summary | Verify elevator handles multiple valid floor requests |
+| Preconditions | Elevator is operational and multiple floor destinations are available. |
+| Steps | 1. Enter the elevator. 2. Select multiple valid floors. 3. Observe the elevator movement. 4. Verify each requested floor is served according to the configured control logic. |
+| Expected Behavior | Elevator should process all valid floor requests according to its configured dispatch logic. |
+| Actual Result/Behavior | Not executed yet. |
+| Status | Not Executed |
+
+### B. Negative Test Cases
+
+#### TC06 — Verify Invalid Floor Request Handling
+
+| Field | Details |
+|---|---|
+| Test Case ID | ELEVATOR_TC_006 |
+| Summary | Verify elevator rejects an unavailable floor request |
+| Preconditions | Elevator supports floors 1 to 10. An approved test interface is available to submit an out-of-range request. |
+| Steps | 1. Submit a request for floor 11 through the approved test interface. 2. Observe the system response. |
+| Expected Behavior | The invalid floor request should be rejected and should not cause unexpected elevator movement. |
+| Actual Result/Behavior | Not executed yet. |
+| Status | Not Executed |
+
+#### TC07 — Verify Overload Protection
+
+| Field | Details |
+|---|---|
+| Test Case ID | ELEVATOR_TC_007 |
+| Summary | Verify elevator handles load above its rated capacity |
+| Preconditions | Elevator is operational, and its rated load capacity is known. |
+| Steps | 1. Use an approved test load in a controlled environment. 2. Increase the load above the rated capacity. 3. Observe the elevator response. |
+| Expected Behavior | Overload detection should activate an appropriate alert, and the elevator should prevent movement according to its safety requirements. |
+| Actual Result/Behavior | Not executed yet. |
+| Status | Not Executed |
+
+#### TC08 — Verify Door Obstruction Handling
+
+| Field | Details |
+|---|---|
+| Test Case ID | ELEVATOR_TC_008 |
+| Summary | Verify elevator detects an obstruction while closing doors |
+| Preconditions | Elevator is stationary at a floor, and the door obstruction detection system is operational. |
+| Steps | 1. Initiate door closing. 2. Use an approved test object to simulate obstruction. 3. Observe the door response. |
+| Expected Behavior | The obstruction detection mechanism should respond, and the doors should reopen or remain open according to the safety design. |
+| Actual Result/Behavior | Not executed yet. |
+| Status | Not Executed |
+
+#### TC09 — Verify Elevator Movement Is Prevented When Door Interlock Is Not Satisfied
+
+| Field | Details |
+|---|---|
+| Test Case ID | ELEVATOR_TC_009 |
+| Summary | Verify elevator does not move when the door-closed safety condition is not satisfied |
+| Preconditions | Elevator is in an approved safety test environment. Door interlock status can be simulated through the authorized diagnostic interface. |
+| Steps | 1. Simulate an unsafe door-interlock condition using the approved method. 2. Submit a floor request. 3. Observe elevator movement and system status. |
+| Expected Behavior | Elevator movement should be prevented, and the appropriate fault or safety status should be reported. |
+| Actual Result/Behavior | Not executed yet. |
+| Status | Not Executed |
+
+#### TC10 — Verify Elevator Handles Power Interruption
+
+| Field | Details |
+|---|---|
+| Test Case ID | ELEVATOR_TC_010 |
+| Summary | Verify elevator responds safely during a power interruption |
+| Preconditions | Elevator is in a controlled test environment with an approved power-failure simulation method. |
+| Steps | 1. Start the elevator under approved test conditions. 2. Simulate a power interruption using the authorized procedure. 3. Observe the emergency response. 4. Verify recovery behaviour after power restoration. |
+| Expected Behavior | Elevator should follow its specified power-failure safety procedure. Emergency functions and recovery should behave according to product requirements. |
+| Actual Result/Behavior | Not executed yet. |
+| Status | Not Executed |
+
+**Test Case Execution Summary:**
+
+| Metric | Count |
+|---|---:|
+| Total Test Cases | 10 |
+| Positive Test Cases | 5 |
+| Negative Test Cases | 5 |
+| Executed | 0 |
+| Passed | 0 |
+| Failed | 0 |
+| Not Executed | 10 |
+
+Note: These are designed examples, not executed test results.
+
+---
+
+# SECTION 6 — FUNCTIONAL TESTING
+
+## Q23. What is DVT and FVT? Explain the difference.
+
+**Answer:**
+
+### DVT — Design Verification Testing
 
 DVT stands for Design Verification Testing.
 
@@ -400,35 +1140,75 @@ It is performed to verify whether the implemented product or design meets the de
 
 It helps identify design-related issues.
 
-**FVT – Functional Verification Testing:**
+### FVT — Functional Verification Testing
 
 FVT stands for Functional Verification Testing.
 
-It is performed to verify the product functionality against the expected behaviour and functional requirements.
+It is performed to verify the product functionality against expected behaviour and functional requirements.
 
-We test the available functionality and verify whether the product is working as expected.
+We test the available functionality and verify whether the product works as expected.
 
 **Difference:**
 
-| DVT                           | FVT                              |
-| ----------------------------- | -------------------------------- |
-| Design Verification Testing   | Functional Verification Testing  |
-| Verifies design requirements  | Verifies functional requirements |
+| DVT | FVT |
+|---|---|
+| Design Verification Testing | Functional Verification Testing |
+| Verifies design requirements | Verifies functional requirements |
 | Focuses on design correctness | Focuses on product functionality |
 
-*Additional interview clarification:* Your notes identify DVT and FVT but provide much more detail about FVT than DVT. The DVT explanation above expands the definition.
+---
 
-### **Q11. What is the difference between Regression Testing and Retesting?**
+## Q24. Explain Unit Testing, Integration Testing and System Testing.
 
 **Answer:**
 
-**Regression Testing:**
+### 1. Unit Testing
+
+Unit testing is also called Code Level Testing.
+
+In unit testing, developers test individual units of source code before integrating them into the complete application.
+
+It helps identify issues at the individual code-unit level.
+
+### 2. Integration Testing
+
+Integration testing is a testing level in which individual modules or components are combined and tested as a group.
+
+It helps identify issues related to communication and interaction between different modules.
+
+Both developers and testers can perform integration testing.
+
+### 3. System Testing
+
+System testing is a testing level in which we test the complete product or system.
+
+We verify end-to-end functionality and customer use cases.
+
+**Example:**
+
+For a storage system, we verify whether controllers, RAID configuration, volumes and host connectivity work together correctly.
+
+**Difference:**
+
+| Unit Testing | Integration Testing | System Testing |
+|---|---|---|
+| Tests individual code units | Tests combined modules | Tests the complete system |
+| Mainly performed by developers | Developers and testers | Testing team |
+| Code-level testing | Module interaction testing | Complete system functionality |
+
+---
+
+## Q25. What is Regression Testing? What is Retesting? Explain the difference.
+
+**Answer:**
+
+### Regression Testing
 
 Regression testing is performed to ensure that existing functionalities are not affected by recent code changes or bug fixes.
 
 Whenever developers provide a new build containing changes, testers execute regression test cases to confirm that other functionalities are still working correctly.
 
-**Retesting:**
+### Retesting
 
 Retesting is performed by executing previously failed test cases on a new build to verify whether the reported defects have been fixed.
 
@@ -446,20 +1226,24 @@ We raise bugs for the failed test cases.
 After developers provide a new build:
 
 - We perform retesting on the failed test cases.
-- We perform regression testing to ensure that existing functionalities are not affected.
+- We perform regression testing to ensure existing functionalities are not affected.
 
-| Regression Testing                                              | Retesting                                                   |
-| --------------------------------------------------------------- | ----------------------------------------------------------- |
-| Checks whether existing functionalities are affected by changes | Checks whether previously failed test cases are now passing |
-| Covers impacted and existing functionalities                    | Covers specific failed test cases                           |
-| Performed after changes or bug fixes                            | Performed after a defect fix                                |
-| Focuses on unintended side effects                              | Focuses on defect verification                              |
+**Difference:**
 
-### **Q12. What is the difference between Smoke Testing and Sanity Testing?**
+| Regression Testing | Retesting |
+|---|---|
+| Checks whether existing functionality is affected by changes | Checks whether previously failed test cases now pass |
+| Covers impacted and existing functionality | Covers specific failed test cases |
+| Performed after changes or bug fixes | Performed after a defect fix |
+| Focuses on unintended side effects | Focuses on defect verification |
+
+---
+
+## Q26. What is Smoke Testing and Sanity Testing? Explain the difference.
 
 **Answer:**
 
-**Smoke Testing:**
+### Smoke Testing
 
 Smoke testing is performed after installing a new software build to verify whether the basic functionalities are working.
 
@@ -473,101 +1257,65 @@ After installing a new build:
 
 1. Verify that the application launches.
 2. Verify that login works.
-3. Verify that the basic functionality works.
+3. Verify that basic functionality works.
 4. Confirm that the build is suitable for further testing.
 
-**Sanity Testing:**
+### Sanity Testing
 
-Sanity testing is performed when we have less time and need to execute only the important test cases.
+Sanity testing is performed to verify specific changes or fixes when there is limited time for testing.
 
-We select important test cases based on changes, fixes and critical functionalities.
+We select important test cases based on changes, fixes and affected functionalities.
 
-| Smoke Testing                            | Sanity Testing                                                 |
-| ---------------------------------------- | -------------------------------------------------------------- |
-| Performed on a new build                 | Performed to verify specific changes or impacted functionality |
-| Checks basic build stability             | Checks important selected functionality                        |
-| Also called Build Verification Testing   | Focused testing                                                |
-| Helps decide whether to continue testing | Helps verify whether a particular change is working            |
+**Difference:**
 
-### **Q13. What is Adhoc Testing and Monkey Testing? When do we perform them?**
+| Smoke Testing | Sanity Testing |
+|---|---|
+| Performed on a new build | Performed to verify specific changes or fixes |
+| Checks basic build stability | Checks selected functionality |
+| Broad but shallow testing | Narrow and focused testing |
+| Helps decide whether further testing can continue | Helps verify whether the specific change works |
 
-**Answer:**
+---
 
-**1. Adhoc Testing:**
-
-Adhoc testing is an unplanned testing approach performed without formal test planning or documentation.
-
-According to my notes, when testers complete their assigned test cases early, they can perform adhoc testing.
-
-**Example:**
-
-Suppose a tester has completed all assigned test cases in a 10-day schedule within 8 days.
-
-The tester can use the remaining time to perform adhoc testing to identify additional issues.
-
-**2. Monkey Testing:**
-
-Monkey testing is a type of testing performed without detailed knowledge of the product functionality.
-
-The tester performs random actions or inputs to identify unexpected behaviour.
-
-**When do we perform them?**
-
-- Adhoc testing: When assigned test cases are completed and additional exploratory testing time is available.
-- Monkey testing: When we want to check how the application behaves under random inputs or actions.
-
-### **Q14. What is Performance Testing? Explain Load Testing and Stress Testing with examples.**
+## Q27. Explain Compatibility Testing, Adhoc Testing and Monkey Testing.
 
 **Answer:**
 
-Performance testing is a type of non-functional testing in which we verify the performance of a device or product under test using different workloads.
+### 1. Compatibility Testing
 
-There are two types mentioned in my notes:
-
-**1. Load Testing:**
-
-Load testing is performed to verify whether the product or system can handle workloads within its supported limits.
+Compatibility testing verifies whether a product works correctly across different hardware configurations, operating systems, software versions and environments.
 
 **Example:**
 
-If an application supports 1,000 concurrent users, we execute a workload with 1,000 users and verify its performance.
+Testing a storage application on different server models, operating systems and hardware configurations.
 
-**2. Stress Testing:**
+### 2. Adhoc Testing
 
-Stress testing is performed by applying workloads above the supported level to check how the product behaves under excessive load.
+Adhoc testing is an unplanned testing approach performed without formal test planning or detailed test documentation.
 
-**Example:**
-
-If an application supports 1,000 concurrent users, we increase the workload to 1,500 users and observe how the system behaves.
-
-| Load Testing                        | Stress Testing                                  |
-| ----------------------------------- | ----------------------------------------------- |
-| Workload is within supported limits | Workload is above supported limits              |
-| Checks normal performance           | Checks behaviour under excessive load           |
-| Verifies supported capacity         | Identifies breaking points and stability issues |
-
-### **Q15. What is Compatibility Testing? Why do we perform it?**
-
-**Answer:**
-
-Compatibility testing is a type of testing in which we verify whether the product works correctly with different hardware configurations and environments.
-
-We perform compatibility testing to ensure that the product works across different hardware platforms.
+Testers use their experience and knowledge to identify additional issues.
 
 **Example:**
 
-Suppose we are testing an application on different laptop configurations:
+After completing assigned test cases, a tester explores different application operations to identify unexpected defects.
 
-- Intel CPU laptop.
-- HP laptop.
-- Dell laptop.
-- Lenovo laptop.
+### 3. Monkey Testing
 
-We execute the same test cases on different hardware configurations and verify whether the product works consistently.
+Monkey testing is a testing approach in which random inputs or actions are performed to identify unexpected application behaviour.
 
-In enterprise storage validation, compatibility testing can also involve different server models, storage adapters and hardware configurations.
+The tester does not necessarily follow predefined test cases.
 
-### **Q16. What is Acceptance Testing? Explain Alpha Testing and Beta Testing with examples.**
+**Difference:**
+
+| Adhoc Testing | Monkey Testing |
+|---|---|
+| Based on tester experience | Based on random inputs or actions |
+| Tester decides what to explore | Inputs or actions may be generated randomly |
+| Often follows tester judgement | Focuses on unexpected random behaviour |
+
+---
+
+## Q28. What is Acceptance Testing? Explain Alpha Testing and Beta Testing.
 
 **Answer:**
 
@@ -577,7 +1325,7 @@ It focuses on whether the product satisfies user and business needs.
 
 Two types of acceptance testing are:
 
-**1. Alpha Testing:**
+### 1. Alpha Testing
 
 Alpha Testing is a type of acceptance testing performed in the developer's testing environment by people outside the development organization.
 
@@ -587,22 +1335,22 @@ These may include:
 - Customer representatives.
 - Independent testing teams.
 
-The purpose is to identify defects and collect feedback before the product is released for wider external use.
+The purpose is to identify defects and collect feedback before wider external release.
 
 **Example:**
 
 Suppose our company develops an Enterprise Storage Array.
 
-1. The development team completes the product development.
-2. Our internal QA team completes the initial testing.
-3. Customer representatives visit our development/testing facility.
-4. They execute their test cases on our storage array.
+1. The development team completes product development.
+2. The internal QA team completes initial testing.
+3. Customer representatives visit the development/testing facility.
+4. They execute their test cases on the storage array.
 5. They verify the product against their requirements.
-6. They provide feedback and report any issues.
+6. They report issues and provide feedback.
 
 This is Alpha Testing.
 
-**2. Beta Testing:**
+### 2. Beta Testing
 
 Beta Testing is a type of acceptance testing performed at an external environment by potential or existing users/customers or other roles outside the development organization.
 
@@ -613,969 +1361,177 @@ The product is provided to selected customers or users so they can evaluate it u
 Suppose our company develops an Enterprise Storage Array.
 
 1. Alpha Testing is completed.
-2. A beta version of the storage array is provided to selected customers.
+2. A beta version is provided to selected customers.
 3. Customers install the storage array in their own environment.
 4. They connect their servers and configure storage.
-5. They execute their actual workloads.
+5. They execute actual workloads.
 6. They monitor performance, reliability and functionality.
 7. They report issues and provide feedback.
 
 This is Beta Testing.
 
-**Difference between Alpha and Beta Testing:**
+**Difference:**
 
-| Feature          | Alpha Testing                                                       | Beta Testing                                           |
-| ---------------- | ------------------------------------------------------------------- | ------------------------------------------------------ |
-| Testing location | Developer's testing environment                                     | External/customer environment                          |
-| Who performs it? | Potential users, customer representatives or independent test teams | Potential or existing users/customers                  |
-| Environment      | Controlled developer environment                                    | External operational environment                       |
-| Main purpose     | Identify defects and gather early feedback                          | Validate user needs and real-world behaviour           |
-| Product stage    | Generally before beta testing                                       | Generally after alpha testing and before wider release |
-| Feedback         | Provided to development/testing teams                               | Provided by external users/customers                   |
+| Feature | Alpha Testing | Beta Testing |
+|---|---|---|
+| Testing location | Developer's testing environment | External/customer environment |
+| Who performs it? | Potential users, customer representatives or independent test teams | Potential or existing users/customers |
+| Environment | Controlled developer environment | External operational environment |
+| Main purpose | Identify defects and gather early feedback | Validate user needs and real-world behaviour |
+| Product stage | Generally before beta testing | Generally after alpha testing and before wider release |
 
-### **Q17. What is Positive Testing and Negative Testing? Why do we perform both?**
+---
 
-**Answer:**
+# SECTION 7 — NON-FUNCTIONAL TESTING
 
-**Positive Testing:**
-
-Positive testing is a type of testing in which we provide valid inputs and check whether the product works as expected.
-
-**Example:**
-
-If a system accepts passwords between 8 and 15 characters, we enter a valid password of 10 characters and verify that it is accepted.
-
-**Negative Testing:**
-
-Negative testing is a type of testing in which we provide invalid inputs and verify whether the product handles them correctly.
-
-The purpose is to ensure that invalid inputs do not crash the product or affect its stability.
-
-**Example:**
-
-For a password that supports 8 to 15 characters, we provide:
-
-- 5 characters.
-- 20 characters.
-- Empty input.
-
-The application should reject invalid input and remain stable.
-
-We perform both types of testing to verify normal functionality and incorrect input handling.
-
-### **Q18. What is End-to-End Testing?**
+## Q29. What is Non-Functional Testing? Explain the difference between Functional and Non-Functional Testing.
 
 **Answer:**
 
-End-to-End testing is a type of testing in which we verify the complete functionality of a product by executing a complete workflow from the starting point to the final result.
+Functional testing verifies whether the product works according to the functional requirements.
 
-It checks whether all integrated components are working together correctly.
+It checks what the system is supposed to do.
 
-**Example:**
+Non-functional testing verifies how the product behaves under different conditions.
 
-For an application, we can perform the following workflow:
+It focuses on quality attributes such as performance, security and scalability.
 
-1. Launch the application.
-2. Log in.
-3. Select a feature.
-4. Enter the required information.
-5. Submit the operation.
-6. Verify the final result.
+**Examples of Functional Testing:**
 
-If the complete workflow works according to the expected behaviour, the End-to-End test case passes.
+- RAID creation.
+- Login functionality.
+- Volume creation.
+- LUN mapping.
+- Firmware update functionality.
 
-In my notes, this concept is closely related to System Testing, where testers execute complete product functionalities based on customer use cases.
+**Examples of Non-Functional Testing:**
 
-# **Section 3 – Test Planning, Test Design and Test Documentation**
-
-### **Q19. What is a Test Scenario and what is a Test Case? Explain the difference with an example.**
-
-**Answer:**
-
-**Test Scenario:**
-
-A Test Scenario is a high-level description of a functionality that needs to be tested.
-
-It defines what functionality we need to verify.
-
-**Test Case:**
-
-A Test Case is a detailed set of instructions used to verify whether a particular functionality works according to the expected behavior.
-
-Every test case should contain the following fields:
-
-1. Test Case ID.
-2. Summary.
-3. Preconditions.
-4. Steps.
-5. Expected Behavior.
-6. Actual Result/Behavior.
-7. Status.
-
-**Example: Google Chrome Refresh Functionality**
-
-Test Scenario:
-
-Verify Google Chrome refresh functionality.
-
-Test Case:
-
-| Field                  | Details                                                                                                       |
-| ---------------------- | ------------------------------------------------------------------------------------------------------------- |
-| Test Case ID           | TC_CHROME_001                                                                                                 |
-| Summary                | Verify that Chrome refreshes the currently opened webpage                                                     |
-| Preconditions          | Chrome is installed and can be launched. A valid website is accessible, and network connectivity is available. |
-| Steps                  | 1. Open Chrome. 2. Navigate to a valid website. 3. Wait for the webpage to load. 4. Click the Refresh button. |
-| Expected Behavior      | The currently opened webpage should refresh successfully without browser errors.                              |
-| Actual Result/Behavior | Not executed yet.                                                                                             |
-| Status                 | Not Executed                                                                                                  |
+- Performance testing.
+- Load testing.
+- Stress testing.
+- Security testing.
+- Scalability testing.
 
 **Difference:**
 
-| Test Scenario                   | Test Case                             |
-| ------------------------------- | ------------------------------------- |
-| High-level description          | Detailed verification procedure       |
-| Defines what to test            | Defines how to test                   |
-| Can contain multiple test cases | Covers a specific test condition      |
-| Focuses on functionality        | Focuses on verification and execution |
+| Functional Testing | Non-Functional Testing |
+|---|---|
+| Verifies what the product does | Verifies how the product performs |
+| Based on functional requirements | Based on non-functional requirements |
+| Checks features and functionality | Checks performance and quality attributes |
+| Example: RAID creation | Example: RAID performance under workload |
 
-### **Q20. What are the different mandatory fields of a Test Case? Explain each field with an example.**
+---
+
+## Q30. What is Performance Testing? Explain Load Testing and Stress Testing.
 
 **Answer:**
 
-A Test Case is a documented procedure used to verify whether a particular product functionality is working according to the expected behavior.
+Performance testing is a type of non-functional testing in which we verify the performance of a product or system under different workloads.
 
-Every test case must contain the following seven fields in our test-case format.
+It helps evaluate how the system behaves under expected and excessive workloads.
 
-**1. Test Case ID:**
+### 1. Load Testing
 
-A unique identifier assigned to every test case.
+Load testing is performed to verify whether a product can handle workloads within its supported limits.
 
-Example:
+**Example:**
 
-`TC_RAID_001`
+If an application supports 1,000 concurrent users, we execute a workload with 1,000 users and verify its performance.
 
-**2. Summary:**
+### 2. Stress Testing
 
-A brief description of what functionality we are testing.
+Stress testing is performed by applying workloads beyond the supported level to check how the product behaves under excessive load.
 
-Example:
+**Example:**
 
-Verify RAID 5 creation using the minimum required number of drives.
+If an application supports 1,000 concurrent users, we increase the workload to 1,500 users and observe how the system behaves.
 
-**3. Preconditions:**
+**Difference:**
 
-Conditions that must be satisfied before executing the test case.
+| Load Testing | Stress Testing |
+|---|---|
+| Workload is within supported limits | Workload is above supported limits |
+| Checks normal performance | Checks behaviour under excessive load |
+| Verifies supported capacity | Helps identify breaking points and stability issues |
+
+---
+
+## Q31. What is Security Testing and Scalability Testing?
+
+**Answer:**
+
+### Security Testing
+
+Security testing verifies whether a software product or system is protected against security vulnerabilities and unauthorized access.
+
+It helps ensure that data and system functionality are protected.
 
 Examples:
 
-- Test environment should be ready.
-- Required hardware should be available.
-- Required firmware should be installed.
-- User should have the necessary permissions.
-- Required configuration should be completed.
+- Verifying user authentication.
+- Checking access permissions.
+- Testing unauthorized access attempts.
+- Verifying that sensitive data is protected.
+- Checking session handling.
 
-**4. Steps:**
+### Scalability Testing
 
-Step-by-step instructions that the tester follows while executing the test case.
-
-Example:
-
-1. Log in to the storage management interface.
-2. Navigate to RAID configuration.
-3. Select three compatible drives.
-4. Select RAID 5.
-5. Submit the RAID creation request.
-
-**5. Expected Behavior:**
-
-The behavior that should occur according to the product requirements.
-
-Example:
-
-RAID 5 should be created successfully, and the RAID Group should enter the expected healthy state.
-
-**6. Actual Result/Behavior:**
-
-The behavior actually observed when we execute the test case.
-
-Example:
-
-RAID 5 was created successfully, and the RAID Group entered the Online state.
-
-If the test case has not been executed yet, record:
-
-`Not executed yet`
-
-**7. Status:**
-
-The final execution status based on the comparison between expected and actual behavior.
-
-Common statuses include:
-
-| Status       | Meaning                                                                     |
-| ------------ | --------------------------------------------------------------------------- |
-| Not Executed | Test case has not been executed                                             |
-| In Progress  | Test case execution is ongoing                                              |
-| PASS         | Actual behavior matches expected behavior                                   |
-| FAIL         | Actual behavior differs from expected behavior                              |
-| BLOCKED      | Test case cannot be executed because of an unmet precondition or dependency |
-| N/A          | Test case is not applicable to the current configuration                    |
-
-**Complete Test Case Example:**
-
-| Field                  | Details                                                                                                                                       |
-| ---------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
-| Test Case ID           | TC_RAID_001                                                                                                                                   |
-| Summary                | Verify RAID 5 creation                                                                                                                        |
-| Preconditions          | Three compatible drives are available. RAID Controller is detected and healthy. Required permissions are available.                           |
-| Steps                  | 1. Open RAID management utility. 2. Select three available drives. 3. Select RAID 5. 4. Submit the configuration. 5. Check RAID Group status. |
-| Expected Behavior      | RAID 5 should be created successfully and enter the expected healthy state.                                                                   |
-| Actual Result/Behavior | Not executed yet.                                                                                                                             |
-| Status                 | Not Executed                                                                                                                                  |
-
-**Important Interview Point:**
-
-Expected Behavior is defined before test execution.
-
-Actual Result/Behavior is recorded after test execution.
-
-We should never copy the expected result into the actual result without executing the test case.
-
-The test case can be designed before execution, but the actual result and final status must be updated during or after the execution.
-
-### **Q21. How do you write test cases using a Functional Verification Document or Product Verification Document?**
-
-**Answer:**
-
-A Functional Verification Document (FVD) or Product Verification Document (PVD) contains detailed information about the functionality, requirements and expected behavior of a product.
-
-As a tester, I refer to this document to understand the functionality and prepare appropriate test cases.
-
-**Process:**
-
-1. Read and understand the FVD/PVD.
-2. Identify all product functionalities.
-3. Identify the requirements and expected behaviors.
-4. Prepare high-level test scenarios.
-5. Derive positive and negative test cases.
-6. Identify the preconditions for each test case.
-7. Write detailed execution steps.
-8. Define expected behavior for every test case.
-9. Assign a unique Test Case ID.
-10. Keep actual result and status fields ready for execution.
-11. Review test cases for requirement coverage.
-12. Map requirements to test cases using the Traceability Matrix.
-
-**Example: RAID 5 Functionality**
-
-Suppose the FVD specifies that RAID 5 supports three or more compatible drives.
-
-Test Scenario:
-
-Verify RAID 5 creation functionality.
-
-Derived Test Cases:
-
-- Verify RAID 5 creation using three compatible drives.
-- Verify RAID 5 creation using four compatible drives.
-- Verify RAID 5 creation with fewer than three drives.
-- Verify that RAID 5 creation is rejected when no drives are selected.
-- Verify RAID 5 status after successful creation.
-- Verify RAID 5 behavior when one member drive fails.
-
-Each of these test cases must be documented using all seven mandatory fields defined in Q20.
-
-**Objective:**
-
-Ensure every functional requirement is covered by properly documented and executable test cases.
-
-### **Q22. What is the difference between Test Plan and Test Strategy?**
-
-**Answer:**
-
-**Test Strategy:**
-
-Test Strategy defines the overall approach that we follow for testing a product.
-
-It describes the testing methodologies, scope, approach and general testing activities.
-
-**Test Plan:**
-
-A Test Plan describes the testing activities planned for a particular release or testing cycle.
-
-It defines what test cases need to be executed for that release.
-
-According to my notes, we select the required test cases from the Master Test Suite and create a Test Plan for a particular release.
-
-| Test Strategy                         | Test Plan                                           |
-| ------------------------------------- | --------------------------------------------------- |
-| Overall testing approach              | Specific testing activities                         |
-| Defines how testing will be performed | Defines what will be tested in a particular release |
-| High-level document                   | More detailed execution-oriented document           |
-| Can be applicable across releases     | Usually prepared for a specific release or project  |
-
-### **Q23. What is a Test Suite, Test Cycle and Release Test Cycle? Explain the differences.**
-
-**Answer:**
-
-**1. Test Suite:**
-
-A Test Suite is a collection of multiple test cases.
-
-For example, a storage product may have separate test suites for RAID, drive discovery, performance and firmware testing.
-
-**2. Test Cycle:**
-
-A Test Cycle is a collection of test cases planned for a particular testing execution.
-
-We create a Test Cycle by selecting test cases from the Master Test Suite or Master Test Plan.
-
-**3. Release Test Cycle:**
-
-A Release Test Cycle is the execution of selected test cases for a particular product release.
-
-For every new release, we can create a new Test Cycle and update the execution results.
+Scalability testing verifies whether a system can handle an increase in workload, users, data or resources without unacceptable performance degradation.
 
 **Example:**
 
-Suppose we have 100 test cases.
+Suppose a storage system normally handles 100 client workloads.
 
-Release 1:
+We gradually increase the workload to 200 and 500 clients and observe how the system handles the additional load.
 
-- Create Release 1 Test Cycle.
-- Execute 100 test cases.
-- Update PASS/FAIL results.
+The objective is to understand whether the system can scale while maintaining acceptable performance.
 
-Release 2:
+---
 
-- Create Release 2 Test Cycle.
-- Execute the required test cases.
-- Update the results again.
+# SECTION 8 — BUG LIFE CYCLE AND DEFECT MANAGEMENT
 
-Whenever we execute test cases, we update their execution status.
-
-Initially, the status is Unexecuted. During execution, it becomes In Progress, and after execution, it becomes PASS or FAIL.
-
-### **Q24. What are Entry Criteria and Exit Criteria?**
-
-**Answer:**
-
-**Entry Criteria:**
-
-Entry criteria are the conditions that must be satisfied before starting testing.
-
-According to my notes, successful build installation on the testbed is an entry criterion.
-
-Other practical conditions include:
-
-- Test environment should be ready.
-- Required test cases should be available.
-- Required hardware and software configurations should be available.
-- Build should be successfully installed.
-
-**Exit Criteria:**
-
-Exit criteria are the conditions that must be satisfied before stopping or completing testing.
-
-According to my notes, when the product becomes sufficiently defect-free and the testing objectives are achieved, we can consider testing complete.
-
-Other practical conditions include:
-
-- Planned test cases should be executed.
-- Results should be documented.
-- Critical defects should be resolved or formally accepted.
-- Required testing reports should be prepared.
-
-**Example:**
-
-Suppose we have 1,000 test cases.
-
-| Build   | Defects |
-| ------- | ------- |
-| Build 1 | 50 bugs |
-| Build 2 | 5 bugs  |
-| Build 3 | 0 bugs  |
-
-After resolving the defects and satisfying the planned exit criteria, we can conclude the testing activity.
-
-### **Q25. What is a Traceability Matrix? Why do we use it?**
-
-**Answer:**
-
-A Traceability Matrix is also called a Requirement Traceability Matrix (RTM).
-
-It is a document that maps requirements or test scenarios to their corresponding test cases.
-
-We use it to:
-
-1. Verify whether all requirements are covered.
-2. Identify missing test cases.
-3. Track the execution status of test cases.
-4. Identify which functionality is affected by a failure.
-5. Ensure complete test coverage.
-
-**Example:**
-
-| Requirement   | Test Cases    | Status                       |
-| ------------- | ------------- | ---------------------------- |
-| Requirement 1 | TC1, TC2, TC3 | TC1 PASS, TC2 FAIL, TC3 PASS |
-| Requirement 2 | TC4, TC5      | TC4 PASS, TC5 PASS           |
-| Requirement 3 | TC6, TC7      | TC6 FAIL, TC7 Unexecuted     |
-
-Using the Traceability Matrix, we can easily identify which requirements have passed, failed or remain unexecuted.
-
-### **Q26. Explain the different Test Case Writing Techniques: Equivalence Partitioning, Boundary Value Analysis and Error Guessing.**
-
-**Answer:**
-
-There are three important test case writing techniques in my notes.
-
-**1. Equivalence Partitioning:**
-
-Equivalence Partitioning is a test case design technique in which we divide the input values into different groups or partitions.
-
-We select representative values from each partition instead of testing every possible value.
-
-**Example:**
-
-Suppose a password must contain a minimum of 8 characters and a maximum of 15 characters.
-
-We divide the inputs into three partitions:
-
-| Partition   | Input                   | Expected Result |
-| ----------- | ----------------------- | --------------- |
-| Below range | Less than 8 characters  | Invalid         |
-| Valid range | 8–15 characters         | Valid           |
-| Above range | More than 15 characters | Invalid         |
-
-We select representative values from each partition and execute the test cases.
-
-**2. Boundary Value Analysis:**
-
-Boundary Value Analysis is a test case design technique in which we test values at the boundaries of the supported range.
-
-**Example:**
-
-Suppose the valid password length is 8 to 15 characters.
-
-We test:
-
-- 7 characters – Invalid.
-- 8 characters – Valid.
-- 9 characters – Valid.
-- 14 characters – Valid.
-- 15 characters – Valid.
-- 16 characters – Invalid.
-
-This helps identify defects that occur at the minimum and maximum supported limits.
-
-**3. Error Guessing:**
-
-Error Guessing is a testing technique in which testers use their previous experience and knowledge to predict possible failure conditions.
-
-**Example:**
-
-Suppose I have previous experience testing RAID functionality.
-
-I know that RAID 5 requires a minimum number of drives.
-
-Based on that experience, I can design negative test cases such as attempting RAID 5 creation with insufficient drives.
-
-This helps identify issues that may not be covered through normal test case design techniques.
-
-### **Q27. Write five positive and five negative test cases for Google Chrome.**
-
-**Answer:**
-
-I would prepare separate positive and negative test cases to verify normal functionality and incorrect-input handling.
-
-For every test case, I record all seven mandatory fields.
-
-**A. Positive Test Cases**
-
-**TC01 – Verify Google Chrome Launch**
-
-| Field                  | Details                                                                                                    |
-| ---------------------- | ---------------------------------------------------------------------------------------------------------- |
-| Test Case ID           | TC_CHROME_001                                                                                              |
-| Summary                | Verify Chrome launches successfully                                                                        |
-| Preconditions          | Google Chrome is installed. Supported OS is running.                                                       |
-| Steps                  | 1. Navigate to the Chrome application. 2. Double-click the Chrome icon. 3. Wait for the browser to launch. |
-| Expected Behavior      | Chrome should launch successfully and display the browser window.                                          |
-| Actual Result/Behavior | Not executed yet.                                                                                          |
-| Status                 | Not Executed                                                                                               |
-
-**TC02 – Verify Valid Website URL**
-
-| Field                  | Details                                                                                |
-| ---------------------- | -------------------------------------------------------------------------------------- |
-| Test Case ID           | TC_CHROME_002                                                                          |
-| Summary                | Verify opening a valid website URL                                                     |
-| Preconditions          | Chrome is installed and can be launched. Internet connectivity is available, and the website is reachable. |
-| Steps                  | 1. Open Chrome. 2. Enter a valid URL such as `https://www.google.com`. 3. Press Enter. |
-| Expected Behavior      | The requested website should load successfully.                                        |
-| Actual Result/Behavior | Not executed yet.                                                                      |
-| Status                 | Not Executed                                                                           |
-
-**TC03 – Verify Refresh Functionality**
-
-| Field                  | Details                                                                                                 |
-| ---------------------- | ------------------------------------------------------------------------------------------------------- |
-| Test Case ID           | TC_CHROME_003                                                                                           |
-| Summary                | Verify webpage refresh functionality                                                                    |
-| Preconditions          | Chrome is installed and can be launched. Network connectivity is available, and a valid website is reachable. |
-| Steps                  | 1. Open a website. 2. Wait for it to load. 3. Click the Refresh button. 4. Wait for the page to reload. |
-| Expected Behavior      | The webpage should refresh successfully without unexpected browser errors.                              |
-| Actual Result/Behavior | Not executed yet.                                                                                       |
-| Status                 | Not Executed                                                                                            |
-
-**TC04 – Verify New Tab Functionality**
-
-| Field                  | Details                                                              |
-| ---------------------- | -------------------------------------------------------------------- |
-| Test Case ID           | TC_CHROME_004                                                        |
-| Summary                | Verify that Chrome opens a new tab                                   |
-| Preconditions          | Chrome is installed, and a user profile is available.                 |
-| Steps                  | 1. Open Chrome. 2. Press `Ctrl + T`. 3. Observe the browser window.  |
-| Expected Behavior      | A new tab should open successfully without closing the existing tab. |
-| Actual Result/Behavior | Not executed yet.                                                    |
-| Status                 | Not Executed                                                         |
-
-**TC05 – Verify Search Functionality**
-
-| Field                  | Details                                                                                       |
-| ---------------------- | --------------------------------------------------------------------------------------------- |
-| Test Case ID           | TC_CHROME_005                                                                                 |
-| Summary                | Verify searching using a valid keyword                                                        |
-| Preconditions          | Chrome is installed and can be launched. Internet connectivity and a working default search engine are available. |
-| Steps                  | 1. Open Chrome. 2. Enter a valid search keyword such as `Python programming`. 3. Press Enter. |
-| Expected Behavior      | Relevant search results should be displayed by the configured search engine.                  |
-| Actual Result/Behavior | Not executed yet.                                                                             |
-| Status                 | Not Executed                                                                                  |
-
-**B. Negative Test Cases**
-
-**TC06 – Verify Invalid URL Handling**
-
-| Field                  | Details                                                                                             |
-| ---------------------- | --------------------------------------------------------------------------------------------------- |
-| Test Case ID           | TC_CHROME_006                                                                                       |
-| Summary                | Verify Chrome handles a malformed URL                                                               |
-| Preconditions          | Chrome is installed and can be launched.                                                            |
-| Steps                  | 1. Open Chrome. 2. Enter a malformed URL such as `http://[invalid`. 3. Press Enter.                 |
-| Expected Behavior      | Chrome should reject the invalid URL or display an appropriate error. The browser should not crash. |
-| Actual Result/Behavior | Not executed yet.                                                                                   |
-| Status                 | Not Executed                                                                                        |
-
-**TC07 – Verify Unsupported URL Scheme Handling**
-
-| Field                  | Details                                                                                                                                             |
-| ---------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Test Case ID           | TC_CHROME_007                                                                                                                                       |
-| Summary                | Verify Chrome handles an unsupported URL scheme                                                                                                     |
-| Preconditions          | Chrome is installed and can be launched. No application handler is configured for the test scheme.                                                  |
-| Steps                  | 1. Open Chrome. 2. Enter an unsupported URL scheme such as `unknownscheme://test`. 3. Press Enter. 4. Observe the browser response.                 |
-| Expected Behavior      | Chrome should handle the unsupported scheme appropriately, for example by showing an error or handler prompt. The browser should remain responsive. |
-| Actual Result/Behavior | Not executed yet.                                                                                                                                   |
-| Status                 | Not Executed                                                                                                                                        |
-
-**TC08 – Verify Empty URL Handling**
-
-| Field                  | Details                                                                                              |
-| ---------------------- | ---------------------------------------------------------------------------------------------------- |
-| Test Case ID           | TC_CHROME_008                                                                                        |
-| Summary                | Verify Chrome handles an empty address-bar input                                                     |
-| Preconditions          | Chrome is running and a browser tab is open.                                                         |
-| Steps                  | 1. Focus the existing Chrome window. 2. Select the address bar. 3. Clear the existing text. 4. Press Enter. |
-| Expected Behavior      | Chrome should handle the empty input without crashing or displaying an unexpected application error. |
-| Actual Result/Behavior | Not executed yet.                                                                                    |
-| Status                 | Not Executed                                                                                         |
-
-**TC09 – Verify Website Access Without Network Connectivity**
-
-| Field                  | Details                                                                                                                    |
-| ---------------------- | -------------------------------------------------------------------------------------------------------------------------- |
-| Test Case ID           | TC_CHROME_009                                                                                                              |
-| Summary                | Verify website access when network connectivity is unavailable                                                             |
-| Preconditions          | Chrome is installed and can be launched. A valid website URL is known. Network connectivity can be disconnected safely.    |
-| Steps                  | 1. Disconnect the system from the network. 2. Open Chrome. 3. Enter the valid website URL. 4. Press Enter.                 |
-| Expected Behavior      | Chrome should display an appropriate connection error or unavailable-page response. The browser should remain operational. |
-| Actual Result/Behavior | Not executed yet.                                                                                                          |
-| Status                 | Not Executed                                                                                                               |
-
-**TC10 – Verify Refresh When Network Is Disconnected**
-
-| Field                  | Details                                                                                                                                                   |
-| ---------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Test Case ID           | TC_CHROME_010                                                                                                                                             |
-| Summary                | Verify refresh behavior when network connectivity is unavailable                                                                                          |
-| Preconditions          | Chrome is running, and a webpage has loaded successfully. Network connectivity can be disconnected safely.                                                |
-| Steps                  | 1. Disconnect network connectivity. 2. Click the Refresh button on the already loaded webpage. 3. Observe the browser response.                            |
-| Expected Behavior      | Chrome should handle the failed network request without crashing. The fresh webpage content should not be incorrectly reported as successfully retrieved. |
-| Actual Result/Behavior | Not executed yet.                                                                                                                                         |
-| Status                 | Not Executed                                                                                                                                              |
-
-**Test Case Execution Summary:**
-
-| Metric              | Count |
-| ------------------- | ----- |
-| Total Test Cases    | 10    |
-| Positive Test Cases | 5     |
-| Negative Test Cases | 5     |
-| Executed            | 0     |
-| Passed              | 0     |
-| Failed              | 0     |
-| Not Executed        | 10    |
-
-### **Q28. Write five positive and five negative test cases for RAID.**
-
-**Answer:**
-
-RAID testing is performed to verify whether the RAID Controller or Storage Array is working according to the defined RAID requirements.
-
-We need to verify RAID creation, drive compatibility, RAID status, data accessibility and fault handling.
-
-For these examples, we assume a supported hardware RAID controller and compatible drives.
-
-The minimum drive requirements used are:
-
-- RAID 0 – 2 drives.
-- RAID 1 – 2 drives.
-- RAID 5 – 3 drives.
-
-The tests should be performed using dedicated test drives without production data.
-
-**A. Positive Test Cases**
-
-**TC01 – Verify RAID 0 Creation**
-
-| Field                  | Details                                                                                                                                                              |
-| ---------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Test Case ID           | RAID_TC_001                                                                                                                                                          |
-| Summary                | Verify RAID 0 creation using two compatible drives                                                                                                                   |
-| Preconditions          | RAID Controller is detected and healthy. Two compatible Unconfigured Good drives are available. No existing data needs preservation on these drives.                 |
-| Steps                  | 1. Log in to the RAID Controller management utility. 2. Identify two available drives. 3. Select RAID 0. 4. Submit RAID creation. 5. Check the Virtual Drive status. |
-| Expected Behavior      | RAID 0 should be created successfully and enter the expected healthy state. The configured capacity should be available.                                             |
-| Actual Result/Behavior | Not executed yet.                                                                                                                                                    |
-| Status                 | Not Executed                                                                                                                                                         |
-
-**TC02 – Verify RAID 1 Creation**
-
-| Field                  | Details                                                                                                                                                    |
-| ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Test Case ID           | RAID_TC_002                                                                                                                                                |
-| Summary                | Verify RAID 1 creation using two compatible drives                                                                                                         |
-| Preconditions          | RAID Controller is detected and healthy. Two compatible drives are available. Both drives meet the supported RAID 1 requirements.                          |
-| Steps                  | 1. Open RAID management utility. 2. Select two available drives. 3. Select RAID 1. 4. Submit the configuration. 5. Verify RAID status and usable capacity. |
-| Expected Behavior      | RAID 1 should be created successfully. Both drives should participate in mirroring, and the Virtual Drive should enter the expected healthy state.         |
-| Actual Result/Behavior | Not executed yet.                                                                                                                                          |
-| Status                 | Not Executed                                                                                                                                               |
-
-**TC03 – Verify RAID 5 Creation**
-
-| Field                  | Details                                                                                                                                                               |
-| ---------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Test Case ID           | RAID_TC_003                                                                                                                                                           |
-| Summary                | Verify RAID 5 creation using three compatible drives                                                                                                                  |
-| Preconditions          | RAID Controller is detected and healthy. Three compatible drives are available. All drives satisfy the controller's RAID 5 requirements.                              |
-| Steps                  | 1. Open RAID management utility. 2. Select three compatible drives. 3. Select RAID 5. 4. Submit the configuration. 5. Verify the RAID Group and Virtual Drive status. |
-| Expected Behavior      | RAID 5 should be created successfully with distributed parity and the expected usable capacity. The RAID Group should enter the healthy state.                        |
-| Actual Result/Behavior | Not executed yet.                                                                                                                                                     |
-| Status                 | Not Executed                                                                                                                                                          |
-
-**TC04 – Verify Virtual Drive Creation on a RAID Group**
-
-| Field                  | Details                                                                                                                                                                                                                                   |
-| ---------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Test Case ID           | RAID_TC_004                                                                                                                                                                                                                               |
-| Summary                | Verify creation of a Virtual Drive or logical volume using an existing RAID Group                                                                                                                                                         |
-| Preconditions          | A healthy RAID Group exists. Sufficient free capacity is available. RAID Controller management access is available.                                                                                                                       |
-| Steps                  | 1. Open RAID management utility. 2. Select the healthy RAID Group or available drive group. 3. Select Create Virtual Drive. 4. Enter the required capacity and configuration. 5. Submit the request. 6. Verify the Virtual Drive details. |
-| Expected Behavior      | A Virtual Drive should be created successfully with the requested configuration and capacity.                                                                                                                                             |
-| Actual Result/Behavior | Not executed yet.                                                                                                                                                                                                                         |
-| Status                 | Not Executed                                                                                                                                                                                                                              |
-
-**TC05 – Verify RAID Health and Read/Write Operations**
-
-| Field                  | Details                                                                                                                                                                                                                               |
-| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Test Case ID           | RAID_TC_005                                                                                                                                                                                                                           |
-| Summary                | Verify RAID health and data accessibility after successful RAID creation                                                                                                                                                              |
-| Preconditions          | A RAID Group and Virtual Drive have been created successfully. The Virtual Drive is accessible to the test host. Initialization has completed, or the controller reports an operational state that supports host I/O. A safe test area is available. |
-| Steps                  | 1. Check RAID Group status. 2. Check Virtual Drive status and initialization progress. 3. Wait until initialization completes or the controller reports an operational state that supports host I/O, as defined by the product requirements. 4. Verify the logical device is detected by the OS. 5. Perform controlled write operations in the designated safe test area. 6. Read back the written data. 7. Compare the read data with the written data. |
-| Expected Behavior      | RAID should remain in the expected healthy state. I/O should begin only after the product-defined initialization/operational condition is reached. Read/write operations should complete successfully, and the retrieved data should match the written data. |
-| Actual Result/Behavior | Not executed yet.                                                                                                                                                                                                                     |
-| Status                 | Not Executed                                                                                                                                                                                                                          |
-
-**B. Negative Test Cases**
-
-**TC06 – Verify RAID 5 Creation with Insufficient Drives**
-
-| Field                  | Details                                                                                                                                                              |
-| ---------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Test Case ID           | RAID_TC_006                                                                                                                                                          |
-| Summary                | Verify RAID 5 creation is rejected when fewer than the minimum required drives are selected                                                                          |
-| Preconditions          | RAID Controller is detected and healthy. Only two compatible available drives are present.                                                                           |
-| Steps                  | 1. Open RAID management utility. 2. Select two available drives. 3. Attempt to create RAID 5. 4. Observe the controller response.                                    |
-| Expected Behavior      | RAID 5 creation should be rejected because the minimum requirement of three drives is not satisfied. An appropriate error or validation message should be displayed. |
-| Actual Result/Behavior | Not executed yet.                                                                                                                                                    |
-| Status                 | Not Executed                                                                                                                                                         |
-
-**TC07 – Verify RAID Creation Without Selecting Drives**
-
-| Field                  | Details                                                                                                                                                                |
-| ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Test Case ID           | RAID_TC_007                                                                                                                                                            |
-| Summary                | Verify RAID creation is rejected when no physical drives are selected                                                                                                  |
-| Preconditions          | RAID Controller is detected and healthy. RAID management utility is accessible.                                                                                        |
-| Steps                  | 1. Open RAID management utility. 2. Navigate to RAID creation. 3. Select a supported RAID level. 4. Do not select any physical drives. 5. Submit the creation request. |
-| Expected Behavior      | The controller should reject the request and display an appropriate validation message. No RAID Group or Virtual Drive should be created.                              |
-| Actual Result/Behavior | Not executed yet.                                                                                                                                                      |
-| Status                 | Not Executed                                                                                                                                                           |
-
-**TC08 – Verify RAID Degraded State After a Drive Failure**
-
-| Field                  | Details                                                                                                                                                                                                                                                         |
-| ---------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Test Case ID           | RAID_TC_008                                                                                                                                                                                                                                                     |
-| Summary                | Verify RAID enters Degraded state when one drive fails in a redundant RAID configuration                                                                                                                                                                        |
-| Preconditions          | A healthy RAID 5 configuration or a healthy RAID 1 configuration consisting of exactly two mirrored drives exists. The array contains test data. The controller and drive bay support the planned failure simulation or hot-swap procedure. |
-| Steps                  | 1. Verify that the RAID Group is healthy. 2. Identify a member drive. 3. Simulate its failure using a supported method or remove it according to the hardware service procedure. 4. Check the RAID Group status. 5. Verify whether the data remains accessible. |
-| Expected Behavior      | The controller should identify the failed drive. The RAID Group should enter Degraded state while remaining accessible within the RAID level's fault-tolerance limit. An appropriate alert or event should be generated.                                        |
-| Actual Result/Behavior | Not executed yet.                                                                                                                                                                                                                                               |
-| Status                 | Not Executed                                                                                                                                                                                                                                                    |
-
-**TC09 – Verify Unsupported RAID Configuration Is Rejected**
-
-| Field                  | Details                                                                                                                                                                   |
-| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Test Case ID           | RAID_TC_009                                                                                                                                                               |
-| Summary                | Verify rejection of RAID 6 creation with insufficient drives                                                                                                              |
-| Preconditions          | RAID Controller supports RAID 6. Only three compatible drives are available.                                                                                              |
-| Steps                  | 1. Open RAID management utility. 2. Select three drives. 3. Select RAID 6. 4. Submit the RAID creation request. 5. Observe the controller response.                       |
-| Expected Behavior      | RAID 6 creation should be rejected because four drives are the minimum required. An appropriate error should be reported, and no incomplete RAID Group should be created. |
-| Actual Result/Behavior | Not executed yet.                                                                                                                                                         |
-| Status                 | Not Executed                                                                                                                                                              |
-
-**TC10 – Verify RAID Behaviour When a Drive Fails During I/O**
-
-| Field                  | Details                                                                                                                                                                                                                                                                                                                                 |
-| ---------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Test Case ID           | RAID_TC_010                                                                                                                                                                                                                                                                                                                             |
-| Summary                | Verify RAID handles a single drive failure during an active I/O workload                                                                                                                                                                                                                                                                |
-| Preconditions          | A healthy RAID 5 test configuration exists. The Virtual Drive is accessible to the test host. Test data is available. The controller supports the planned drive-failure simulation or hot-swap procedure.                                                                                                                               |
-| Steps                  | 1. Verify RAID 5 is in a healthy state. 2. Start a controlled read/write workload on the Virtual Drive. 3. Simulate the failure or supported hot removal of one member drive. 4. Monitor RAID Controller events and logs. 5. Check the RAID Group state. 6. Verify data accessibility. 7. Stop the workload and inspect data integrity. |
-| Expected Behavior      | The controller should report the failed drive and transition RAID 5 into Degraded state. Since a single drive failure is within RAID 5 fault tolerance, the array should remain accessible. Any I/O errors during transition should be recorded and investigated. No silent data corruption should occur.                               |
-| Actual Result/Behavior | Not executed yet.                                                                                                                                                                                                                                                                                                                       |
-| Status                 | Not Executed                                                                                                                                                                                                                                                                                                                            |
-
-**Test Case Execution Summary:**
-
-| Metric              | Count |
-| ------------------- | ----- |
-| Total Test Cases    | 10    |
-| Positive Test Cases | 5     |
-| Negative Test Cases | 5     |
-| Executed            | 0     |
-| Passed              | 0     |
-| Failed              | 0     |
-| Not Executed        | 10    |
-
-**Important RAID Testing Precautions:**
-
-- Use dedicated test drives.
-- Do not perform destructive RAID testing on drives containing production data.
-- Confirm drive slot identification before removing a drive.
-- Check RAID fault tolerance before simulating a failure.
-- Record controller logs and event information.
-- Verify data integrity after fault-injection testing.
-- Follow the hardware vendor's hot-swap and recovery procedures.
-
-# **Section 4 – Build, Test Execution and Defect Management**
-
-### **Q29. What is a Build? What are DUT and SUT? How is a build released to testers?**
-
-**Answer:**
-
-**Build:**
-
-A build is a working version of software or firmware created by developers.
-
-Whenever developers implement new functionality, fix defects or make changes to existing code, they generate a new build and release it to testers.
-
-For software, source code such as C/C++ is compiled into an executable.
-
-For hardware devices, firmware is commonly provided as a binary file such as `.bin`.
-
-**DUT – Device Under Test:**
-
-DUT means Device Under Test.
-
-It is the hardware device on which we perform testing.
-
-**SUT – System Under Test:**
-
-SUT means System Under Test or Software Under Test.
-
-It is the complete system or software application that we are testing.
-
-**How do developers release a build?**
-
-According to my notes, developers can release builds through:
-
-1. JIRA tools.
-2. Shared servers.
-3. Jenkins.
-4. Shared folders.
-5. Email.
-
-**Example:**
-
-A firmware developer fixes a drive initialization defect and generates a new firmware build.
-
-The developer shares the build with the validation team. Testers install the build on the DUT and execute the relevant test cases.
-
-### **Q30. Explain the testing workflow from receiving a new build to executing test cases.**
-
-**Answer:**
-
-The testing workflow is:
-
-**Step 1 – Receive the Build**
-
-Developers release a new software or firmware build.
-
-**Step 2 – Understand Changes**
-
-We identify whether the build includes:
-
-- New functionality.
-- Defect fixes.
-- Changes to existing functionality.
-
-**Step 3 – Identify Impacted Test Cases**
-
-Based on the changes, we identify the test cases that need to be executed.
-
-**Step 4 – Prepare Test Plan**
-
-We select the required test cases from the Master Test Suite and prepare a Test Plan for the release.
-
-**Step 5 – Prepare Test Environment**
-
-We configure the required testbed and ensure the DUT/SUT is ready.
-
-**Step 6 – Install the Build**
-
-We install the received build on the testbed.
-
-**Step 7 – Execute Test Cases**
-
-We execute the planned test cases and record the results.
-
-**Step 8 – Analyze Results**
-
-We compare expected and actual results.
-
-**Step 9 – Raise Defects**
-
-If a test case fails because of product behaviour, we raise a bug and assign it to the developer.
-
-**Step 10 – Verify Fixes**
-
-After the developer provides a new build, we perform retesting and regression testing.
-
-### **Q31. How do you determine whether a test case has Passed or Failed? How do you update and report test results?**
-
-**Answer:**
-
-We determine PASS or FAIL by comparing the actual result with the expected result.
-
-**PASS:**
-
-If all the test case steps execute according to the expected behaviour, we mark the test case as PASS.
-
-**FAIL:**
-
-If one or more steps do not work according to the expected behaviour, we mark the test case as FAIL.
-
-**Example:**
-
-Test Case: Verify Google Chrome launch functionality.
-
-Expected Result: Google Chrome should open successfully.
-
-Actual Result: Google Chrome opens successfully.
-
-Result: PASS.
-
-If Google Chrome does not open, the result is FAIL.
-
-**Updating test results:**
-
-Initially, a test case is in the Not Executed state.
-
-During execution, we update it to In Progress.
-
-After execution, we update the result to PASS or FAIL. If an unmet precondition or dependency prevents execution, we mark it as BLOCKED. If the test case does not apply to the current product or configuration, we mark it as N/A.
-
-**Test Reporting:**
-
-We prepare reports containing:
-
-- Total test cases.
-- Executed test cases.
-- Passed test cases.
-- Failed test cases.
-- Defects raised.
-- Current testing status.
-
-We share the reports with the relevant team members and stakeholders.
-
-### **Q32. What is a Bug/Defect? Explain the complete Bug Life Cycle.**
+## Q32. What is a Bug/Defect? Explain the complete Bug Life Cycle.
 
 **Answer:**
 
 A bug is a deviation from the expected behaviour of a software product.
 
-Whenever a test case fails because the actual result is different from the expected result, we investigate the failure and identify whether it is a product defect.
+Whenever a test case fails because actual behaviour differs from expected behaviour, we investigate the failure and identify whether it is a product defect.
 
 The Bug Life Cycle describes the different stages through which a defect passes until it is resolved.
 
-**Bug Life Cycle:**
+### Bug Life Cycle
+
+```text
+         Test Case Execution
+                 |
+              PASS/FAIL
+                 |
+             Raise Bug
+                 |
+                NEW
+                 |
+                OPEN
+                 |
+              ASSIGNED
+                 |
+             IN PROGRESS
+                 |
+               FIXED
+                 |
+          Tester Verification
+                 |
+           +-----+-----+
+           |           |
+        Verified    Not Fixed
+           |           |
+         CLOSED     REOPENED
+                       |
+                    Developer
 ```
 
-Test Case Execution\
-|\
-PASS/FAIL\
-|\
-Raise Bug\
-|\
-NEW\
-|\
-OPEN\
-|\
-Assigned to\
-Developer\
-|\
-IN PROGRESS\
-|\
-FIXED\
-|\
-Tester Verification\
-|\
-+------+------+\
-\|             |\
-Verified       Not Fixed\
-\|             |\
-CLOSE        REOPEN\
-|\
-Developer
-
-```
-
-**Explanation:**
+### Explanation of Bug States
 
 1. **New:** Tester identifies and reports the defect.
 2. **Open:** Defect is reviewed and accepted for investigation.
@@ -1586,21 +1542,51 @@ Developer
 7. **Closed:** If the issue is resolved, tester closes the bug.
 8. **Reopened:** If the issue still exists, tester reopens the bug and assigns it back to the developer.
 
-Other possible resolutions include:
+The exact workflow and state names can vary depending on the organization's defect tracking tool.
 
-- Rejected/Invalid.
-- Duplicate.
-- Cannot Reproduce.
-- Deferred/Won't Fix.
-- False Alarm.
+---
 
-### **Q33. What are the different fields of a Bug Report?**
+## Q33. What do the bug resolutions Duplicate, Invalid, Won't Fix, Deferred and Cannot Reproduce mean?
 
 **Answer:**
 
-A Bug Report contains information required to understand, reproduce and investigate a defect.
+### 1. Duplicate
 
-The important fields are:
+If the same issue has already been reported by another tester or engineer, the new report can be marked Duplicate.
+
+Example:
+
+Two testers report the same login failure. The second report is linked to the existing defect.
+
+### 2. Invalid
+
+If the reported behaviour does not violate the requirement or is not a valid product defect, it can be marked Invalid.
+
+### 3. Won't Fix
+
+If the development team decides not to fix a reported issue, it can be marked Won't Fix.
+
+This may happen when the issue is accepted, has very low impact or is outside the planned product scope.
+
+### 4. Deferred
+
+If the bug is valid but the team plans to fix it in a future release, it can be marked Deferred for the current release.
+
+### 5. Cannot Reproduce
+
+If the developer cannot reproduce the issue using the provided steps or environment, the defect may be marked Cannot Reproduce.
+
+In this situation, testers should provide additional logs, steps and environment information.
+
+---
+
+## Q34. What are the different fields of a Bug Report? How do you report a defect?
+
+**Answer:**
+
+A Bug Report contains the information required to understand, reproduce and investigate a defect.
+
+Important fields include:
 
 1. **Project:** Project in which the defect is identified.
 2. **Issue Type:** Bug.
@@ -1608,31 +1594,50 @@ The important fields are:
 4. **Description:** Detailed explanation of the defect.
 5. **Steps to Reproduce:** Step-by-step procedure to reproduce the problem.
 6. **Expected Result:** Expected behaviour.
-7. **Actual Result:** Actual behaviour.
+7. **Actual Result:** Actual observed behaviour.
 8. **Assignee:** Developer responsible for investigating and fixing the bug.
 9. **Environment:** Testbed configuration in which the issue occurred.
-10. **Attachment:** Screenshots, logs and other supporting evidence.
-11. **Priority:** Urgency with which the issue needs to be fixed.
-12. **Severity:** Impact of the defect on product functionality.
+10. **Build Version:** Software or firmware build where the defect was observed.
+11. **Attachment:** Screenshots, logs and supporting evidence.
+12. **Priority:** Urgency with which the issue needs to be fixed.
+13. **Severity:** Impact of the defect on product functionality.
 
-**Examples of attachments:**
+**How do you report a defect?**
+
+1. Execute the test case and identify unexpected behaviour.
+2. Reproduce the issue.
+3. Verify the expected behaviour from the requirements.
+4. Collect logs and evidence.
+5. Check whether a similar defect already exists.
+6. Create a new defect in the tracking tool.
+7. Provide clear reproduction steps.
+8. Include expected and actual results.
+9. Attach supporting evidence.
+10. Assign the defect through the agreed workflow.
+
+**Example attachments:**
 
 - Script logs.
 - System logs.
 - Dump logs.
 - Screenshots.
+- Diagnostic information.
 
-### **Q34. What is the difference between Priority and Severity?**
+JIRA is one example of a defect tracking tool.
+
+---
+
+## Q35. What is the difference between Priority and Severity?
 
 **Answer:**
 
-**Priority:**
+### Priority
 
 Priority indicates how urgently a developer needs to fix a defect.
 
 It is mainly determined based on business importance and the urgency of the issue.
 
-According to my notes, priority levels are:
+Priority levels mentioned in our notes:
 
 1. Blocker.
 2. Critical.
@@ -1640,302 +1645,140 @@ According to my notes, priority levels are:
 4. Minor.
 5. Trivial.
 
-**Severity:**
+### Severity
 
-Severity indicates how seriously the bug affects product functionality.
+Severity indicates how seriously a defect affects product functionality.
 
-According to my notes:
+According to our notes:
 
 - Severity 1 – Highest.
 - Severity 5 – Lowest.
 
 **Difference:**
 
-| Priority                                           | Severity                                                  |
-| -------------------------------------------------- | --------------------------------------------------------- |
-| Indicates urgency of fixing the bug                | Indicates impact of the bug                               |
+| Priority | Severity |
+|---|---|
+| Indicates urgency of fixing the bug | Indicates impact of the bug |
 | Usually determined with business and project input | Usually assessed based on technical and functional impact |
-| Helps decide fixing order                          | Helps understand seriousness                              |
-| Blocker, Critical, Major, Minor, Trivial           | Severity 1 to 5 in the notes                              |
+| Helps decide fixing order | Helps understand seriousness |
+| Blocker, Critical, Major, Minor, Trivial | Severity 1 to 5 in the notes |
 
-### **Q35. Explain High Priority–High Severity, Low Priority–Low Severity, High Priority–Low Severity and Low Priority–High Severity with examples.**
-
-**Answer:**
+**Examples of different combinations:**
 
 **1. High Priority – High Severity**
 
-The defect has a serious impact on product functionality and must be fixed immediately.
+A production payment system is unable to process transactions.
 
-Examples:
-
-- Payment transaction failure.
-- Security breach exposing customer data.
-- Production application becoming completely unavailable.
+It has a major business and functional impact and requires immediate fixing.
 
 **2. Low Priority – Low Severity**
 
-The defect has minimal impact and does not affect important product functionality.
+A minor spelling mistake appears on a rarely used screen.
 
-Examples:
-
-- Typo in a support email.
-- Minor icon mismatch.
-- Small cosmetic issue.
+It has minimal impact and can be fixed later.
 
 **3. High Priority – Low Severity**
 
-The defect has a relatively small technical impact but needs immediate correction because of its business or customer importance.
+An incorrect company logo is displayed on the main homepage immediately before an important product launch.
 
-Examples:
-
-- Incorrect company logo displayed on the homepage.
-- Outdated message displayed to customers.
-- Notification showing incorrect content.
-- Broken links on an important webpage.
+The technical impact is small, but the business urgency is high.
 
 **4. Low Priority – High Severity**
 
-The defect has a serious functional impact but occurs in a rarely used feature or a less frequently accessed area.
+A rarely used, isolated feature has a serious crash defect, but the feature is scheduled for retirement and the business has formally accepted the risk.
 
-Examples:
+**Important:** Priority and severity are assessed based on actual business context and product impact. They are not always directly proportional.
 
-- Rare feature crashes the application.
-- Security issue affecting an isolated feature.
-- Failure in an administration-only function.
+---
 
-**Important:** Priority and severity are assessed based on the actual business context and product impact. They are not always directly proportional.
+# SECTION 9 — REQUIREMENT TRACEABILITY MATRIX (RTM)
 
-### **Q36. What do the bug resolutions Duplicate, Won't Fix, Cannot Reproduce and Deferred mean?**
+## Q36. What is a Requirement Traceability Matrix? Why do we use it?
 
 **Answer:**
 
-**1. Duplicate:**
+A Traceability Matrix is also called a Requirement Traceability Matrix (RTM).
 
-If the same bug has already been reported by another tester or engineer, the developer marks the new bug as Duplicate.
+It is a document that maps requirements to their corresponding test scenarios and test cases.
 
-Example: Two testers report the same login failure.
+We use it to:
 
-The second report is linked to the already existing bug.
-
-**2. Won't Fix:**
-
-If the development team decides not to fix the reported issue, the defect can be marked Won't Fix.
-
-It may be because the issue is not considered important enough to fix or the expected behaviour is accepted.
-
-**3. Cannot Reproduce:**
-
-If the developer cannot reproduce the issue using the provided steps or environment, the defect may be marked Cannot Reproduce.
-
-In this case, testers should provide additional logs, steps and environment information.
-
-**4. Deferred:**
-
-If the bug is valid but the developer plans to fix it in a future release, it can be marked Deferred for the current release.
-
-### **Q37. When multiple testers report the same issue, how do you identify and avoid duplicate bugs?**
-
-**Answer:**
-
-When multiple testers report the same issue, we should first check the existing bug database before raising another defect.
-
-My approach is:
-
-1. Search the existing bug tracking tool for similar issues.
-2. Check the bug summary and description.
-3. Compare the steps to reproduce.
-4. Verify whether the actual and expected results are the same.
-5. Check the affected functionality and environment.
-6. If the issue is the same, update the existing bug or link the new finding to it.
-7. Raise a new bug only when the issue is genuinely different.
-
-This avoids duplicate bug reports and unnecessary work for developers and testers.
-
-### **Q38. What is the tester's approach when a developer closes a bug as Invalid?**
-
-**Answer:**
-
-If a developer closes a bug as Invalid, I first verify the reported issue again.
-
-My approach is:
-
-1. Review the bug description.
-2. Verify the requirement or Functional Verification Document.
-3. Execute the same steps again.
-4. Check the expected and actual behaviour.
-5. Collect supporting evidence such as screenshots and logs.
-6. Verify whether the issue is genuinely valid.
-7. Discuss the issue with the developer and provide the evidence.
-8. If the issue is reproducible and violates the requirement, request reopening or reassigning the bug through the agreed defect management process.
-
-If the behaviour is actually correct according to the requirement, I will accept the Invalid resolution.
-
-### **Q39. What are the debugging steps you follow when a Test Case fails?**
-
-**Answer:**
-
-Whenever a test case fails, I follow a systematic debugging approach.
-
-**Step 1 – Verify the Failure**
-
-I execute the failed test case again and confirm whether the failure is reproducible.
-
-**Step 2 – Check Expected and Actual Results**
-
-I compare the expected result with the actual result and identify the exact deviation.
-
-**Step 3 – Check Test Steps**
-
-I verify whether all test case steps were executed correctly.
-
-**Step 4 – Check the Test Environment**
-
-I verify the testbed configuration, hardware connections, build version and other setup requirements.
-
-**Step 5 – Check Logs**
-
-I collect and analyse the relevant logs, screenshots and diagnostic information.
-
-**Step 6 – Identify the Failure Category**
-
-I investigate whether the issue is related to:
-
-- Script.
-- Test setup.
-- Product functionality.
-
-**Step 7 – Reproduce and Isolate**
-
-I try to reproduce the issue and isolate the failure condition.
-
-**Step 8 – Raise a Bug**
-
-If it is a product issue, I create a bug with the reproduction steps, expected and actual results, environment details and supporting evidence.
-
-### **Q40. How do you determine whether a test failure is caused by a Script Issue, Setup Issue or Product Issue?**
-
-**Answer:**
-
-Whenever a test case fails, we should not immediately conclude that the product has a defect.
-
-First, we need to identify the failure source.
-
-**1. Script Issue:**
-
-A script issue occurs when the automation script itself is incorrect.
-
-Examples:
-
-- Incorrect command.
-- Wrong input parameters.
-- Incorrect validation logic.
-- Wrong expected result defined in the script.
-
-Approach:
-
-- Review the automation script.
-- Execute the same operation manually.
-- Compare the manual result with the automation result.
-- Correct the script if the product works manually.
-
-**2. Setup Issue:**
-
-A setup issue occurs when the test environment is not configured correctly.
-
-Examples:
-
-- Incorrect hardware connections.
-- Missing device configuration.
-- Incorrect testbed settings.
-- Required services not running.
-
-Approach:
-
-- Verify the test environment.
-- Check the hardware connections.
-- Verify the configuration.
-- Reconfigure the testbed if required.
-- Execute the test case again.
-
-**3. Product Issue:**
-
-A product issue occurs when the product does not behave according to the expected requirements even though the test script and setup are correct.
-
-Approach:
-
-- Verify the requirement.
-- Reproduce the issue.
-- Execute the test manually if needed.
-- Collect relevant logs and evidence.
-- Raise a defect with complete reproduction steps.
-
-**Summary:**
-
-| Failure Type  | Main Investigation                                  |
-| ------------- | --------------------------------------------------- |
-| Script Issue  | Validate automation code and execution logic        |
-| Setup Issue   | Validate test environment and configuration         |
-| Product Issue | Validate product functionality against requirements |
-
-### **Q41. How do you avoid work backlogs and ensure testing activities are completed on time?**
-
-**Answer:**
-
-To avoid work backlogs, we need proper planning, prioritization and continuous tracking of testing activities.
-
-My approach is:
-
-1. Prepare a clear Test Plan.
-2. Divide work into manageable tasks.
-3. Prioritize important and critical test cases.
-4. Assign responsibilities to team members.
-5. Track daily progress.
-6. Identify blockers as early as possible.
-7. Communicate delays and dependencies to the team.
-8. Complete high-priority testing activities first.
-9. Move incomplete work into the backlog and plan it appropriately in the next sprint.
-10. Review progress regularly during daily Scrum meetings.
-
-This helps us maintain a clear understanding of pending work and complete testing activities according to the release schedule.
-
-# **Section 5 – Agile and Scrum Methodology**
-
-### **Q42. What is Agile? Explain its principles and approach to software development.**
-
-**Answer:**
-
-Agile is a software development methodology in which development happens iteratively and incrementally.
-
-It focuses on collaboration between developers, testers and customers.
-
-In the Agile model, requirements can evolve during development, and coding and testing happen in parallel.
-
-**Main principles covered in my notes:**
-
-1. Customer collaboration.
-2. Continuous communication between team members.
-3. Iterative development.
-4. Frequent delivery of working software.
-5. Coding and testing in parallel.
-6. Continuous feedback and improvement.
+1. Verify whether all requirements are covered.
+2. Identify missing test cases.
+3. Track test execution status.
+4. Identify which functionality is affected by a failure.
+5. Ensure requirement coverage.
+6. Support impact analysis when requirements change.
 
 **Example:**
 
-Suppose we are developing a storage management application.
+| Requirement | Test Cases | Execution Status |
+|---|---|---|
+| RAID creation | TC01, TC02, TC03 | TC01 PASS, TC02 PASS, TC03 FAIL |
+| Drive detection | TC04, TC05 | TC04 PASS, TC05 PASS |
+| LUN mapping | TC06, TC07 | TC06 FAIL, TC07 Not Executed |
 
-Instead of developing the complete application at once, we divide the work into smaller sprints.
+Using the RTM, we can identify which requirements have passed, failed or remain unexecuted.
 
-In each sprint, developers implement some functionality, testers verify it, and the team reviews the results.
+**How is RTM useful during requirement changes?**
 
-This allows the team to identify defects and make improvements continuously.
+Suppose a new requirement is introduced for RAID rebuild behaviour.
 
-### **Q43. What is the difference between the Waterfall Model and Agile Model?**
+Using the RTM, we can identify the related test cases and add or update them to ensure the new requirement is covered.
+
+---
+
+# SECTION 10 — ENTRY AND EXIT CRITERIA
+
+## Q37. What are Entry Criteria and Exit Criteria?
 
 **Answer:**
 
-According to my notes, Waterfall and Agile are two different software development models.
+### Entry Criteria
 
-**Waterfall Model:**
+Entry criteria are the conditions that must be satisfied before starting a testing activity.
+
+Examples:
+
+- Build should be successfully installed.
+- Test environment should be ready.
+- Required hardware and software configurations should be available.
+- Required test cases should be prepared.
+- Test data should be available.
+- Required resources and permissions should be available.
+
+### Exit Criteria
+
+Exit criteria are the conditions that must be satisfied before completing a testing activity or release test cycle.
+
+Examples:
+
+- Planned test cases should be executed.
+- Execution results should be documented.
+- Critical defects should be resolved or formally accepted.
+- Required regression testing should be completed.
+- Testing reports should be prepared.
+- Testing objectives should be achieved.
+
+**Example:**
+
+Suppose a release contains 1,000 planned test cases.
+
+Before starting testing, we verify the build, test environment and test cases.
+
+Before completing testing, we review executed test cases, failed cases, outstanding defects and the agreed release criteria.
+
+Testing should be considered complete only when the defined exit criteria are satisfied or formally accepted by the responsible stakeholders.
+
+---
+
+# SECTION 11 — SOFTWARE DEVELOPMENT MODELS
+
+## Q38. Explain Waterfall Model, V-Model and Agile Model. What are their differences?
+
+**Answer:**
+
+### 1. Waterfall Model
 
 Waterfall is a sequential software development model.
 
@@ -1951,228 +1794,257 @@ The stages are:
 6. Support.
 7. End of Life.
 
-**Agile Model:**
+Testing generally happens after the development phase is completed.
 
-Agile is an iterative development model.
+### 2. V-Model
 
-Development and testing activities happen in parallel, and requirements can evolve through collaboration with customers.
+V-Model stands for Verification and Validation Model.
 
-| Waterfall Model                                      | Agile Model                                      |
-| ---------------------------------------------------- | ------------------------------------------------ |
-| Sequential development                               | Iterative development                            |
-| One phase is completed before moving to the next     | Work is divided into sprints                     |
-| Changes are difficult after moving to the next phase | Changes can be incorporated during development   |
-| Development and testing happen in separate stages    | Coding and testing happen in parallel            |
-| Suitable for projects with stable requirements       | Suitable for projects with changing requirements |
+It is a development model in which each development phase has a corresponding testing phase.
 
-### **Q44. What is Scrum? What are the responsibilities of a Scrum Master?**
+The left side focuses on verification and development activities.
 
-**Answer:**
+The right side focuses on corresponding testing and validation activities.
 
-Scrum is a framework consisting of rules and standards used to implement Agile methodology.
+Typical relationships include:
 
-It helps teams organize development and testing activities into smaller iterations called sprints.
+| Development Phase | Corresponding Testing Phase |
+|---|---|
+| Requirements analysis | Acceptance Testing |
+| System design | System Testing |
+| High-level design | Integration Testing |
+| Low-level/module design | Unit Testing |
+| Coding | Implementation point at the bottom of the V |
 
-**Scrum Master:**
+The purpose is to plan testing activities early during development.
 
-A Scrum Master is responsible for creating and managing the sprint process.
+### 3. Agile Model
 
-Responsibilities mentioned in my notes include:
+Agile is an iterative and incremental development approach.
 
-1. Creating and managing sprints.
-2. Creating user stories and subtasks.
-3. Organizing daily Scrum meetings.
-4. Conducting sprint planning meetings.
-5. Discussing work assignments with team members.
-6. Monitoring sprint progress.
-7. Helping the team identify and resolve blockers.
+Development and testing activities happen in smaller cycles called iterations or sprints.
 
-The Scrum Master coordinates with developers, testers, team leads and other team members.
+Requirements can evolve through collaboration and feedback.
 
-### **Q45. What is a Sprint? Explain Sprint duration and how work is planned.**
+**Difference:**
 
-**Answer:**
+| Waterfall | V-Model | Agile |
+|---|---|---|
+| Sequential development | Verification and validation model | Iterative and incremental development |
+| Testing generally follows development | Testing is planned alongside development phases | Testing happens continuously during iterations |
+| Changes can be costly after a phase is completed | Testing is associated with each development phase | Changes can be incorporated through feedback |
+| Suitable for stable requirements | Suitable when structured verification and validation are needed | Suitable for evolving requirements |
 
-A Sprint is a fixed duration of time during which an assigned set of tasks or requirements is completed.
+---
 
-According to my notes, the sprint duration is generally 2 to 3 weeks.
+# SECTION 12 — AGILE AND SCRUM
 
-For example:
-
-- Week 1 – Sprint 1.
-- Week 2 – Sprint 1.
-- Week 3 – Sprint 2.
-
-**Sprint Planning Process:**
-
-1. Scrum Master conducts the sprint planning meeting.
-2. Product Owner or Team Lead discusses requirements.
-3. User stories are selected for the sprint.
-4. Subtasks are created for each user story.
-5. Tasks are assigned to developers and testers.
-6. Sprint execution starts.
-7. Team members update their task status.
-8. After completing the work, subtasks and user stories are closed.
-9. Sprint review and retrospective activities are performed.
-
-### **Q46. What are Epic, User Story and Subtask? Explain with examples.**
+## Q39. What is Agile? What is Scrum? Explain the responsibilities of a Scrum Master.
 
 **Answer:**
 
-**1. Epic:**
+### Agile
 
-An Epic is a large requirement or functionality that contains multiple related user stories.
+Agile is an iterative and incremental software development approach.
 
-According to my notes, an Epic can be created once during a project lifecycle or at the beginning of a major project phase.
+It focuses on:
 
-**2. User Story:**
+1. Customer collaboration.
+2. Continuous communication.
+3. Iterative development.
+4. Frequent delivery of working software.
+5. Continuous feedback.
+6. Continuous improvement.
 
-A User Story is a description of the type of work or functionality that needs to be completed by the team.
+Development and testing activities happen in parallel during iterations.
 
-It acts as a template describing the requirement to be implemented or tested.
+### Scrum
+
+Scrum is a framework used to implement Agile principles.
+
+It helps teams organize development and testing activities into smaller iterations called Sprints.
+
+### Scrum Master
+
+A Scrum Master is responsible for helping the team understand and follow Scrum practices effectively.
+
+Responsibilities include:
+
+1. Facilitating Scrum events.
+2. Helping the team identify and resolve blockers.
+3. Encouraging communication and collaboration.
+4. Supporting sprint planning.
+5. Helping maintain transparency in sprint progress.
+6. Coaching the team on Scrum practices.
+7. Supporting continuous improvement.
+
+**Important clarification:**
+
+The Product Owner is responsible for managing and ordering the Product Backlog.
+
+Developers are responsible for planning and executing the work in the Sprint Backlog.
+
+The Scrum Master facilitates the Scrum process; the role is not simply to assign every task to team members.
+
+---
+
+## Q40. What are Sprint, Epic, User Story, Subtask and Story Points?
+
+**Answer:**
+
+### 1. Sprint
+
+A Sprint is a fixed period during which the Scrum team works to achieve a defined objective.
+
+In many teams, Sprints last between one and four weeks.
+
+### 2. Epic
+
+An Epic is a large requirement or functionality that can be divided into multiple related User Stories.
+
+### 3. User Story
+
+A User Story describes a requirement from the perspective of a user.
+
+A common format is:
+
+As a [user], I want [functionality], so that [benefit].
 
 **Example:**
 
 As a tester, I want to verify RAID creation functionality so that I can confirm whether the storage system creates RAID groups correctly.
 
-**3. Subtask:**
+### 4. Subtask
 
-A Subtask is a smaller part of a User Story.
+A Subtask is a smaller work item created under a larger User Story.
 
-Each engineer can be assigned separate subtasks to complete the work.
-
-**Example:**
+Example:
 
 User Story: Verify RAID functionality.
 
 Subtasks:
 
-- Subtask 1: Prepare RAID test cases.
-- Subtask 2: Configure the test environment.
-- Subtask 3: Execute RAID test cases.
-- Subtask 4: Prepare the test report.
+- Prepare RAID test cases.
+- Configure the test environment.
+- Execute RAID test cases.
+- Prepare the test report.
 
-### **Q47. What are Story Points? Why do we use them in Agile?**
+### 5. Story Points
 
-**Answer:**
+Story Points are used to estimate the relative effort, complexity and uncertainty involved in completing a User Story.
 
-Story Points are used in Agile to estimate the relative effort or complexity required to complete a user story.
+Example:
 
-According to my notes, story points are assigned based on the priority and importance of the particular work.
+| User Story | Story Points |
+|---|---:|
+| Verify basic functionality | 2 |
+| Execute regression testing | 5 |
+| Perform complex performance testing | 8 |
 
-**Example:**
+Higher story points generally indicate greater relative complexity or effort.
 
-Suppose we have three user stories:
+Story points are not a direct measurement of working hours or business priority.
 
-| User Story                          | Story Points |
-| ----------------------------------- | ------------ |
-| Verify basic functionality          | 2            |
-| Execute regression testing          | 5            |
-| Perform complex performance testing | 8            |
+---
 
-Higher story points generally indicate that the task requires more effort or complexity.
-
-We use story points to:
-
-1. Estimate the effort required.
-2. Plan sprint workloads.
-3. Compare the relative complexity of tasks.
-4. Understand the team's capacity.
-
-*Additional clarification:* Story points are primarily estimates of relative effort, complexity and uncertainty; they are not a direct measure of priority or working hours.
-
-### **Q48. What is a Product Backlog and Sprint Backlog? Explain Sprint Planning, Daily Scrum/Stand-up, Sprint Review and Retrospective meetings.**
+## Q41. What are Product Backlog and Sprint Backlog? Explain the important Scrum meetings.
 
 **Answer:**
 
-**1. Product Backlog:**
+### 1. Product Backlog
 
-A Product Backlog is a prioritized list of requirements, features, improvements and defects that need to be completed for the product.
+A Product Backlog is an ordered list of product requirements, features, improvements and defects that need to be addressed.
 
-It contains the overall pending work for the product.
+The Product Owner is responsible for managing and ordering the Product Backlog.
 
-**2. Sprint Backlog:**
+### 2. Sprint Backlog
 
-A Sprint Backlog contains the selected user stories and tasks that the team plans to complete during a particular sprint.
+A Sprint Backlog contains the selected Product Backlog items, the plan for delivering them and the work required to achieve the Sprint Goal.
 
-According to my notes, backlog also refers to remaining work from the current sprint that can be moved to the next sprint when it cannot be completed.
+The Developers manage the work required to achieve the Sprint Goal.
 
-**3. Sprint Planning Meeting:**
+### Important Scrum Meetings/Events
 
-Sprint Planning happens before starting a sprint.
+**1. Sprint Planning**
 
-During this meeting:
+Sprint Planning happens at the beginning of a Sprint.
 
-- Scrum Master participates.
-- Product Owner discusses requirements.
-- Team Lead discusses requirements and priorities.
-- User stories are selected.
-- Subtasks are created and assigned.
+During this event:
 
-**4. Daily Scrum / Stand-up Meeting:**
+- The Product Owner explains the important requirements.
+- The Scrum Team discusses the Sprint Goal.
+- Product Backlog items are selected.
+- Developers plan the required work.
 
-It is a daily meeting conducted by the Scrum Master.
+**2. Daily Scrum / Stand-up**
 
-Team members discuss:
+This is a short daily event for Developers to inspect progress towards the Sprint Goal and adapt their plan.
 
-- What work they completed yesterday.
-- What work they plan to do today.
-- What issues or blockers they are facing.
+Team members commonly discuss:
 
-Developers and testers participate in the meeting.
+- What they completed.
+- What they plan to do next.
+- Any blockers or issues.
 
-**5. Sprint Review Meeting:**
+**3. Sprint Review**
 
-A Sprint Review is conducted at the end of a sprint.
+Sprint Review happens at the end of a Sprint.
 
-The team presents and reviews the completed work and checks whether the sprint objectives have been achieved.
+The team reviews the completed work with stakeholders and discusses what should happen next.
 
-**6. Retrospective Meeting:**
+**4. Sprint Retrospective**
 
-A Retrospective Meeting is conducted after the sprint.
+The Retrospective happens after the Sprint Review and before the next Sprint Planning.
 
 The team discusses:
 
-- What went well in the previous sprint.
+- What went well.
 - What did not go well.
 - What problems occurred.
-- What improvements are required for the next sprint.
+- What improvements are required.
 
 **Example:**
 
-Suppose we completed a two-week sprint for RAID functionality validation.
+Suppose we complete a two-week Sprint for RAID functionality validation.
 
-During the retrospective meeting, the team discusses test execution delays, environment issues, defects and automation improvements before planning the next sprint.
+During Sprint Review, the team demonstrates the completed RAID validation work.
 
-# **Testing – Final Completion Summary**
+During the Retrospective, the team discusses test execution delays, environment problems and possible improvements for the next Sprint.
 
-## **Important concepts to retain for interviews**
+---
 
-The following concepts are particularly important across the question bank:
+# FINAL TESTING INTERVIEW REVISION
 
-| Concept            | Key point                                              |
-| ------------------ | ------------------------------------------------------ |
-| Manual Testing     | Testing without depending on automation scripts        |
-| Automation Testing | Executing test cases using scripts or tools            |
-| White Box Testing  | Testing with knowledge of internal code                |
-| Black Box Testing  | Testing without internal code knowledge                |
-| Grey Box Testing   | Combination of White Box and Black Box                 |
-| SDLC               | Complete software development lifecycle                |
-| STLC               | Complete software testing lifecycle                    |
-| Regression Testing | Checking existing functionality after changes          |
-| Retesting          | Verifying previously failed test cases after fixes     |
-| Smoke Testing      | Basic build verification                               |
-| Sanity Testing     | Focused testing of important or impacted functionality |
-| Test Scenario      | High-level functionality to test                       |
-| Test Case          | Detailed steps to verify functionality                 |
-| Test Plan          | Planned testing activities for a release               |
-| Test Suite         | Collection of test cases                               |
-| RTM                | Mapping requirements to test cases                     |
-| Priority           | Urgency of fixing a defect                             |
-| Severity           | Impact of a defect                                     |
-| Agile              | Iterative development methodology                      |
-| Scrum              | Framework used to organize Agile work                  |
-| Sprint             | Fixed period for completing planned work               |
+## Important Differences to Remember
 
-**Testing preparation is complete.**
-```
+| Topic | Key Difference |
+|---|---|
+| Manual vs Automation | Human execution vs script-based execution |
+| White Box vs Black Box | Internal code knowledge vs external functionality |
+| SDLC vs STLC | Product development lifecycle vs testing lifecycle |
+| Test Scenario vs Test Case | What to test vs how to test |
+| Equivalence Partitioning vs BVA | Representative input groups vs boundary values |
+| Functional vs Non-Functional | What the product does vs how it behaves |
+| Regression vs Retesting | Existing functionality after changes vs verification of a defect fix |
+| Smoke vs Sanity | Basic build stability vs focused change verification |
+| Alpha vs Beta | Developer's environment vs external/customer environment |
+| Priority vs Severity | Urgency of fixing vs impact of defect |
+| Waterfall vs V-Model vs Agile | Sequential vs verification/validation mapping vs iterative approach |
+| Product Backlog vs Sprint Backlog | Overall product work vs work selected and planned for a Sprint |
+
+## Most Important Practical Interview Scenarios
+
+1. A new build is provided. Explain your complete testing workflow.
+2. A test case fails. How do you determine whether it is a script, setup or product issue?
+3. A developer says the reported issue is invalid. How do you handle it?
+4. A developer provides a fixed build. What testing do you perform?
+5. How do you prepare test cases from an FVD/PVD?
+6. How do you ensure every requirement has corresponding test cases?
+7. How do you report a defect with sufficient evidence?
+8. How do you decide whether a defect is high priority or high severity?
+9. How do you decide which test cases should be automated?
+10. Write positive and negative test cases for a practical product such as an elevator or RAID system.
+
+---
+
+# END OF TESTING PREPARATION DOCUMENT

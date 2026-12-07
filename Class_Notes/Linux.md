@@ -1,2974 +1,2961 @@
-# **Linux – Complete Interview Questions & Answers**
+# SUBJECT 2 — LINUX AND NETWORKING
+## Complete Interview Questions and Answers
 
-# **Section 1 – Linux Fundamentals**
+---
 
-### **Q1. What is Linux? Explain its features and list some commonly used Linux distributions.**
+# SECTION 1 — LINUX FUNDAMENTALS
 
-**Answer:**
-
-Linux is a free and open-source, Unix-like operating system.
-
-It acts as an interface between users, applications and computer hardware.
-
-Linux is widely used in servers, desktops and enterprise environments.
-
-**Features of Linux:**
-
-1. **Open Source:** Linux source code is freely available.
-2. **Multi-User:** Multiple users can access the system.
-3. **Multitasking:** Linux can execute multiple processes simultaneously.
-4. **Security:** Linux provides user permissions and access control.
-5. **Command-Line Interface:** We can perform operations using shell commands.
-6. **Hardware Support:** Linux supports different types of hardware.
-7. **Case Sensitive:** Linux differentiates between uppercase and lowercase filenames.
-
-**Common Linux distributions:**
-
-- Red Hat Enterprise Linux (RHEL).
-- CentOS.
-- Ubuntu.
-- SUSE Linux.
-- Debian.
-- Fedora.
-- Rocky Linux.
-
-### **Q2. What are Single-User and Multi-User Operating Systems? Explain the difference between Windows and Linux.**
+## Q1. What is Linux? Explain Linux architecture.
 
 **Answer:**
 
-There are two types of operating systems based on user access.
+Linux is an open-source, Unix-like operating system based on the Linux kernel.
 
-**1. Single-User Operating System:**
+It acts as an interface between applications and computer hardware. It manages system resources such as CPU, memory, storage devices and connected hardware.
 
-A single-user operating system allows one user to use the system at a time.
+Linux is widely used in:
+- Servers.
+- Enterprise storage systems.
+- Cloud infrastructure.
+- Embedded systems.
+- Desktop computers.
+- Networking devices.
 
-Example mentioned in my notes: Windows.
+### Linux Architecture
 
-**2. Multi-User Operating System:**
+Linux architecture can be understood through the following layers:
 
-A multi-user operating system allows multiple users to access the system at the same time.
+1. **Hardware Layer:** Contains physical components such as CPU, RAM, storage devices and network interfaces.
+2. **Kernel Layer:** The kernel manages hardware resources, memory, processes, filesystems and device drivers.
+3. **Shell Layer:** The shell provides an interface through which users execute commands and interact with the operating system.
+4. **Application and Utility Layer:** Contains applications, utilities and system tools.
+5. **User Layer:** Users interact with the operating system through applications or command-line interfaces.
 
-Example: Linux.
+**Architecture representation:**
 
-**Difference between Windows and Linux:**
+```text
+          Users
+             |
+       Applications
+             |
+           Shell
+             |
+          Kernel
+             |
+          Hardware
+      CPU | RAM | Storage
+```
 
-| Feature           | Windows                                                         | Linux                                                |
-| ----------------- | --------------------------------------------------------------- | ---------------------------------------------------- |
-| User access       | Traditionally described as single-user in the notes             | Multi-user                                           |
-| Interface         | Mainly GUI-oriented                                             | Both CLI and GUI                                     |
-| Source code       | Not open source                                                 | Open source                                          |
-| Virtualization    | Requires virtualization software for many virtualization setups | Supports virtualization technologies                 |
-| Security          | Less secure according to the comparison in the notes            | More secure according to the comparison in the notes |
-| Case sensitivity  | Generally case-insensitive for filenames                        | Case-sensitive                                       |
-| Command interface | Command Prompt / PowerShell                                     | Shell such as Bash                                   |
+**What is the role of the Linux Kernel?**
 
-### **Q3. What is the difference between Desktop OS and Server OS?**
+The kernel is the core component of Linux.
 
-**Answer:**
-
-**Desktop OS:**
-
-A Desktop Operating System is designed for personal use on laptops, desktops and workstations.
-
-Examples:
-
-- Windows 10/11.
-- macOS.
-- Ubuntu Desktop.
-
-**Server OS:**
-
-A Server Operating System is designed to manage network services, applications, databases and multiple user connections.
-
-Examples:
-
-- Windows Server.
-- Red Hat Enterprise Linux.
-- Ubuntu Server.
-- CentOS.
-
-**Differences:**
-
-| Desktop OS                                                    | Server OS                                             |
-| ------------------------------------------------------------- | ----------------------------------------------------- |
-| Designed for personal use                                     | Designed for managing servers and services            |
-| Mainly used on laptops and desktops                           | Used on physical servers                              |
-| Usually provides GUI                                          | Often managed using CLI                               |
-| Supports user applications such as browsers and media players | Supports databases, web servers and network services  |
-| Optimized for user experience                                 | Optimized for stability, speed and uptime             |
-| Generally used by individuals                                 | Generally used by IT administrators and organizations |
-
-### **Q4. What are the different root directories in Linux? Explain the purpose of important directories.**
-
-**Answer:**
-
-Linux follows a hierarchical filesystem structure starting from the root directory `/`.
-
-Important directories include:
-
-| Directory | Purpose                                          |
-| --------- | ------------------------------------------------ |
-| `/`       | Root directory; starting point of the filesystem |
-| `/bin`    | Essential user commands                          |
-| `/sbin`   | System administration commands                   |
-| `/boot`   | Kernel and bootloader-related files              |
-| `/dev`    | Device files                                     |
-| `/etc`    | System configuration files                       |
-| `/home`   | User home directories                            |
-| `/root`   | Root user's home directory                       |
-| `/lib`    | Essential shared libraries                       |
-| `/usr`    | User applications, utilities and libraries       |
-| `/var`    | Variable data such as logs                       |
-| `/tmp`    | Temporary files                                  |
-| `/mnt`    | Temporary mount point                            |
-| `/media`  | Mount points for removable media                 |
-| `/proc`   | Process and kernel information                   |
-| `/sys`    | Kernel and hardware device information           |
-
-**Example:**
-
-When we want to check system logs, we use `/var/log`.
-
-When we want to check system configuration files, we use `/etc`.
-
-# **Section 2 – Linux Booting Process**
-
-### **Q5. What are the different stages involved in the Linux booting process? Explain each stage.**
-
-**Answer:**
-
-According to my notes, the Linux booting process contains six major stages.
-
-The booting process starts when we power on the server and continues until the system reaches the login prompt.
-
-The stages are:
-
-1. BIOS/UEFI.
-2. MBR.
-3. GRUB.
-4. Kernel.
-5. INIT.
-6. Run Level Programs.
-
-**Stage 1 – BIOS/UEFI:**
-
-BIOS stands for Basic Input Output System.
-
-It is firmware stored on the motherboard.
-
-When we power on the server, BIOS performs POST (Power-On Self-Test).
-
-POST checks whether the hardware components are functioning properly.
-
-For example:
-
-- RAM.
-- CPU.
-- CMOS.
-- Storage devices.
-
-If a hardware component fails during POST, the BIOS may report an error using beep codes or POST codes.
-
-UEFI stands for Unified Extensible Firmware Interface. It is the modern firmware interface used to initialize hardware and manage the boot process.
-
-**Stage 2 – MBR:**
-
-MBR stands for Master Boot Record.
-
-In a traditional BIOS-based boot process, BIOS identifies the boot device and executes the bootloader code stored in the MBR.
-
-The MBR contains bootloader information and partition-table information.
-
-**Stage 3 – GRUB:**
-
-GRUB stands for Grand Unified Bootloader.
-
-It is a bootloader used in Linux.
-
-GRUB allows us to select the operating system or kernel to boot.
-
-It can also store multiple boot entries.
-
-**Stage 4 – Kernel:**
-
-The Linux kernel is the core component of the operating system.
-
-It acts as an interface between the software and hardware.
-
-It manages:
+Its responsibilities include:
 
 - Process management.
 - Memory management.
+- Device management.
 - Filesystem management.
-- System calls.
-- Device drivers.
 - Hardware communication.
+- Resource allocation.
 
-**Stage 5 – INIT:**
+**Example:**
 
-INIT is the first user-space process started by the kernel.
+When we execute the `lsblk` command, the application requests information from the operating system. The kernel provides information about the available block devices, and the command displays it.
 
-It is responsible for initializing the system and starting the required services.
+---
 
-In traditional Linux systems, INIT has PID 1.
-
-**Stage 6 – Run Level Programs:**
-
-Based on the configured run level, Linux starts the required services and processes.
-
-For example, it can start networking, SSH, firewall and other services.
-
-Finally, the system reaches the login prompt.
-
-**Booting Flow:**
-
-```
-Power ON
-    |
- BIOS / UEFI
-    |
-   POST
-    |
- MBR / EFI Boot
-    |
-   GRUB
-    |
-  Kernel
-    |
-   INIT
-    |
-Run Level Programs
-    |
- Login Prompt
-```
-
-### **Q6. What is BIOS/UEFI, and what happens during POST?**
+## Q2. What is the difference between Single-User and Multi-User Operating Systems?
 
 **Answer:**
 
-**BIOS:**
+### Single-User Operating System
 
-BIOS stands for Basic Input Output System.
+A single-user operating system is designed primarily for one user to use the system at a time.
 
-It is firmware stored on the motherboard.
+Example: Traditional single-user operating system environments.
 
-When we power on the server, BIOS initializes and checks the hardware components.
+### Multi-User Operating System
 
-**POST:**
+A multi-user operating system allows multiple users to access system resources, potentially simultaneously, with separate accounts and permissions.
 
-POST stands for Power-On Self-Test.
+Examples:
+- Linux.
+- Unix.
+- Server operating systems.
 
-It is performed during the initial boot process.
+**Difference:**
 
-POST checks whether the hardware components are functioning correctly.
+| Single-User OS | Multi-User OS |
+|---|---|
+| Primarily designed for one user at a time | Supports multiple user accounts and concurrent access |
+| Limited multi-user resource management | Provides user isolation and permission management |
+| Common in traditional personal computing environments | Common in servers and enterprise environments |
+
+**Interview clarification:**
+
+Modern Windows and Linux systems both support multiple user accounts. Linux is particularly well known for its multi-user administration and remote-access capabilities.
+
+---
+
+## Q3. What is the difference between Linux and Windows? Also explain Desktop OS vs Server OS.
+
+**Answer:**
+
+### Linux vs Windows
+
+| Linux | Windows |
+|---|---|
+| Open-source kernel and commonly distributed as open-source operating systems | Proprietary operating system developed by Microsoft |
+| Available through GUI and CLI | Available through GUI and command-line tools |
+| Commonly used in servers and enterprise infrastructure | Commonly used in desktops and servers |
+| Case-sensitive filenames in typical Linux filesystems | Typical Windows filesystems are case-preserving and case-insensitive by default |
+| Supports multiple users and permissions | Supports multiple users and permissions |
+| Uses filesystems such as ext4 and XFS | Commonly uses NTFS and FAT variants |
+| Strong shell and command-line administration capabilities | PowerShell and Command Prompt provide command-line administration |
+
+### Desktop OS
+
+A Desktop OS is designed primarily for personal computing and interactive user activities.
+
+Examples:
+- Windows 10/11.
+- Ubuntu Desktop.
+- macOS.
+
+### Server OS
+
+A Server OS is designed to provide services and resources to other systems over a network.
+
+Examples:
+- Red Hat Enterprise Linux.
+- Ubuntu Server.
+- Windows Server.
+
+**Difference:**
+
+| Desktop OS | Server OS |
+|---|---|
+| Focuses on personal computing | Focuses on providing network services |
+| Used for browsing, office applications and multimedia | Used for web servers, databases and file sharing |
+| Often includes desktop GUI | Often administered through CLI or remote management |
+| Optimized for interactive user experience | Optimized for stability, availability and server workloads |
+
+---
+
+# SECTION 2 — LINUX OS INSTALLATION
+
+## Q4. What are the different ways to install a Linux Operating System?
+
+**Answer:**
+
+Linux can be installed using different methods depending on the server hardware and environment.
+
+The methods covered in our notes are:
+
+1. Bootable USB/Pen Drive.
+2. BMC Virtual Media.
+3. Network/PXE Boot.
+4. SAN Boot.
+5. Virtual Machine Installation.
+
+### 1. Bootable USB Installation
+
+We create a bootable USB containing the Linux ISO and boot the server from that USB device.
+
+### 2. BMC Virtual Media Installation
+
+We log in to the server's BMC management interface and mount the Linux ISO using virtual media.
+
+The server detects it as a virtual CD/DVD device and boots from it.
+
+### 3. PXE/Network Installation
+
+PXE stands for Preboot Execution Environment.
+
+The server boots using its network interface and obtains the required boot information and installation files from a network-based installation server.
+
+### 4. SAN Boot
+
+In SAN boot, the server boots its operating system from a boot LUN provided by an external storage array.
+
+The server accesses the boot LUN through its HBA and SAN connectivity.
+
+### 5. Virtual Machine Installation
+
+We create a VM using a virtualization platform such as VMware or VirtualBox and install Linux using an ISO image.
+
+---
+
+## Q5. Explain the steps to install Linux using a Bootable USB.
+
+**Answer:**
+
+The steps are:
+
+1. Download the required Linux ISO image.
+2. Connect a USB drive to a workstation.
+3. Use a tool such as Rufus to create a bootable USB.
+4. Shut down the server.
+5. Insert the bootable USB into the server's USB port.
+6. Power on the server.
+7. Enter the Boot Menu using the appropriate key, such as F11 or F12, depending on the server.
+8. Select the USB device as the boot device.
+9. Press Enter.
+10. The Linux installation screen will appear.
+11. Select the installation language and other required settings.
+12. Select the installation disk and configure partitions.
+13. Configure the hostname, user account and password.
+14. Start the installation.
+15. Wait until the installation completes.
+16. Remove the USB device.
+17. Reboot the server.
+18. Verify that Linux boots successfully from the installed disk.
+
+**Important:**
+
+Before selecting the installation disk, verify its identity and capacity carefully. Selecting the wrong disk may destroy existing data.
+
+---
+
+## Q6. Explain how to install Linux using BMC Virtual Media.
+
+**Answer:**
+
+BMC Virtual Media allows us to mount an ISO image remotely without physically inserting a USB drive into the server.
+
+**Steps:**
+
+1. Connect the workstation to the network through which the BMC is accessible.
+2. Identify the BMC IP address.
+3. Open a browser and enter the BMC IP address.
+4. Log in using the authorized credentials.
+5. Open the Virtual Console or Remote Console.
+6. Navigate to Virtual Media.
+7. Select the virtual CD/DVD option.
+8. Browse and select the required Linux ISO.
+9. Connect or mount the ISO.
+10. Open BIOS/Boot Settings.
+11. Configure the virtual CD/DVD as the one-time boot device.
+12. Save the changes and reboot the server.
+13. The server should boot from the mounted ISO.
+14. Follow the normal Linux installation procedure.
+15. After installation completes, disconnect or unmount the virtual media.
+16. Reboot the server.
+17. Verify that the operating system boots from the installed disk.
+
+**Why is BMC Virtual Media useful?**
+
+It is useful when servers are located in remote data centers or when physical access to the server is unavailable.
+
+---
+
+## Q7. What is PXE Boot? Explain Linux installation using PXE.
+
+**Answer:**
+
+PXE stands for Preboot Execution Environment.
+
+It allows a server to boot from a network instead of depending on a locally attached USB drive or optical disk.
+
+It is useful when multiple servers need to be installed over a network.
+
+### PXE Installation Steps
+
+1. Power on the server.
+2. Enter the Boot Menu.
+3. Select Network Boot/PXE Boot.
+4. The server sends a DHCP request to obtain network configuration and boot information.
+5. The DHCP/PXE infrastructure provides the required network and boot server details.
+6. The server downloads the boot files from the PXE server, commonly using TFTP.
+7. The Linux installer starts.
+8. Select the language, time zone and keyboard layout.
+9. Select the installation disk.
+10. Configure partitions, hostname and password.
+11. Start the installation.
+12. After installation completes, reboot the server.
+13. Disable PXE boot as the first boot option if it is no longer required.
+14. Verify that the server boots from the installed operating system.
+
+**Why do we use PXE Boot?**
+
+PXE is useful for centralized and large-scale OS deployment because administrators can install operating systems on multiple servers through the network.
+
+---
+
+## Q8. What is SAN Boot? Explain the steps to install Linux using SAN Boot.
+
+**Answer:**
+
+SAN Boot means booting a server operating system from a boot LUN provided by an external Storage Area Network.
+
+Instead of booting from an internal server disk, the server accesses its operating system through the SAN infrastructure.
+
+### SAN Boot Installation Steps
+
+1. Create a dedicated Boot LUN on the storage array.
+2. Create a host group for the server.
+3. Add the server HBA WWPNs to the host group.
+4. Map the Boot LUN to the host group.
+5. Configure SAN zoning between the server HBA WWPN and storage target port WWPN.
+6. Verify that the server can detect the mapped Boot LUN.
+7. Open the HBA BIOS during server boot.
+8. Configure the mapped Boot LUN as the primary boot device.
+9. Mount the Linux ISO using USB, BMC Virtual Media or PXE.
+10. Start the Linux installation.
+11. When asked to select the installation disk, choose the SAN Boot LUN.
+12. Complete the operating system installation.
+13. Reboot the server.
+14. Verify that the server boots successfully through the SAN path.
+
+**SAN Boot path:**
+
+```text
+Server
+  |
+HBA
+  |
+SAN Switch
+  |
+Storage Array
+  |
+Boot LUN
+  |
+Linux Operating System
+```
+
+**Important interview point:**
+
+In SAN boot environments, correct zoning, LUN mapping, masking and HBA boot configuration are essential.
+
+---
+
+## Q9. How do you install Linux inside a Virtual Machine?
+
+**Answer:**
+
+Linux can be installed inside a VM using platforms such as VMware Workstation or VirtualBox.
+
+**Steps:**
+
+1. Open VMware Workstation or VirtualBox.
+2. Create a new Virtual Machine.
+3. Provide a VM name.
+4. Select the operating system type and version.
+5. Allocate the required virtual CPU.
+6. Allocate virtual memory.
+7. Create or attach a virtual hard disk.
+8. Configure the virtual network adapter.
+9. Attach the Linux ISO image to the virtual CD/DVD drive.
+10. Power on the VM.
+11. The Linux installation screen appears.
+12. Select installation language and other settings.
+13. Configure the virtual disk partitions.
+14. Configure user credentials and hostname.
+15. Start installation.
+16. After installation completes, reboot the VM.
+17. Disconnect the ISO if necessary.
+18. Verify that the Guest OS boots successfully.
+
+---
+
+# SECTION 3 — LINUX BOOTING PROCESS
+
+## Q10. Explain the complete Linux Booting Process from Power ON to Login Prompt.
+
+**Answer:**
+
+The Linux booting process is the sequence of operations performed by the system from the moment the server is powered ON until the user receives a login prompt.
+
+The major stages are:
+
+### 1. BIOS/UEFI Initialization
+
+When the server is powered ON, BIOS or UEFI firmware starts executing.
+
+It initializes hardware and performs POST.
+
+### 2. POST — Power-On Self-Test
+
+POST checks whether important hardware components are functioning correctly.
 
 Examples:
 
 - CPU.
 - RAM.
-- CMOS.
+- Motherboard.
 - Storage devices.
+- Other connected hardware.
 
-If a hardware component is not working, BIOS may display an error or generate a beep code.
+If a critical component fails, the system may report a POST error or fail to boot.
 
-**UEFI:**
+### 3. Boot Device Selection
+
+BIOS or UEFI selects the configured boot device.
+
+In legacy BIOS boot, the firmware loads the boot code from the MBR.
+
+In UEFI boot, firmware loads a boot application from the EFI System Partition.
+
+### 4. GRUB Bootloader
+
+GRUB loads the available boot entries and displays the operating system selection menu when configured.
+
+It selects the Linux kernel and associated boot files.
+
+### 5. Kernel Initialization
+
+The Linux kernel is loaded into memory.
+
+It initializes CPU, memory, device drivers and other essential kernel components.
+
+The kernel also uses an initial RAM filesystem/initramfs to access the real root filesystem.
+
+### 6. Init/System Manager
+
+After kernel initialization, the kernel starts the first userspace process, which has PID 1.
+
+On modern RHEL and many Linux distributions, this process is systemd.
+
+It starts the required system services and targets.
+
+### 7. System Startup and Login
+
+The system starts the services required for the configured operating mode.
+
+Finally, the system displays a terminal or graphical login screen.
+
+**Boot sequence:**
+
+```text
+Power ON
+   |
+BIOS / UEFI
+   |
+POST
+   |
+Boot Device Selection
+   |
+GRUB Bootloader
+   |
+Linux Kernel + initramfs
+   |
+Init / systemd (PID 1)
+   |
+Run Level / Systemd Target
+   |
+System Services
+   |
+Login Prompt
+```
+
+**Interview follow-up: What happens if the kernel fails to load?**
+
+The system may fail during boot and display a kernel-related error, emergency shell or kernel panic.
+
+We would investigate boot messages, kernel version, initramfs, bootloader configuration and relevant system logs.
+
+---
+
+## Q11. What is BIOS? What is UEFI? Explain their differences and POST.
+
+**Answer:**
+
+### BIOS
+
+BIOS stands for Basic Input/Output System.
+
+It is firmware that initializes hardware during the boot process and helps the system locate and load the bootloader.
+
+It is traditionally stored in firmware memory on the motherboard.
+
+### UEFI
 
 UEFI stands for Unified Extensible Firmware Interface.
 
-It is an advanced firmware interface used in modern systems.
+It is a modern firmware interface designed to replace legacy BIOS.
 
-It supports modern boot mechanisms, GPT partitioning and EFI bootloaders.
+It supports features such as GPT booting, larger boot disks, secure boot and EFI boot applications.
 
-### **Q7. What is MBR and GPT? Explain their differences.**
+### POST
+
+POST stands for Power-On Self-Test.
+
+It is performed during the early startup process to check important hardware components.
+
+If a component fails, the system may generate a POST error code or diagnostic message.
+
+### BIOS vs UEFI
+
+| BIOS | UEFI |
+|---|---|
+| Traditional firmware interface | Modern firmware interface |
+| Commonly uses MBR booting | Commonly uses GPT booting |
+| Limited legacy boot capabilities | Supports modern boot features |
+| Uses legacy boot code | Loads EFI applications |
+| Limited preboot interface capabilities | Supports more advanced preboot capabilities |
+| Does not provide UEFI Secure Boot | Supports Secure Boot |
+
+**Important:**
+
+UEFI and GPT are commonly used together, but GPT does not itself mean that every system must boot through UEFI. Firmware configuration and boot mode matter.
+
+---
+
+## Q12. What is MBR and GPT? Explain their differences.
 
 **Answer:**
 
-**MBR – Master Boot Record:**
-
-MBR is a traditional partitioning scheme used to store bootloader information and partition-table information.
-
-According to my notes, the MBR structure contains:
-
-- 446 bytes – Bootloader code.
-- 64 bytes – Partition table.
-- 2 bytes – Validation/signature.
-
-It supports a maximum of four primary partitions, or three primary partitions and one extended partition.
-
-**GPT – GUID Partition Table:**
+MBR stands for Master Boot Record.
 
 GPT stands for GUID Partition Table.
 
-It is a modern partitioning scheme used with UEFI systems.
+Both are partitioning schemes used to define partitions on a storage device.
 
-It supports more partitions and larger disk capacities than traditional MBR partitioning.
+### MBR
+
+MBR stores boot code and partition information in the first sector of the disk.
+
+Traditionally, it supports:
+
+- Up to four primary partition entries.
+- Or three primary partitions and one extended partition containing logical partitions.
+- Disk sizes up to approximately 2 TB with standard 512-byte logical sectors.
+
+### GPT
+
+GPT stands for GUID Partition Table.
+
+It is the modern partitioning scheme used for larger storage devices.
+
+It provides:
+
+- Support for large-capacity disks.
+- A large number of partitions, depending on the operating system.
+- Primary and backup partition metadata.
+- Unique partition identifiers.
 
 **Difference:**
 
-| MBR                                     | GPT                                 |
-| --------------------------------------- | ----------------------------------- |
-| Master Boot Record                      | GUID Partition Table                |
-| Traditional partition scheme            | Modern partition scheme             |
-| Supports up to four primary partitions  | Supports many partitions            |
-| Limited disk size support               | Supports larger disk capacities     |
-| Commonly used with BIOS boot            | Commonly used with UEFI boot        |
-| Stores partition information in the MBR | Maintains GPT partition information |
+| MBR | GPT |
+|---|---|
+| Master Boot Record | GUID Partition Table |
+| Traditional partitioning scheme | Modern partitioning scheme |
+| Supports four primary entries | Supports many partitions |
+| Extended/logical partition structure is possible | Does not use extended/logical partitions |
+| Approximately 2 TB disk-size limitation with standard sectors | Supports much larger disks |
+| Commonly paired with BIOS boot | Commonly paired with UEFI boot |
 
-### **Q8. What is GRUB? What is the GRUB configuration file path, and how does GRUB select the operating system to boot?**
+---
 
-**Answer:**
-
-GRUB stands for Grand Unified Bootloader.
-
-It is a bootloader used in Linux operating systems.
-
-Its main purpose is to load the Linux kernel and start the operating system.
-
-**Responsibilities of GRUB:**
-
-1. Displays available boot entries.
-2. Allows users to select an operating system or kernel.
-3. Loads the selected kernel.
-4. Passes the required boot parameters.
-5. Starts the boot process.
-
-**Configuration file:**
-
-My notes mention:
-
-```
-/etc/grub.conf
-```
-
-GRUB configuration locations differ between Linux distributions and GRUB versions. For example, many modern RHEL-based installations use `/etc/default/grub` and generated configuration files under `/boot/grub2/`.
-
-**How does GRUB select the OS?**
-
-1. BIOS or UEFI completes the hardware initialization.
-2. The bootloader is loaded.
-3. GRUB displays the available boot entries.
-4. The user can select an entry.
-5. If no entry is selected, GRUB loads the configured default entry.
-6. GRUB loads the selected kernel and starts the boot process.
-
-### **Q9. What are the different run levels in Linux? Explain each run level.**
+## Q13. What is GRUB? What are Kernel and Init/systemd? Explain their roles.
 
 **Answer:**
 
-Run levels define the operating state of a Linux system and determine which services or programs should run.
+### GRUB
 
-According to my notes, there are seven traditional run levels:
+GRUB stands for GRand Unified Bootloader.
 
-| Run Level | Description                                               |
-| --------- | --------------------------------------------------------- |
-| 0         | Halt / Shutdown                                           |
-| 1         | Single-user mode                                          |
-| 2         | Multi-user mode without network in the traditional layout |
-| 3         | Full multi-user mode with networking, without GUI         |
-| 4         | Unused / User-defined                                     |
-| 5         | Multi-user mode with GUI                                  |
-| 6         | Reboot                                                    |
+It is a bootloader commonly used in Linux distributions.
 
-**Explanation:**
+Responsibilities:
 
-- Run Level 0: Shuts down the system.
-- Run Level 1: Starts single-user or maintenance mode.
-- Run Level 2: Starts multi-user mode with limited networking in traditional configurations.
-- Run Level 3: Starts full multi-user mode with networking and without GUI.
-- Run Level 4: Reserved or unused by default.
-- Run Level 5: Starts multi-user mode with GUI.
-- Run Level 6: Reboots the system.
+- Displays the boot menu.
+- Provides operating system selection.
+- Loads the selected Linux kernel.
+- Passes boot parameters to the kernel.
 
-**Note:** Traditional SysV run levels are represented differently on modern systemd-based systems, which use targets such as `multi-user.target` and `graphical.target`.
+Its configuration is commonly managed through files under `/boot/grub2/` or the EFI boot configuration, depending on the system.
 
-### **Q10. What is the path used to configure or change the Linux run level?**
+### Kernel
 
-**Answer:**
+The Linux kernel is the core component of the operating system.
 
-According to my notes, traditional Linux systems use:
+It acts as an interface between software and hardware.
 
-```
-/etc/inittab
-```
+Responsibilities:
 
-To view the configuration:
+- Process management.
+- Memory management.
+- Device driver management.
+- Filesystem management.
+- Hardware resource management.
 
-```
-cat /etc/inittab
-```
+### Init and systemd
 
-To edit the file:
+Init is traditionally the first userspace process started by the Linux kernel.
 
-```
-vi /etc/inittab
-```
+It has PID 1.
 
-The run level is configured in the init configuration.
+Modern Linux distributions commonly use systemd as the init system and service manager.
 
-**Additional clarification:** Modern RHEL 9 systems use systemd rather than the traditional `/etc/inittab` run-level mechanism.
+Responsibilities include:
 
-To check the default target:
+- Starting system services.
+- Managing system targets.
+- Handling dependencies between services.
+- Supporting system startup and shutdown.
 
-```
-systemctl get-default
-```
+**Important interview point:**
 
-To set the default multi-user target:
+The traditional init system and run-level model are still useful to understand, but modern RHEL systems use systemd targets.
 
-```
-systemctl set-default multi-user.target
-```
+---
 
-To set the graphical target:
+# SECTION 4 — FILESYSTEM HIERARCHY
 
-```
-systemctl set-default graphical.target
-```
-
-### **Q11. What is the first process started by the Linux kernel, and what is its Process ID?**
+## Q14. Explain the Linux Filesystem Hierarchy.
 
 **Answer:**
 
-The first user-space process started by the Linux kernel is traditionally called `init`.
+Linux follows a hierarchical filesystem structure.
 
-Its Process ID is:
+All files and directories are organized under a common root directory `/`.
 
+Important directories include:
+
+| Directory | Purpose |
+|---|---|
+| `/` | Root directory of the complete filesystem |
+| `/root` | Home directory of the root user |
+| `/home` | Home directories of regular users |
+| `/etc` | System configuration files |
+| `/boot` | Kernel, initramfs and bootloader-related files |
+| `/bin` | Essential user commands |
+| `/sbin` | System administration commands |
+| `/usr` | User applications, libraries and utilities |
+| `/var` | Variable data such as logs and spool files |
+| `/dev` | Device files representing hardware and virtual devices |
+| `/proc` | Virtual filesystem exposing process and kernel information |
+| `/sys` | Virtual filesystem exposing kernel and device information |
+| `/tmp` | Temporary files |
+| `/mnt` | Commonly used as a temporary mount point |
+| `/media` | Common mount location for removable media |
+
+### Important configuration files
+
+**1. `/etc/passwd`**
+
+Contains user account information.
+
+**2. `/etc/shadow`**
+
+Stores password hash information and related password-aging data, with restricted access.
+
+**3. `/etc/hostname`**
+
+Stores the system hostname on systems using this configuration.
+
+**4. `/etc/fstab`**
+
+Contains filesystem mount configuration, commonly used for persistent mounts.
+
+**5. `/etc/crontab`**
+
+Contains system-wide scheduled task configuration.
+
+**6. `/var/log`**
+
+Contains system and application logs.
+
+**7. `/proc/cpuinfo`**
+
+Provides processor information.
+
+**8. `/proc/meminfo`**
+
+Provides memory information.
+
+**Example:**
+
+To view CPU information:
+
+```bash
+cat /proc/cpuinfo
 ```
-PID = 1
+
+To view memory information:
+
+```bash
+cat /proc/meminfo
 ```
 
-In modern Linux systems, `systemd` commonly performs the init role and runs with PID 1.
+---
 
-It is responsible for initializing the system and starting system services.
+# SECTION 5 — FILE AND DIRECTORY MANAGEMENT
 
-To check:
-
-```
-ps -p 1 -f
-```
-
-# **Section 3 – Linux File and Directory Management**
-
-### **Q12. How do you get the present working directory? Explain the difference between&#x20;**`cd ~`**,&#x20;**`cd /`**&#x20;and&#x20;**`cd -`**.**
+## Q15. Explain the commonly used Linux file and directory commands.
 
 **Answer:**
 
-To get the present working directory, we use:
+Linux provides several commands to create, view, copy, move and delete files and directories.
 
-```
-pwd
-```
+### File Commands
 
-It displays the current working directory.
+**1. Create a file**
 
-**Difference between commands:**
-
-```
-cd ~
+```bash
+touch file.txt
 ```
 
-Moves to the current user's home directory.
+**2. Display file content**
 
-```
-cd /
-```
-
-Moves to the root directory.
-
-```
-cd -
-```
-
-Moves to the previous working directory.
-
-### **Q13. How do you create multiple files in the same directory? How do you list normal files, hidden files and directories?**
-
-**Answer:**
-
-**To create a single file:**
-
-```
-touch file1
-```
-
-**To create multiple files:**
-
-```
-touch file1 file2 file3 file4 file5
-```
-
-**To list files:**
-
-```
-ls
-```
-
-**To list hidden files:**
-
-```
-ls -a
-```
-
-**To list files in long format:**
-
-```
-ls -l
-```
-
-**To list directories:**
-
-```
-ls -d */
-```
-
-### **Q14. How do you list files in long format, human-readable format and display their sizes?**
-
-**Answer:**
-
-We use the `ls` command.
-
-**Long listing:**
-
-```
-ls -l
-```
-
-Displays permissions, owner, group, file size and modification time.
-
-**Human-readable format:**
-
-```
-ls -lh
-```
-
-Displays file sizes in KB, MB or GB.
-
-**To display sizes:**
-
-```
-ls -lh
-```
-
-**To list files sorted by size:**
-
-```
-ls -lhS
-```
-
-### **Q15. How do you display the contents of a file? Explain&#x20;**`cat`**,&#x20;**`head`**&#x20;and&#x20;**`tail`**&#x20;commands.**
-
-**Answer:**
-
-**1. cat:**
-
-Used to display the complete contents of a file.
-
-```
+```bash
 cat file.txt
 ```
 
-To add content to a file:
+**3. Copy a file**
 
+```bash
+cp source.txt destination.txt
 ```
-cat > file.txt
+
+**4. Rename a file**
+
+```bash
+mv old.txt new.txt
+```
+
+**5. Delete a file**
+
+```bash
+rm file.txt
+```
+
+**6. List files**
+
+```bash
+ls
+```
+
+**Useful ls options:**
+
+```bash
+ls -l       # Long listing
+ls -a       # Include hidden files
+ls -lh      # Human-readable sizes
+ls -R       # Recursive listing
+ls -lt      # Sort by modification time
+```
+
+### Directory Commands
+
+**1. Create a directory**
+
+```bash
+mkdir test
+```
+
+**2. Remove an empty directory**
+
+```bash
+rmdir test
+```
+
+**3. Remove a directory and its contents**
+
+```bash
+rm -r test
+```
+
+**4. Change directory**
+
+```bash
+cd /home/user
+```
+
+**5. Print current working directory**
+
+```bash
+pwd
+```
+
+**6. Copy a directory recursively**
+
+```bash
+cp -r source_dir destination_dir
+```
+
+**Important:**
+
+Commands such as `rm -rf` are destructive. Always verify the path before executing them, especially when working on servers or storage systems.
+
+---
+
+## Q16. How do you view and edit files in Linux? Explain cat, head, tail and vi.
+
+**Answer:**
+
+### 1. cat
+
+Used to display file content.
+
+```bash
+cat filename
+```
+
+To add content by replacing existing content:
+
+```bash
+cat > filename
 ```
 
 To append content:
 
+```bash
+cat >> filename
 ```
-cat >> file.txt
-```
-
-**2. head:**
-
-Used to display the first 10 lines of a file by default.
-
-```
-head file.txt
-```
-
-To display a specific number of lines:
-
-```
-head -n 5 file.txt
-```
-
-**3. tail:**
-
-Used to display the last 10 lines of a file by default.
-
-```
-tail file.txt
-```
-
-To display a specific number of lines:
-
-```
-tail -n 5 file.txt
-```
-
-To monitor a file continuously:
-
-```
-tail -f file.txt
-```
-
-### **Q16. How do you overwrite, append and redirect command output into a file?**
-
-**Answer:**
-
-There are different operators used for redirecting output.
-
-**1. Overwrite using&#x20;**`>`**:**
-
-```
-ls > output.txt
-```
-
-It stores the command output in the file.
-
-If the file already contains data, the old content is overwritten.
-
-**2. Append using&#x20;**`>>`**:**
-
-```
-date >> output.txt
-```
-
-It appends the command output to the existing file without deleting old content.
-
-**3. Pipe using&#x20;**`|`**:**
-
-```
-ls | grep ".txt"
-```
-
-A pipe passes the output of one command as the input to another command.
-
-**Difference:**
-
-\| Operator | Purpose |\
-\|---|---|\
-\| `>` | Overwrites file content |\
-\| `>>` | Appends data |\
-\| `|` | Passes output to another command |
-
-### **Q17. How do you copy, rename, move and delete files in Linux? How do you remove files forcefully?**
-
-**Answer:**
-
-We use the following commands:
-
-**1. Copy a file:**
-
-```
-cp file1.txt /home/user/
-```
-
-**2. Rename a file:**
-
-```
-mv file1.txt myfile.txt
-```
-
-**3. Move a file:**
-
-```
-mv file1.txt /home/user/
-```
-
-**4. Delete a file:**
-
-```
-rm file1.txt
-```
-
-**5. Forcefully delete a file:**
-
-```
-rm -f file1.txt
-```
-
-**6. Delete multiple files:**
-
-```
-rm file1.txt file2.txt file3.txt
-```
-
-### **Q18. How do you create, delete and rename directories in Linux?**
-
-**Answer:**
-
-**1. Create a directory:**
-
-```
-mkdir mydir
-```
-
-**2. Create nested directories:**
-
-```
-mkdir -p /home/user/test/dir1
-```
-
-**3. Remove an empty directory:**
-
-```
-rmdir mydir
-```
-
-**4. Remove a directory containing files:**
-
-```
-rm -r mydir
-```
-
-**5. Forcefully remove a directory:**
-
-```
-rm -rf mydir
-```
-
-**6. Rename a directory:**
-
-```
-mv old_dir new_dir
-```
-
-### **Q19. How do you search for files and directories using the&#x20;**`find`**&#x20;command? How do you find a file named&#x20;**`test.py`**&#x20;under&#x20;**`/etc`**&#x20;and obtain its full path?**
-
-**Answer:**
-
-The `find` command is used to search for files and directories in Linux.
-
-**Syntax:**
-
-```
-find <path> -name <file_name>
-```
-
-**To find&#x20;**`test.py`**&#x20;under&#x20;**`/etc`**:**
-
-```
-find /etc -name "test.py"
-```
-
-**To search for a directory:**
-
-```
-find /home -type d -name "mydir"
-```
-
-**To search for files:**
 
-```
-find /home -type f
-```
-
-**To search for empty files:**
-
-```
-find /home -type f -empty
-```
-
-The `find` command displays the path of the matching file.
-
-### **Q20. How do you list files starting with a particular name and ending with&#x20;**`.py`**? How do you copy matching Python files to another directory?**
-
-**Answer:**
-
-We use wildcard characters for pattern matching.
-
-**To list files starting with&#x20;**`python`**&#x20;and ending with&#x20;**`.py`**:**
-
-```
-ls python*.py
-```
-
-**To list all Python files:**
-
-```
-ls *.py
-```
-
-**To copy Python files to another directory:**
+Press `Ctrl + D` to finish the input.
 
-```
-cp *.py /etc/var/log/
-```
-
-The wildcard `*` matches any sequence of characters.
-
-### **Q21. What is the&#x20;**`grep`**&#x20;command? How do you search for a pattern recursively and count the number of occurrences?**
+### 2. head
 
-**Answer:**
+Displays the first few lines of a file.
 
-`grep` is used to search for a specific keyword or pattern in files and command output.
-
-**Syntax:**
-
+```bash
+head filename
 ```
-grep "keyword" file.txt
-```
 
-**To ignore case:**
+To display the first five lines:
 
+```bash
+head -n 5 filename
 ```
-grep -i "python" file.txt
-```
-
-**To display matching line numbers:**
 
-```
-grep -n "python" file.txt
-```
+### 3. tail
 
-**To search recursively inside directories:**
+Displays the last few lines of a file.
 
+```bash
+tail filename
 ```
-grep -r "python" /home/user/
-```
 
-**To count matching lines:**
+To display the last 20 lines:
 
+```bash
+tail -n 20 filename
 ```
-grep -c "python" file.txt
-```
 
-**To perform an exact fixed-string search:**
+To continuously monitor a changing log file:
 
-```
-grep -F "storage" file.txt
+```bash
+tail -f /var/log/messages
 ```
 
-### **Q22. How do you replace a particular string in a file using the Linux command line?**
+### 4. vi Editor
 
-**Answer:**
+`vi` is a text editor used to create and modify files in Linux.
 
-We can use the `sed` command to search and replace strings in a file.
+Open a file:
 
-**Syntax:**
-
-```
-sed 's/old_string/new_string/g' file.txt
+```bash
+vi filename
 ```
 
-This displays the modified content without changing the original file.
+Important commands:
 
-To replace the content directly in the file:
-
-```
-sed -i 's/old_string/new_string/g' file.txt
-```
+| Operation | Command |
+|---|---|
+| Enter insert mode | `i` |
+| Save changes | `:w` |
+| Save and exit | `:wq` |
+| Exit without saving | `:q!` |
+| Delete current line | `dd` |
+| Undo changes | `u` |
+| Search for keyword | `/keyword` |
+| Find next search match | `n` |
+| Move to a line | `:number` |
 
 **Example:**
 
-```
-sed -i 's/Linux/UNIX/g' file.txt
+```bash
+vi /etc/hostname
 ```
 
-This replaces all occurrences of `Linux` with `UNIX` in the file.
+This opens the hostname configuration file for editing, subject to the required permissions.
 
-### **Q23. How do you create and extract ZIP and TAR archive files?**
+---
+
+## Q17. What is Input/Output Redirection? Explain grep and find commands.
 
 **Answer:**
 
-We use `zip`, `unzip` and `tar` commands.
+### Input/Output Redirection
 
-**ZIP:**
+Redirection is used to direct command input or output to a file or another command.
 
-To create a ZIP file:
+**1. Output redirection `>`**
 
-```
-zip files.zip file1 file2 file3
-```
+Writes command output to a file and overwrites existing content.
 
-To extract a ZIP file:
-
-```
-unzip files.zip
+```bash
+ls > files.txt
 ```
 
-**TAR:**
+**2. Append redirection `>>`**
 
-To create a TAR archive:
+Appends output to an existing file.
 
-```
-tar -cvf files.tar file1 file2 file3
-```
-
-To extract a TAR archive:
-
-```
-tar -xvf files.tar
+```bash
+date >> files.txt
 ```
 
-**Options:**
+**3. Pipe `|`**
 
-- `c` – Create archive.
-- `x` – Extract archive.
-- `v` – Verbose output.
-- `f` – Specify archive filename.
+Passes the output of one command as the input of another command.
 
-### **Q24. How do you find and delete empty files in Linux?**
+Example:
+
+```bash
+ps -ef | grep ssh
+```
+
+This searches the process listing for SSH-related processes.
+
+### grep
+
+`grep` is used for pattern matching and searching text.
+
+Examples:
+
+```bash
+grep "error" file.txt
+```
+
+Search for a word without considering case:
+
+```bash
+grep -i "error" file.txt
+```
+
+Display matching line numbers:
+
+```bash
+grep -n "error" file.txt
+```
+
+Search recursively:
+
+```bash
+grep -r "error" /var/log/
+```
+
+### find
+
+`find` is used to locate files and directories based on name, type, size and other conditions.
+
+Examples:
+
+```bash
+find /home -name "file.txt"
+```
+
+Find all `.log` files:
+
+```bash
+find /var/log -name "*.log"
+```
+
+Find directories:
+
+```bash
+find /home -type d
+```
+
+Find empty files:
+
+```bash
+find /tmp -type f -empty
+```
+
+**Difference between grep and find:**
+
+- `grep` searches inside file content or command output.
+- `find` searches for files and directories in the filesystem.
+
+---
+
+# SECTION 6 — FILE PERMISSIONS AND USER MANAGEMENT
+
+## Q18. Explain Linux File Permissions. What are chmod, chown and chgrp?
 
 **Answer:**
 
-We use the `find` command.
+Linux provides file permissions to control who can read, modify or execute files and directories.
 
-**To find empty files:**
+There are three main permissions:
 
-```
-find /path -type f -empty
-```
+| Permission | Symbol | Numeric Value |
+|---|---|---:|
+| Read | r | 4 |
+| Write | w | 2 |
+| Execute | x | 1 |
 
-**To delete empty files:**
+There are three categories of users:
 
-```
-find /path -type f -empty -delete
-```
+1. Owner/User.
+2. Group.
+3. Others.
 
-Here:
+### Example: ls -l
 
-- `-type f` searches for regular files.
-- `-empty` identifies empty files.
-- `-delete` deletes the matching files.
-
-### **Q25. How do you save the output of a Linux command into a file?**
-
-**Answer:**
-
-We use output redirection.
-
-**To overwrite a file:**
-
-```
-ls > output.txt
+```bash
+-rwxr-xr--
 ```
 
-**To append output:**
+The permission field can be understood as:
 
-```
-date >> output.txt
-```
-
-**To save standard output and standard error together:**
-
-```
-command > output.txt 2>&1
+```text
+Owner     Group     Others
+rwx       r-x       r--
 ```
 
-The `>` operator overwrites the file, while `>>` appends the output.
+Meaning:
 
-### **Q26. How do you count the number of characters in a file?**
+- Owner: Read, Write and Execute.
+- Group: Read and Execute.
+- Others: Read only.
 
-**Answer:**
+### Numeric Permissions
 
-We use the `wc` command.
+Each permission is represented by a numeric value.
 
-**To count characters:**
-
-```
-wc -m file.txt
-```
-
-**To count bytes:**
-
-```
-wc -c file.txt
-```
-
-**To count lines:**
-
-```
-wc -l file.txt
-```
-
-**To count words:**
-
-```
-wc -w file.txt
-```
-
-`wc` stands for Word Count.
-
-# **Section 4 – Linux File Permissions, Inodes and Links**
-
-### **Q27. What are file permissions in Linux? Explain Read, Write and Execute permissions.**
-
-**Answer:**
-
-Linux provides three basic types of file permissions:
-
-1. Read (r).
-2. Write (w).
-3. Execute (x).
-
-These permissions control what users can do with files and directories.
-
-**1. Read (r):**
-
-Allows users to read the contents of a file.
-
-**2. Write (w):**
-
-Allows users to modify or update a file.
-
-**3. Execute (x):**
-
-Allows users to execute a file or script.
-
-Linux has three categories of users:
-
-- Owner (User).
-- Group.
-- Others.
-
-**Example:**
-
-```
-ls -l file.txt
-```
-
-Output:
-
-```
--rwxr-xr-- 1 user group 1024 Nov 23 file.txt
-```
-
-Here:
-
-- `rwx` – Owner has read, write and execute permissions.
-- `r-x` – Group has read and execute permissions.
-- `r--` – Others have read permission only.
-
-### **Q28. What are the different permission modes in Linux? How do you change permissions using&#x20;**`chmod`**?**
-
-**Answer:**
-
-Linux supports two common ways of specifying file permissions:
-
-1. Symbolic mode.
-2. Numeric or octal mode.
-
-**Symbolic Mode:**
-
-We use:
-
-- `r` – Read.
-- `w` – Write.
-- `x` – Execute.
-- `u` – Owner.
-- `g` – Group.
-- `o` – Others.
-
-**Numeric Mode:**
-
-| Permission  | Numeric Value |
-| ----------- | ------------- |
-| Read (r)    | 4             |
-| Write (w)   | 2             |
-| Execute (x) | 1             |
-
-To calculate permissions, we add the corresponding values.
-
-For example:
+Examples:
 
 - `7 = 4 + 2 + 1 = rwx`
 - `6 = 4 + 2 = rw-`
 - `5 = 4 + 1 = r-x`
 - `4 = r--`
 
-**chmod:**
+### chmod
 
 `chmod` is used to change file permissions.
 
-**To give full permissions to everyone:**
+Examples:
 
-```
-chmod 777 file.txt
-```
-
-**To give owner full permissions, group read/execute and others read/execute:**
-
-```
-chmod 755 file.txt
+```bash
+chmod 755 file.sh
+chmod 644 file.txt
+chmod 777 file.sh
 ```
 
-**To provide read and write permissions to the owner:**
+`755` means:
 
-```
-chmod 600 file.txt
+- Owner: rwx.
+- Group: r-x.
+- Others: r-x.
+
+**Symbolic example:**
+
+```bash
+chmod u+x file.sh
 ```
 
-**To provide full permission only to the owner:**
+Adds execute permission for the owner.
 
-```
-chmod 700 file.txt
+### chown
+
+`chown` changes the owner of a file.
+
+```bash
+chown user1 file.txt
 ```
 
-### **Q29. What is an inode in Linux, and what information does it contain? How do you find the inode number of a file?**
+To change both owner and group:
+
+```bash
+chown user1:group1 file.txt
+```
+
+### chgrp
+
+`chgrp` changes the group ownership of a file.
+
+```bash
+chgrp group1 file.txt
+```
+
+---
+
+## Q19. Explain Linux User Management, Groups and Inodes.
 
 **Answer:**
 
-An inode is a data structure used by the Linux filesystem to store metadata about a file.
+### User Management
 
-It contains information such as:
+Linux supports multiple user accounts.
 
-- File permissions.
-- File owner.
-- Group information.
-- File size.
-- Timestamps.
-- File type.
-- Data block locations.
+Each user has an associated user ID (UID), username and permissions.
 
-The inode does not normally store the filename. The directory maintains the mapping between a filename and its inode number.
+Important commands:
 
-**To find the inode number of a file:**
+**1. Create a user**
 
-```
-ls -i file.txt
-```
-
-**To display detailed information:**
-
-```
-ls -li
-```
-
-**Example:**
-
-```
-56009907 file.txt
-```
-
-Here, `56009907` is the inode number.
-
-### **Q30. What is the difference between Hard Link and Soft Link? Explain how to create them.**
-
-**Answer:**
-
-There are two types of links in Linux:
-
-1. Hard Link.
-2. Soft Link.
-
-**1. Hard Link:**
-
-A hard link is another directory entry that points to the same inode as the original file.
-
-It acts as another name for the same underlying file data.
-
-**To create a Hard Link:**
-
-```
-ln original.txt hardlink.txt
-```
-
-**2. Soft Link:**
-
-A soft link, also called a symbolic link, is a shortcut that points to the original file through its path.
-
-It has a different inode from the original file.
-
-**To create a Soft Link:**
-
-```
-ln -s original.txt softlink.txt
-```
-
-**Difference between Hard Link and Soft Link:**
-
-| Hard Link                                                        | Soft Link                                         |
-| ---------------------------------------------------------------- | ------------------------------------------------- |
-| Points to the same inode                                         | Points to the original file path                  |
-| Has the same inode number as the original file                   | Has a different inode number                      |
-| File data remains accessible if the original filename is deleted | May become broken if the original file is deleted |
-| Generally restricted to the same filesystem                      | Can point across filesystems                      |
-| Cannot normally be created for directories                       | Can point to directories                          |
-
-**Example:**
-
-Suppose we create a hard link and soft link for `file1.txt`.
-
-```
-ln file1.txt hardlink.txt
-ln -s file1.txt softlink.txt
-```
-
-If we delete `file1.txt`, the hard link can still access the data, whereas the soft link becomes broken.
-
-### **Q31. How do file permissions differ for Owner, Group and Others?**
-
-**Answer:**
-
-Linux divides users into three categories for permission management.
-
-**1. Owner:**
-
-The owner is the user who owns the file.
-
-The owner can have read, write and execute permissions.
-
-**2. Group:**
-
-The group contains users who share the same group permissions.
-
-All members of the group receive the permissions assigned to that group.
-
-**3. Others:**
-
-Others are users who are neither the owner nor members of the file's group.
-
-They receive the permissions assigned to others.
-
-**Example:**
-
-```
-chmod 754 file.txt
-```
-
-Here:
-
-- Owner: `7` = Read + Write + Execute.
-- Group: `5` = Read + Execute.
-- Others: `4` = Read only.
-
-# **Section 5 – Linux Users, System Administration and Process Management**
-
-### **Q32. How do you create and delete users, change passwords and switch between root and normal users?**
-
-**Answer:**
-
-Linux provides user-management commands to create, delete and manage users.
-
-**1. To list users:**
-
-```
-users
-```
-
-**2. To create a user:**
-
-```
+```bash
 useradd username
 ```
 
-**3. To delete a user:**
+**2. Set or change a password**
 
+```bash
+passwd username
 ```
+
+**3. Delete a user**
+
+```bash
 userdel username
 ```
 
 To delete the user's home directory as well:
 
-```
+```bash
 userdel -r username
 ```
 
-**4. To change a password:**
+**4. View current user**
 
-```
-passwd username
-```
-
-**5. To check the current user:**
-
-```
+```bash
 whoami
 ```
 
-**6. To switch to another user:**
+**5. Switch user**
 
-```
+```bash
 su - username
 ```
 
-**7. To switch to root:**
+**6. Execute a command with elevated privileges**
 
-```
-su -
-```
-
-**8. To return to the previous user:**
-
-```
-exit
+```bash
+sudo command
 ```
 
-**Difference between Root User and Normal User:**
+### Groups
 
-| Root User                                         | Normal User                                              |
-| ------------------------------------------------- | -------------------------------------------------------- |
-| Has administrative privileges                     | Has limited permissions                                  |
-| Can create and delete users                       | Cannot manage other users without privileges             |
-| Can modify system configurations                  | Cannot modify protected system configurations by default |
-| Can install and remove packages                   | Requires elevated privileges                             |
-| Incorrect commands can affect the complete system | Safer for daily operations                               |
+Groups allow administrators to manage permissions for multiple users together.
 
-### **Q33. How do you check and permanently change the hostname of a Linux machine?**
+Useful commands:
+
+```bash
+groupadd developers
+groups username
+id username
+```
+
+Add a user to an additional group:
+
+```bash
+usermod -aG developers username
+```
+
+### Root User vs Normal User
+
+| Root User | Normal User |
+|---|---|
+| Has administrative privileges | Has limited privileges |
+| Can manage system configuration | Access is controlled by permissions |
+| Can create and delete users | Cannot normally manage other users |
+| Can access protected resources | Access depends on assigned permissions |
+
+### Inode
+
+An inode is a filesystem data structure that stores metadata about a file.
+
+It includes information such as:
+
+- File type.
+- Permissions.
+- Owner UID.
+- Group GID.
+- File size.
+- Timestamps.
+- Data block references.
+
+An inode does not normally store the filename. The directory entry maps a filename to its inode number.
+
+To view inode information:
+
+```bash
+ls -i filename
+```
+
+To display inode information for files and directories:
+
+```bash
+ls -li
+```
+
+---
+
+# SECTION 7 — SOFT LINK VS HARD LINK
+
+## Q20. What is the difference between Soft Link and Hard Link?
 
 **Answer:**
 
-A hostname is the name assigned to a Linux machine in a network.
+### Soft Link (Symbolic Link)
 
-**To check the current hostname:**
+A soft link is a link that points to another file or directory through its pathname.
 
-```
-hostname
-```
+It is similar to a shortcut in Windows.
 
-**To display system hostname information:**
+Command:
 
-```
-hostnamectl
+```bash
+ln -s original.txt softlink.txt
 ```
 
-**To change the hostname permanently:**
+Characteristics:
 
+- Has a different inode from the original file.
+- Points to the original file's path.
+- Can link across filesystems.
+- Can link to directories.
+- If the original file is deleted or moved, the link may become broken.
+
+### Hard Link
+
+A hard link is another directory entry that points to the same inode as the original file.
+
+Command:
+
+```bash
+ln original.txt hardlink.txt
 ```
-hostnamectl set-hostname server1
-```
 
-**To verify:**
+Characteristics:
 
-```
-hostnamectl
-```
+- Shares the same inode as the original file.
+- Both names access the same underlying file data.
+- Removing one filename does not remove the data while another hard link remains.
+- Normally cannot cross filesystem boundaries.
+- Creating hard links to directories is generally restricted.
 
-The hostname helps identify the machine in the network.
+**Difference:**
 
-### **Q34. How do you display and change the current date and time in Linux?**
+| Feature | Hard Link | Soft Link |
+|---|---|---|
+| Points to | Same inode/data | Pathname |
+| Inode number | Same as original | Different |
+| Cross-filesystem | No | Yes |
+| Link to directory | Generally restricted | Supported |
+| If original filename is removed | Other hard link still works | May become broken |
+| Acts like | Another name for the same file | Shortcut/reference to a path |
+
+---
+
+# SECTION 8 — DISK AND PARTITION MANAGEMENT
+
+## Q21. What is a Disk Partition? Explain Primary and Extended Partitions and the fdisk command.
 
 **Answer:**
 
-We use the `date` command.
+A partition is a logical division of a physical storage device.
 
-**To display the current date and time:**
+We create partitions to divide a disk into separate storage areas.
 
-```
-date
-```
+Example:
 
-**To display the date in a particular format:**
+A 500 GB disk may be divided into multiple partitions for operating system files, application data and other storage requirements.
 
-```
-date +"%Y-%m-%d"
-```
+### Primary Partition
 
-**To set the date and time:**
+A primary partition is a directly defined partition in an MBR partition table.
 
-```
-date -s "2026-11-23 10:30:00"
-```
+MBR traditionally supports a maximum of four primary partition entries.
 
-Changing system time generally requires administrative privileges.
+### Extended Partition
 
-### **Q35. What are the commands used to retrieve system information, CPU information, RAM information and complete hardware information?**
+An extended partition is a special MBR partition entry that can contain multiple logical partitions.
 
-**Answer:**
+It is used when more than four partitions are required.
 
-Linux provides different commands to collect system and hardware information.
+**Important:** GPT does not use the MBR primary/extended/logical partition structure.
 
-**1. Complete system information:**
+### fdisk
 
-```
-uname -a
+`fdisk` is a command-line utility used to manage disk partitions.
+
+List available disks and partition tables:
+
+```bash
+fdisk -l
 ```
 
-Displays kernel and system information.
+Open a disk:
 
-**2. CPU information:**
-
-```
-lscpu
+```bash
+fdisk /dev/sdb
 ```
 
-Displays CPU architecture, model, cores and other CPU details.
+Important interactive commands:
 
-We can also use:
+| Command | Purpose |
+|---|---|
+| `m` | Display help |
+| `p` | Display partition table |
+| `n` | Create a partition |
+| `d` | Delete a partition |
+| `t` | Change partition type |
+| `w` | Write changes and exit |
+| `q` | Exit without saving |
 
-```
-cat /proc/cpuinfo
-```
+**Example procedure:**
 
-**3. RAM information:**
+1. Identify the correct disk.
+2. Run `fdisk /dev/sdb`.
+3. Enter `n` to create a partition.
+4. Select the partition type if prompted.
+5. Provide partition number.
+6. Select first sector.
+7. Enter the partition size or last sector.
+8. Use `p` to review the partition table.
+9. Use `w` to save changes.
 
-```
-free -h
-```
+Verify the partitions:
 
-Displays total, used and available memory.
-
-We can also use:
-
-```
-cat /proc/meminfo
-```
-
-**4. Hardware information:**
-
-```
-sudo dmidecode
-```
-
-Provides BIOS, motherboard, processor and memory-related hardware information.
-
-**5. Block device information:**
-
-```
+```bash
 lsblk
 ```
 
-Lists storage block devices.
+**Important practical precaution:**
 
-**6. PCI device information:**
+Partition creation and deletion can destroy data if performed on the wrong disk. Always identify the disk and verify whether it contains existing data before making changes.
 
-```
-lspci
-```
+---
 
-Lists PCI devices connected to the system.
+# SECTION 9 — FILESYSTEM MANAGEMENT
 
-**7. USB device information:**
-
-```
-lsusb
-```
-
-Lists USB devices.
-
-**8. SCSI device information:**
-
-```
-lsscsi
-```
-
-Lists SCSI devices.
-
-### **Q36. What is&#x20;**`/proc`**&#x20;in Linux? What type of information does it contain?**
+## Q22. What is a Filesystem? Explain different filesystem types.
 
 **Answer:**
 
-`/proc` is a virtual filesystem in Linux that provides information about running processes and kernel-related system information.
+A filesystem is a method used by an operating system to organize, store and retrieve data on a storage device or partition.
 
-It does not store ordinary files on disk in the same way as a normal filesystem.
+After creating a partition, we generally create a filesystem on it before mounting and using it.
 
-It provides information dynamically through the Linux kernel.
+### Common Filesystems
 
-Important files include:
-
-| File               | Information             |
-| ------------------ | ----------------------- |
-| `/proc/cpuinfo`    | CPU information         |
-| `/proc/meminfo`    | Memory information      |
-| `/proc/version`    | Kernel version          |
-| `/proc/uptime`     | System uptime           |
-| `/proc/loadavg`    | System load information |
-| `/proc/mounts`     | Mounted filesystems     |
-| `/proc/modules`    | Loaded kernel modules   |
-| `/proc/partitions` | Partition information   |
+| Filesystem | Description |
+|---|---|
+| ext3 | Linux journaling filesystem |
+| ext4 | Common Linux filesystem with journaling |
+| XFS | High-performance journaling filesystem commonly used on Linux servers |
+| NTFS | Common Windows filesystem |
+| FAT32 | Filesystem commonly used on removable storage |
+| VMFS | VMware filesystem designed for storing virtual machine files on datastores |
 
 **Example:**
 
-To check CPU information:
+On RHEL systems, XFS and ext4 are commonly encountered.
 
-```
-cat /proc/cpuinfo
-```
+VMware ESXi uses VMFS datastores to store virtual machine files.
 
-To check memory information:
+---
 
-```
-cat /proc/meminfo
-```
-
-### **Q37. How do you list all running processes in Linux? Explain&#x20;**`ps`**&#x20;command and its commonly used options.**
+## Q23. How do you create a filesystem, mount a disk and check disk usage? Explain df vs du.
 
 **Answer:**
 
-A process is an instance of a running application or program.
+### 1. Create a Filesystem
 
-Whenever we start an application, a process is created.
+The `mkfs` command is used to create a filesystem on a partition.
 
-We use the `ps` command to display process information.
+Example: Create an ext4 filesystem:
 
-**To display processes:**
-
-```
-ps
+```bash
+mkfs.ext4 /dev/sdb1
 ```
 
-**To list all running processes:**
+Create an XFS filesystem:
 
-```
-ps -e
-```
-
-**To display all processes with detailed information:**
-
-```
-ps -ef
+```bash
+mkfs.xfs /dev/sdb1
 ```
 
-**To display processes in full format:**
+**Important:** Creating a filesystem is destructive to existing filesystem data on that target. Verify the device before executing the command.
 
-```
-ps -eaf
-```
+### 2. Mount a Filesystem
 
-**To search for a particular process:**
+Mounting means attaching a filesystem to a directory so users can access it.
 
-```
-ps -ef | grep python
-```
+First create a mount point:
 
-Important process fields include:
-
-- UID – User ID.
-- PID – Process ID.
-- PPID – Parent Process ID.
-- CMD – Command used to start the process.
-
-### **Q38. How do you monitor real-time system performance, CPU utilization, memory usage and system uptime?**
-
-**Answer:**
-
-We use different Linux commands to monitor system performance.
-
-**1. Real-time system performance:**
-
-```
-top
+```bash
+mkdir /mnt/data
 ```
 
-The `top` command displays real-time information such as CPU utilization, memory usage and running processes.
+Mount the partition:
 
-**2. System uptime:**
-
-```
-uptime
+```bash
+mount /dev/sdb1 /mnt/data
 ```
 
-Displays how long the system has been running since the last boot.
+Verify the mount:
 
-**3. Memory utilization:**
-
-```
-free -h
-```
-
-Displays total, used and available memory.
-
-**4. Disk space utilization:**
-
-```
+```bash
 df -h
 ```
 
-Displays filesystem disk usage.
+### 3. Unmount a Filesystem
 
-**5. Storage I/O statistics:**
+To detach a filesystem:
 
-```
-iostat -x
-```
-
-Displays detailed storage device I/O statistics when the relevant utility is installed.
-
-**6. System information:**
-
-```
-uname -a
+```bash
+umount /mnt/data
 ```
 
-Displays system and kernel details.
+We should ensure that the filesystem is not in active use before unmounting it.
 
-### **Q39. How do you terminate a process forcefully using its PID or process name?**
+### 4. Persistent Mounting
 
-**Answer:**
+To mount a filesystem automatically after reboot, configure `/etc/fstab`.
 
-We use the `kill` command to terminate a process.
+It is preferable to identify the filesystem using its UUID.
 
-**To terminate a process using PID:**
+Find the UUID:
 
-```
-kill 1234
-```
-
-**To forcefully terminate a process:**
-
-```
-kill -9 1234
+```bash
+blkid
 ```
 
-**To terminate a process using application name:**
+Example `/etc/fstab` entry:
 
-```
-pkill application_name
-```
-
-**Example:**
-
-```
-pkill python
+```text
+UUID=<filesystem-uuid> /mnt/data xfs defaults 0 0
 ```
 
-Here, the command terminates matching Python processes for which the user has sufficient permissions.
+Validate the configuration:
 
-### **Q40. What is the purpose of&#x20;**`nice`**&#x20;and&#x20;**`renice`**&#x20;commands in Linux?**
+```bash
+mount -a
+```
 
-**Answer:**
+Incorrect `/etc/fstab` configuration can cause boot problems, so validate it before rebooting.
 
-`nice` and `renice` are used to manage the scheduling priority of processes.
+### 5. Local and Remote Mounting
 
-**Nice:**
+**Local Mounting:**
 
-The `nice` command is used to start a process with a specific nice value.
+Mounting a filesystem from a locally attached disk.
 
 Example:
 
-```
-nice -n 10 python script.py
-```
-
-**Renice:**
-
-The `renice` command is used to change the nice value of an already running process.
-
-Example:
-
-```
-renice 10 -p 1234
+```bash
+mount /dev/sdb1 /mnt/data
 ```
 
-**Nice Value:**
+**Remote Mounting:**
 
-Nice values generally range from `-20` to `19`.
+Mounting storage shared over a network.
 
-- `-20` represents the highest scheduling priority.
-- `19` represents the lowest scheduling priority.
+Example using NFS:
 
-### **Q41. How do you find the users currently logged in to a Linux system?**
-
-**Answer:**
-
-We can use the following commands:
-
-**1. To display currently logged-in users:**
-
-```
-who
+```bash
+mount -t nfs 192.168.1.100:/export/data /mnt/data
 ```
 
-**2. To display users and their current activity:**
+### 6. df vs du
 
-```
-w
-```
+**df — Disk Free**
 
-**3. To display usernames currently logged in:**
+Displays filesystem-level disk usage.
 
-```
-users
+```bash
+df -h
 ```
 
-These commands help us identify which users are currently accessing the Linux machine.
+**du — Disk Usage**
 
-### **Q42. What are the different package management tools in Linux? Explain RPM, YUM, APT and their commands for installing, updating and removing packages.**
+Displays space used by files and directories.
 
-**Answer:**
-
-Package management tools are used to install, update, remove and manage software packages in Linux.
-
-According to my notes, the important package management tools are:
-
-1. RPM.
-2. YUM.
-3. APT.
-
-**1. RPM – Red Hat Package Manager**
-
-RPM is used for package management in Red Hat-based distributions.
-
-It can be used for offline package installation.
-
-**To install an RPM package:**
-
-```
-rpm -ivh package.rpm
-```
-
-**To list installed RPM packages:**
-
-```
-rpm -qa
-```
-
-**To uninstall a package:**
-
-```
-rpm -e package_name
-```
-
-**To upgrade a package:**
-
-```
-rpm -Uvh package.rpm
-```
-
-**2. YUM – Yellowdog Updater Modified**
-
-YUM is an advanced package management tool used in Red Hat-based Linux distributions.
-
-It supports online package installation and dependency management.
-
-**To install a package:**
-
-```
-yum install package_name
-```
-
-**To update a package:**
-
-```
-yum update package_name
-```
-
-**To remove a package:**
-
-```
-yum remove package_name
-```
-
-**To list installed packages:**
-
-```
-yum list installed
-```
-
-**3. APT – Advanced Package Tool**
-
-APT is mainly used in Debian-based distributions such as Ubuntu.
-
-**To install a package:**
-
-```
-apt-get install package_name
-```
-
-**To update package information:**
-
-```
-apt-get update
-```
-
-**To upgrade installed packages:**
-
-```
-apt-get upgrade
-```
-
-**To remove a package:**
-
-```
-apt-get remove package_name
+```bash
+du -sh /var/log
 ```
 
 **Difference:**
 
-| RPM                           | YUM                                        | APT                                        |
-| ----------------------------- | ------------------------------------------ | ------------------------------------------ |
-| Package manager               | Higher-level package manager               | Higher-level package manager               |
-| Red Hat-based systems         | Red Hat-based systems                      | Debian-based systems                       |
-| Can install RPM packages      | Resolves dependencies through repositories | Resolves dependencies through repositories |
-| Supports offline installation | Supports online installation               | Supports online installation               |
+| df | du |
+|---|---|
+| Reports filesystem usage | Reports file/directory usage |
+| Displays total, used and available filesystem space | Displays space consumed by selected files/directories |
+| Useful to check filesystem capacity | Useful to identify large directories |
 
-### **Q43. How do you start, stop and restart services in Linux? How do you list all services?**
+---
+
+# SECTION 10 — PROCESS AND MEMORY MANAGEMENT
+
+## Q24. What is a Process? How do you list and monitor running processes in Linux?
 
 **Answer:**
 
-A service is a background program that provides system-level functionality.
+A process is an instance of a running program.
+
+Whenever we start an application or execute a command, the operating system creates a process to execute it.
+
+Each process has identifiers and resource usage information.
+
+### Important Process Terms
+
+**PID:** Process ID, a unique identifier assigned to a process.
+
+**PPID:** Parent Process ID, which identifies the process that created another process.
+
+### Foreground Process
+
+A process that runs in the foreground occupies the current terminal session.
+
+Example:
+
+```bash
+ping google.com
+```
+
+### Background Process
+
+A process can be started in the background using `&`.
+
+Example:
+
+```bash
+sleep 100 &
+```
+
+### Commands to List Processes
+
+**1. ps**
+
+Displays process information.
+
+```bash
+ps
+```
+
+**2. ps -ef**
+
+Displays processes running across the system.
+
+```bash
+ps -ef
+```
+
+**3. ps aux**
+
+Displays detailed process information, including CPU and memory usage.
+
+```bash
+ps aux
+```
+
+**4. top**
+
+Displays live process information and resource utilization.
+
+```bash
+top
+```
+
+It helps monitor:
+
+- CPU utilization.
+- Memory utilization.
+- Running processes.
+- Process IDs.
+- System load.
+
+**5. Search for a particular process**
+
+```bash
+ps -ef | grep ssh
+```
+
+---
+
+## Q25. What is the difference between kill, kill -9 and pkill?
+
+**Answer:**
+
+These commands are used to terminate running processes.
+
+### 1. kill
+
+The `kill` command sends a signal to a process identified by its PID.
+
+```bash
+kill 1234
+```
+
+By default, it sends SIGTERM (signal 15), which requests the process to terminate gracefully.
+
+### 2. kill -9
+
+```bash
+kill -9 1234
+```
+
+It sends SIGKILL (signal 9).
+
+The process is forcibly terminated by the kernel and cannot handle or ignore this signal.
+
+It should generally be used only when normal termination does not work.
+
+### 3. pkill
+
+`pkill` terminates processes based on their names or other selection criteria.
+
+Example:
+
+```bash
+pkill process_name
+```
+
+**Difference:**
+
+| Command | Purpose |
+|---|---|
+| `kill PID` | Sends a signal to a process using its PID |
+| `kill -9 PID` | Forcefully terminates a process |
+| `pkill name` | Finds processes based on name and sends a signal |
+
+**Interview follow-up: Why should we try normal kill before kill -9?**
+
+Because SIGTERM allows the process to clean up, close files and release resources before terminating.
+
+SIGKILL does not allow that cleanup.
+
+---
+
+## Q26. What is RAM and Swap Memory? Explain free and nice commands.
+
+**Answer:**
+
+### RAM
+
+RAM stands for Random Access Memory.
+
+It is the primary volatile memory used by the operating system and applications while they are running.
+
+It provides faster access compared with disk-based storage.
+
+### Swap Memory
+
+Swap is disk-based space used by Linux as an extension of virtual memory.
+
+When memory pressure increases, the kernel can move selected memory pages from RAM to swap.
+
+Swap is much slower than physical RAM.
+
+Linux can use either a swap partition or a swap file.
+
+### Check Memory Usage
+
+```bash
+free -h
+```
+
+It displays:
+
+- Total memory.
+- Used memory.
+- Available memory.
+- Swap usage.
+
+To inspect swap devices:
+
+```bash
+swapon --show
+```
+
+### Difference between RAM and Swap
+
+| RAM | Swap |
+|---|---|
+| Physical memory | Disk-based virtual memory area |
+| Faster | Much slower |
+| Volatile | Stored on disk |
+| Used for active processes | Used to manage memory pressure |
+
+### nice
+
+The `nice` command is used to start a process with a selected scheduling priority value.
+
+Nice values normally range from:
+
+- `-20`: Higher scheduling priority.
+- `0`: Default value.
+- `19`: Lower scheduling priority.
+
+Example:
+
+```bash
+nice -n 10 command
+```
+
+A higher nice value generally means lower scheduling priority.
+
+To change the priority of an existing process, use `renice`, subject to permissions.
+
+---
+
+# SECTION 11 — SERVICE AND RUN-LEVEL MANAGEMENT
+
+## Q27. What is a Linux Service? Explain service management using systemctl.
+
+**Answer:**
+
+A Linux service is a background process or system component that provides functionality to the operating system or other applications.
 
 Examples:
 
-- SSH.
-- Network.
-- Firewall.
-- Storage-related services.
+- SSH service.
+- Network service.
+- Web server service.
+- Database service.
 
-We use `systemctl` or `service` commands to manage services.
+On modern Linux systems using systemd, we manage services using `systemctl`.
 
-**Using systemctl:**
+### Important systemctl Commands
 
-To check service status:
+**1. Check service status**
 
-```
+```bash
 systemctl status sshd
 ```
 
-To start a service:
+**2. Start a service**
 
-```
+```bash
 systemctl start sshd
 ```
 
-To stop a service:
+**3. Stop a service**
 
-```
+```bash
 systemctl stop sshd
 ```
 
-To restart a service:
+**4. Restart a service**
 
-```
+```bash
 systemctl restart sshd
 ```
 
-To list active services:
+**5. Enable a service at boot**
 
+```bash
+systemctl enable sshd
 ```
+
+**6. Disable a service at boot**
+
+```bash
+systemctl disable sshd
+```
+
+**7. Check running services**
+
+```bash
 systemctl list-units --type=service --state=running
 ```
 
-**Using service command:**
+### Difference between start and enable
 
-```
-service sshd status
-service sshd start
-service sshd stop
-service sshd restart
-```
+- `start` starts the service immediately.
+- `enable` configures the service to start automatically during boot.
 
-### **Q44. What are kernel modules? How do you list, install and remove kernel modules? Explain&#x20;**`lsmod`**,&#x20;**`modprobe`**,&#x20;**`insmod`**&#x20;and&#x20;**`rmmod`**.**
+Similarly:
+
+- `stop` stops the currently running service.
+- `disable` prevents automatic startup during boot.
+
+---
+
+## Q28. What are Linux Run Levels? Explain the different run levels and systemd targets.
 
 **Answer:**
 
-Kernel modules are components that can be loaded into or removed from the Linux kernel.
+Run levels traditionally represent different operating modes of a Linux system.
 
-They provide additional functionality such as hardware and device driver support.
+In SysV init-based systems, the common run levels are:
 
-**1. lsmod:**
+| Run Level | Meaning |
+|---|---|
+| 0 | Halt / Shutdown |
+| 1 | Single-user / Rescue mode |
+| 2 | Multi-user mode; exact meaning varies by distribution |
+| 3 | Multi-user command-line mode |
+| 4 | Usually unused or custom-defined |
+| 5 | Multi-user graphical mode |
+| 6 | Reboot |
 
-Used to list currently loaded kernel modules.
+### Systemd Targets
 
+Modern Linux distributions such as RHEL use systemd targets instead of relying primarily on traditional run levels.
+
+Common targets:
+
+| Systemd Target | Purpose |
+|---|---|
+| `poweroff.target` | Shut down the system |
+| `rescue.target` | Rescue mode |
+| `multi-user.target` | Multi-user command-line mode |
+| `graphical.target` | Multi-user graphical mode |
+| `reboot.target` | Reboot the system |
+
+### Useful Commands
+
+Check the current default target:
+
+```bash
+systemctl get-default
 ```
+
+Change the default to command-line mode:
+
+```bash
+systemctl set-default multi-user.target
+```
+
+Change the default to graphical mode:
+
+```bash
+systemctl set-default graphical.target
+```
+
+**Important:**
+
+Traditional run-level meanings can vary between distributions. On modern RHEL systems, understand the corresponding systemd targets as well.
+
+---
+
+# SECTION 12 — PACKAGE MANAGEMENT
+
+## Q29. What are RPM, YUM/DNF and APT? Explain package installation and management.
+
+**Answer:**
+
+Package managers are tools used to install, update, remove and manage software packages in Linux.
+
+### 1. RPM
+
+RPM stands for Red Hat Package Manager.
+
+It is used to manage RPM-format packages, commonly in RHEL-based Linux distributions.
+
+Examples:
+
+Install a local RPM package:
+
+```bash
+rpm -ivh package.rpm
+```
+
+Upgrade a package:
+
+```bash
+rpm -Uvh package.rpm
+```
+
+Remove a package:
+
+```bash
+rpm -e package_name
+```
+
+List installed RPM packages:
+
+```bash
+rpm -qa
+```
+
+Check package information:
+
+```bash
+rpm -qi package_name
+```
+
+### 2. YUM and DNF
+
+YUM stands for Yellowdog Updater, Modified.
+
+It is used to manage packages from configured repositories and resolve dependencies.
+
+DNF is the modern package manager used by current RHEL-family releases. YUM commands may remain available as a compatibility interface.
+
+Examples:
+
+Install:
+
+```bash
+dnf install package_name
+```
+
+Update:
+
+```bash
+dnf update package_name
+```
+
+Remove:
+
+```bash
+dnf remove package_name
+```
+
+List installed packages:
+
+```bash
+dnf list installed
+```
+
+YUM examples:
+
+```bash
+yum install package_name
+yum update package_name
+yum remove package_name
+```
+
+### 3. APT
+
+APT stands for Advanced Package Tool.
+
+It is commonly used in Debian-based distributions such as Ubuntu.
+
+Install:
+
+```bash
+apt install package_name
+```
+
+Update package lists:
+
+```bash
+apt update
+```
+
+Upgrade installed packages:
+
+```bash
+apt upgrade
+```
+
+Remove:
+
+```bash
+apt remove package_name
+```
+
+### Difference
+
+| RPM | YUM/DNF | APT |
+|---|---|---|
+| Low-level RPM package management | Repository-based package management | Repository-based package management |
+| Common in RHEL family | Common in RHEL family | Common in Debian/Ubuntu |
+| Can install a local package | Resolves dependencies through repositories | Resolves dependencies through repositories |
+
+**Important interview point:**
+
+RPM can install a local package, but dependency resolution is generally easier through DNF/YUM.
+
+---
+
+# SECTION 13 — LOGS AND TROUBLESHOOTING
+
+## Q30. What are Linux Logs? Which logs do you collect during system crashes or hardware failures?
+
+**Answer:**
+
+Linux logs contain information about system activities, services, hardware events, errors and other operating system operations.
+
+They are useful for troubleshooting system failures.
+
+### Important Log Files
+
+| Log File | Purpose |
+|---|---|
+| `/var/log/messages` | General system messages on systems configured with rsyslog |
+| `/var/log/secure` | Authentication and security-related messages on RHEL-family systems |
+| `/var/log/boot.log` | Boot-related messages, where configured |
+| `/var/log/dmesg` | Kernel ring-buffer messages, if saved as a file |
+| `/var/log/` | Directory containing multiple system and application logs |
+
+### Important Commands
+
+View kernel messages:
+
+```bash
+dmesg
+```
+
+View kernel messages with readable timestamps:
+
+```bash
+dmesg -T
+```
+
+View system logs:
+
+```bash
+journalctl
+```
+
+View logs from the current boot:
+
+```bash
+journalctl -b
+```
+
+View kernel logs:
+
+```bash
+journalctl -k
+```
+
+View service-specific logs:
+
+```bash
+journalctl -u sshd
+```
+
+Follow a log file:
+
+```bash
+tail -f /var/log/messages
+```
+
+### Logs to Collect During a Server Crash
+
+As a tester, I would collect:
+
+1. System messages.
+2. Kernel messages.
+3. Boot logs.
+4. Authentication logs, if relevant.
+5. Service-specific logs.
+6. Crash dumps or core dumps, if generated.
+7. BMC System Event Log (SEL), for hardware-related failures.
+
+### Why do we collect these logs?
+
+- To identify the failure time.
+- To identify hardware or software errors.
+- To find kernel panic messages.
+- To identify device driver problems.
+- To correlate operating system errors with BMC events.
+- To investigate the root cause.
+
+**Example:**
+
+If an NVMe drive disappears during testing, I would check:
+
+```bash
+dmesg -T
+journalctl -k
+lsblk
+lspci
+```
+
+I would also collect relevant BMC events if hardware or PCIe issues are suspected.
+
+---
+
+# SECTION 14 — HARDWARE AND KERNEL MANAGEMENT
+
+## Q31. Which Linux commands do you use to identify hardware information?
+
+**Answer:**
+
+Linux provides several commands to inspect hardware components.
+
+### 1. lscpu
+
+Displays CPU architecture and processor information.
+
+```bash
+lscpu
+```
+
+### 2. free
+
+Displays memory utilization.
+
+```bash
+free -h
+```
+
+### 3. lsblk
+
+Lists block devices and partitions.
+
+```bash
+lsblk
+```
+
+### 4. lsscsi
+
+Displays SCSI devices and related information.
+
+```bash
+lsscsi
+```
+
+### 5. lspci
+
+Lists PCI devices connected to the system.
+
+```bash
+lspci
+```
+
+For detailed PCI information:
+
+```bash
+lspci -vv
+```
+
+### 6. lsusb
+
+Lists USB devices.
+
+```bash
+lsusb
+```
+
+### 7. dmidecode
+
+Displays hardware information obtained from SMBIOS/DMI tables.
+
+Examples:
+
+```bash
+dmidecode -t system
+dmidecode -t bios
+dmidecode -t processor
+dmidecode -t memory
+```
+
+These commands may require elevated privileges.
+
+**Practical example:**
+
+If an NVMe drive is not detected by the operating system, I would first check:
+
+```bash
+lspci
+lsblk
+lsscsi
+dmesg
+```
+
+These commands help identify whether the hardware is enumerated and whether the OS recognizes the storage device.
+
+---
+
+## Q32. What is a Kernel Module? Explain lsmod, insmod and modprobe.
+
+**Answer:**
+
+A kernel module is a piece of code that can be loaded into or unloaded from the Linux kernel to provide additional functionality.
+
+Device drivers are commonly implemented as kernel modules.
+
+Examples include drivers for:
+
+- Storage controllers.
+- Network adapters.
+- USB devices.
+- Other hardware components.
+
+### 1. lsmod
+
+Displays currently loaded kernel modules.
+
+```bash
 lsmod
 ```
 
-**2. modprobe:**
+### 2. insmod
 
-Used to load a kernel module and automatically handle its dependencies.
+Used to insert a kernel module directly.
 
-```
-modprobe module_name
-```
-
-To remove a module:
-
-```
-modprobe -r module_name
-```
-
-**3. insmod:**
-
-Used to manually insert a kernel module.
-
-```
+```bash
 insmod module_name.ko
 ```
 
 It does not automatically resolve module dependencies.
 
-**4. rmmod:**
+### 3. modprobe
 
-Used to remove a loaded kernel module.
+Used to load a kernel module and resolve dependencies using the module dependency information.
 
+```bash
+modprobe module_name
 ```
-rmmod module_name
+
+To remove a module:
+
+```bash
+modprobe -r module_name
 ```
 
-**Difference between modprobe and insmod:**
+### Difference between insmod and modprobe
 
-| modprobe                                   | insmod                                     |
-| ------------------------------------------ | ------------------------------------------ |
-| Can handle module dependencies             | Does not automatically handle dependencies |
-| Uses module names and module configuration | Usually requires module file path          |
-| Used for normal module management          | Used for manual insertion                  |
+| insmod | modprobe |
+|---|---|
+| Directly inserts a module | Loads a module using module dependency information |
+| Does not automatically resolve dependencies | Handles dependencies |
+| Requires module file path | Usually uses module name |
+| More manual | More convenient for normal administration |
 
-# **Section 6 – Linux Storage and File System Management**
+**Example:**
 
-### **Q45. What is partitioning in Linux? How do you create and delete partitions using&#x20;**`fdisk`**?**
+If a required hardware driver is not loaded, we can inspect the loaded modules using `lsmod` and investigate whether the appropriate driver needs to be loaded.
+
+---
+
+# SECTION 15 — NETWORKING FUNDAMENTALS
+
+## Q33. What is an IP Address and MAC Address? Explain IPv4, IPv6, Static IP, Dynamic IP and IP Classes.
 
 **Answer:**
 
-Partitioning is the process of dividing a physical storage device into multiple logical sections called partitions.
+### IP Address
 
-Each partition can be used for a different purpose.
+An IP address is a logical address assigned to a network interface.
 
-For example, we can create separate partitions for:
-
-- Operating system.
-- User data.
-- Boot files.
-- Swap space.
-
-We use the `fdisk` command to manage disk partitions.
-
-**To identify available disks:**
-
-```
-lsblk
-```
-
-**To open a disk using fdisk:**
-
-```
-fdisk /dev/sdb
-```
-
-**Steps to create a partition:**
-
-1. Open the required disk using `fdisk`.
-2. Enter `n` to create a new partition.
-3. Select the partition type: Primary or Extended, where supported by the partition table.
-4. Select the partition number.
-5. Enter the first sector or accept the default.
-6. Enter the last sector or partition size.
-7. Enter `w` to save the changes.
-
-**Important fdisk commands:**
-
-| Command | Purpose                             |
-| ------- | ----------------------------------- |
-| `n`     | Create new partition                |
-| `d`     | Delete partition                    |
-| `p`     | Display partition table             |
-| `w`     | Save changes                        |
-| `q`     | Exit without saving pending changes |
-
-**To delete a partition:**
-
-1. Open the disk using `fdisk`.
-2. Enter `d`.
-3. Select the partition number.
-4. Enter `w` to save the changes.
+It is used to identify a device and enable communication across IP networks.
 
 Example:
 
+```text
+192.168.1.10
 ```
-fdisk /dev/sdb
-```
 
-**Note:** Partition changes can destroy data if performed incorrectly. Always verify the selected disk and its contents before making changes.
+### MAC Address
 
-### **Q46. What is the difference between MBR and GPT partitioning?**
+MAC stands for Media Access Control address.
 
-**Answer:**
-
-This is the same concept covered in Q7.
-
-- **MBR:** Traditional Master Boot Record partitioning scheme. It supports up to four primary partitions and has limitations on disk capacity.
-- **GPT:** Modern GUID Partition Table scheme. It supports larger disks and more partitions and is commonly used with UEFI systems.
-
-| MBR                             | GPT                             |
-| ------------------------------- | ------------------------------- |
-| Traditional partitioning        | Modern partitioning             |
-| Maximum four primary partitions | Supports many partitions        |
-| Limited disk capacity           | Supports larger disk capacities |
-| Commonly associated with BIOS   | Commonly associated with UEFI   |
-
-### **Q47. What is a filesystem? Explain different Linux and Windows filesystems. How do you create and check a filesystem in Linux?**
-
-**Answer:**
-
-A filesystem is a set of structures and rules followed by an operating system to organize and manage data on a storage device.
-
-We use filesystems to store, organize and access data.
-
-**Different filesystems:**
-
-**Linux filesystems:**
-
-- EXT2.
-- EXT3.
-- EXT4.
-- XFS.
-- ZFS.
-- NFS.
-
-**Windows filesystems:**
-
-- NTFS.
-- FAT.
-- FAT32.
-
-**VMware filesystem mentioned in my notes:**
-
-\- VMFS.
-
-**Storage arrays:**
-
-Different storage array vendors may also implement their own storage management and filesystem technologies.
-
-Examples mentioned in my notes:
-
-- HPE.
-- Dell EMC.
-- Pure Storage.
-- DDN.
-- Hitachi.
-
-**To create a filesystem:**
-
-We use the `mkfs` command.
+It is a hardware-level address associated with a network interface.
 
 Example:
 
-```
-mkfs.ext4 /dev/sdb1
-```
-
-To create an XFS filesystem:
-
-```
-mkfs.xfs /dev/sdb1
-```
-
-**To check a filesystem:**
-
-```
-fsck /dev/sdb1
-```
-
-This command checks and, where appropriate, repairs filesystem inconsistencies.
-
-**Important:** Filesystem creation normally overwrites existing filesystem metadata. Verify the device carefully before executing `mkfs`.
-
-### **Q48. What is mounting in Linux? Explain local and remote mounting with commands. How do you unmount a filesystem?**
-
-**Answer:**
-
-Mounting is the process of attaching a storage device or filesystem to a directory in Linux so that users can access its contents.
-
-We have two types of mounting:
-
-1. Local Mount.
-2. Remote Mount.
-
-**1. Local Mount:**
-
-Local mounting is used to mount a storage device connected directly to the system.
-
-**Step 1 – Create a mount directory:**
-
-```
-mkdir -p /mnt/d1
-```
-
-**Step 2 – Mount the device:**
-
-```
-mount /dev/sdb1 /mnt/d1
-```
-
-**Step 3 – Verify the mount:**
-
-```
-df -h
-```
-
-**2. Remote Mount:**
-
-Remote mounting is used to access storage exported from another server.
-
-For example, using NFS:
-
-```
-mount -t nfs 192.168.1.100:/storage /mnt/d1
-```
-
-Here:
-
-- `-t nfs` specifies the filesystem type.
-- `192.168.1.100:/storage` is the remote exported directory.
-- `/mnt/d1` is the local mount point.
-
-**3. To unmount a filesystem:**
-
-```
-umount /mnt/d1
-```
-
-We can also use:
-
-```
-umount /dev/sdb1
-```
-
-After unmounting, the storage is no longer accessible through that mount point.
-
-### **Q49. What is Swap Memory? Why is it used, and where is it located in Linux?**
-
-**Answer:**
-
-Swap memory is a storage area used by Linux when the available physical RAM is insufficient for memory requirements.
-
-When the system experiences memory pressure, Linux can move selected memory pages from RAM to swap space.
-
-It helps the system manage memory pressure.
-
-Swap can be configured as:
-
-1. Swap Partition.
-2. Swap File.
-
-**To check swap memory:**
-
-```
-free -h
-```
-
-**To check swap details:**
-
-```
-swapon --show
-```
-
-**Location:**
-
-A swap partition is a dedicated disk partition, while a swap file can be created at a filesystem path such as:
-
-```
-/swapfile
-```
-
-The exact location depends on the system configuration.
-
-### **Q50. How do you identify block devices, SCSI devices and PCI devices using Linux commands?**
-
-**Answer:**
-
-Linux provides different commands to identify storage devices and hardware components.
-
-**1. Block Devices:**
-
-We use:
-
-```
-lsblk
-```
-
-It lists block devices such as HDDs, SSDs, NVMe drives and partitions.
-
-**2. SCSI Devices:**
-
-We use:
-
-```
-lsscsi
-```
-
-It lists SCSI devices connected to the system.
-
-**3. PCI Devices:**
-
-We use:
-
-```
-lspci
-```
-
-It lists PCI devices such as:
-
-- Storage controllers.
-- Network adapters.
-- Graphics devices.
-- NVMe controllers.
-
-**4. Detailed Drive Information:**
-
-We use:
-
-```
-hdparm -I /dev/sda
-```
-
-This provides detailed drive information for supported ATA devices.
-
-**5. Device Information:**
-
-```
-lsblk -f
-```
-
-Displays block devices along with filesystem information.
-
-### **Q51. What is the difference between&#x20;**`df`**&#x20;and&#x20;**`du`**&#x20;commands? How do you check disk space utilization?**
-
-**Answer:**
-
-**df – Disk Free:**
-
-The `df` command is used to check filesystem-level disk space utilization.
-
-Example:
-
-```
-df -h
-```
-
-It displays:
-
-- Total filesystem size.
-- Used space.
-- Available space.
-- Usage percentage.
-- Mount point.
-
-**du – Disk Usage:**
-
-The `du` command is used to identify how much disk space is occupied by files and directories.
-
-Example:
-
-```
-du -sh /home/user
-```
-
-**Difference:**
-
-| df                               | du                                                  |
-| -------------------------------- | --------------------------------------------------- |
-| Displays filesystem disk usage   | Displays file and directory disk usage              |
-| Checks total and available space | Checks space consumed by selected files/directories |
-| Works at filesystem level        | Works at file/directory level                       |
-| Example: `df -h`                 | Example: `du -sh /home`                             |
-
-### **Q52. How do you collect I/O statistics in Linux? Which commands are used to monitor storage performance?**
-
-**Answer:**
-
-Linux provides different commands to monitor storage performance and I/O activities.
-
-**1. iostat:**
-
-Used to collect CPU and device I/O statistics.
-
-```
-iostat
-```
-
-For extended device statistics:
-
-```
-iostat -x
-```
-
-**2. vmstat:**
-
-Used to display system performance information, including memory, processes and I/O activity.
-
-```
-vmstat
-```
-
-**3. sar:**
-
-Used to collect and report system activity information.
-
-```
-sar
-```
-
-**4. top:**
-
-Used to monitor real-time system performance and process activity.
-
-```
-top
-```
-
-For storage validation, I would particularly use `iostat -x` to observe device-level I/O behaviour.
-
-# **Section 7 – Linux Networking and Remote Management**
-
-### **Q53. What is an IP Address and MAC Address? What is the difference between them?**
-
-**Answer:**
-
-**IP Address:**
-
-An IP address is a logical address assigned to a device in a network.
-
-It is used to identify and communicate with devices across networks.
-
-Example:
-
-```
-192.168.0.173
-```
-
-**MAC Address:**
-
-A MAC address is a hardware address associated with a network interface.
-
-It is generally assigned by the hardware manufacturer.
-
-Example:
-
-```
+```text
 00:1A:2B:3C:4D:5E
 ```
 
-**Difference:**
+### IP Address vs MAC Address
 
-| IP Address                                 | MAC Address                                       |
-| ------------------------------------------ | ------------------------------------------------- |
-| Logical address                            | Hardware address                                  |
-| Can change based on network configuration  | Generally fixed to the network interface          |
-| Used for network communication and routing | Used for communication within a local network     |
-| IPv4 and IPv6 formats                      | Usually represented as 48-bit hexadecimal address |
+| IP Address | MAC Address |
+|---|---|
+| Logical network address | Link-layer hardware address |
+| Used for communication across IP networks | Used for local network frame delivery |
+| Can change based on network configuration | Generally assigned to the network interface, though it can be changed or spoofed |
+| Example: 192.168.1.10 | Example: 00:1A:2B:3C:4D:5E |
 
-### **Q54. What is the difference between Static IP and Dynamic IP?**
+### IPv4 vs IPv6
+
+| IPv4 | IPv6 |
+|---|---|
+| 32-bit address | 128-bit address |
+| Written in dotted-decimal format | Written in hexadecimal notation |
+| Example: 192.168.1.10 | Example: 2001:db8::1 |
+| Smaller address space | Much larger address space |
+
+### Static IP
+
+A static IP address is manually configured or reserved so that it remains consistent.
+
+Commonly used for:
+
+- Servers.
+- Storage systems.
+- Network devices.
+- Management interfaces.
+
+### Dynamic IP
+
+A dynamic IP address is automatically assigned, commonly through DHCP.
+
+It may change when the device reconnects or when the DHCP lease changes.
+
+### IP Classes
+
+Traditional classful IPv4 addressing divides addresses into classes.
+
+| Class | First Octet Range | Traditional Default Subnet Mask | Usage |
+|---|---|---|---|
+| A | 1–126 | 255.0.0.0 | Large networks |
+| B | 128–191 | 255.255.0.0 | Medium networks |
+| C | 192–223 | 255.255.255.0 | Smaller networks |
+| D | 224–239 | Not applicable | Multicast |
+| E | 240–255 | Not applicable | Experimental/reserved |
+
+**Important clarification:**
+
+Classful addressing is a historical concept. Modern networks primarily use CIDR and subnet prefixes such as `/24` rather than depending on traditional address classes.
+
+---
+
+## Q34. What is a Subnet Mask, Default Gateway, DNS and Port Number?
 
 **Answer:**
 
-**Static IP:**
+### 1. Subnet Mask
 
-A Static IP address is manually configured on a device.
+A subnet mask is used to identify the network portion and host portion of an IPv4 address.
 
-It generally does not change unless an administrator modifies the configuration.
+Example:
 
-It is commonly used for servers and network devices.
-
-**Dynamic IP:**
-
-A Dynamic IP address is automatically assigned by a DHCP server.
-
-It may change when the device reconnects or when its DHCP lease changes.
-
-It is commonly used for client machines.
-
-| Static IP                            | Dynamic IP                       |
-| ------------------------------------ | -------------------------------- |
-| Manually configured                  | Automatically assigned           |
-| Generally remains unchanged          | Can change                       |
-| Used for servers and network devices | Commonly used for client devices |
-| Requires manual configuration        | Uses DHCP                        |
-
-### **Q55. How do you check and configure/change the IP address of a Linux machine? Which configuration file is used for network configuration?**
-
-**Answer:**
-
-We use different Linux commands to view and configure IP addresses.
-
-**1. To check the IP address:**
-
-```
-ip addr
+```text
+IP Address:   192.168.1.10
+Subnet Mask:  255.255.255.0
+Prefix:       /24
 ```
 
-We can also use:
+In this example:
 
-```
-ifconfig
-```
+- Network address: 192.168.1.0/24
+- Host address: 192.168.1.10
 
-**2. To check the network interfaces:**
+### 2. Default Gateway
 
-```
-ip link
-```
+A default gateway is the router or next-hop device used to reach destinations outside the local network.
 
-**3. To configure a static IP address:**
+Example:
 
-According to my notes, the network interface configuration file in traditional RHEL-based systems is:
-
-```
-/etc/sysconfig/network-scripts/ifcfg-<interface>
+```text
+IP Address:      192.168.1.10
+Default Gateway: 192.168.1.1
 ```
 
-We edit the required interface configuration file:
+When the Linux server wants to communicate with another network, it sends traffic to the default gateway.
 
-```
-vi /etc/sysconfig/network-scripts/ifcfg-eth0
-```
+### 3. DNS
 
-We configure the required static IP, subnet mask, gateway and other network settings.
+DNS stands for Domain Name System.
 
-**4. Restart the network service:**
+It translates domain names into IP addresses.
 
-```
-systemctl restart network
-```
+Example:
 
-**5. Verify the IP address:**
-
-```
-ip addr
+```text
+www.google.com
 ```
 
-**Important additional clarification:** Modern RHEL versions generally use NetworkManager. The older `network-scripts` path and `systemctl restart network` procedure may not apply to modern installations. NetworkManager tools such as `nmcli` are commonly used instead.
+DNS resolves the domain name into an IP address so the system can establish communication.
 
-### **Q56. What is DHCP? Explain how a device receives an IP address through DHCP.**
+### 4. Port Number
+
+A port number identifies a particular service or application endpoint on a host.
+
+Examples:
+
+- SSH – 22.
+- Telnet – 23.
+- HTTP – 80.
+- HTTPS – 443.
+- DNS – 53.
+- FTP control – 21.
+
+**Example:**
+
+When we connect to a Linux server using SSH, we commonly connect to TCP port 22.
+
+---
+
+## Q35. What is DHCP? Explain how DHCP assigns an IP address.
 
 **Answer:**
 
 DHCP stands for Dynamic Host Configuration Protocol.
 
-It is a network protocol used to automatically assign IP addresses and other network configuration details to devices.
+It automatically assigns network configuration to devices.
 
-Using DHCP, administrators do not need to configure every client IP address manually.
+DHCP can provide:
 
-**DHCP Working Process – DORA:**
+- IP address.
+- Subnet mask or prefix.
+- Default gateway.
+- DNS server information.
+- Lease duration.
 
-There are four main steps.
+### DHCP Working Process — DORA
 
-**1. Discover:**
+DHCP commonly follows four steps called DORA.
 
-The client sends a DHCP Discover message to find available DHCP servers.
+### 1. Discover
 
-**2. Offer:**
+The client sends a DHCP Discover message to locate available DHCP servers.
 
-The DHCP server sends an offer containing an available IP address.
+### 2. Offer
 
-**3. Request:**
+The DHCP server responds with a DHCP Offer containing an available IP address and other configuration information.
 
-The client sends a DHCP Request message to request the offered IP address.
+### 3. Request
 
-**4. Acknowledge:**
+The client sends a DHCP Request indicating that it wants to use the offered configuration.
 
-The DHCP server sends a DHCP ACK message confirming the IP allocation.
+### 4. Acknowledgement
 
-**Flow:**
+The DHCP server sends a DHCP ACK confirming the lease.
 
-```
-Client
-  |
-Discover
-  |
-DHCP Server
-  |
-Offer
-  |
-Client
-  |
-Request
-  |
-DHCP Server
-  |
-ACK
-  |
-IP Address Assigned
+**DORA flow:**
+
+```text
+Client                 DHCP Server
+  |                         |
+  |------ Discover -------->|
+  |                         |
+  |<------- Offer ----------|
+  |                         |
+  |------- Request -------->|
+  |                         |
+  |<-------- ACK -----------|
 ```
 
-### **Q57. What are Subnet Mask, Default Gateway and DNS? Explain their purposes.**
+**Why do we use DHCP?**
+
+It reduces manual IP configuration and helps centrally manage network addressing.
+
+---
+
+# SECTION 16 — NETWORK CONFIGURATION AND TROUBLESHOOTING
+
+## Q36. How do you configure or change an IP address in Linux?
 
 **Answer:**
 
-**1. Subnet Mask:**
+We can configure an IP address temporarily using the `ip` command or persistently using NetworkManager tools such as `nmcli`.
 
-A subnet mask is used to divide an IP address into network and host portions.
+### 1. Identify Network Interfaces
+
+```bash
+ip link show
+```
+
+Display IP configuration:
+
+```bash
+ip addr show
+```
+
+### 2. Temporarily Assign an IP Address
 
 Example:
 
-```
-IP Address: 192.168.1.10
-Subnet Mask: 255.255.255.0
-```
-
-Here, the network portion is `192.168.1`, and the host portion is `10`.
-
-**2. Default Gateway:**
-
-A default gateway is the IP address of the router used by a device to communicate with other networks.
-
-Example:
-
-```
-192.168.1.1
+```bash
+ip addr add 192.168.1.50/24 dev ens160
 ```
 
-When a device needs to communicate outside its local network, it sends traffic through the default gateway.
+Add a default route:
 
-**3. DNS:**
-
-DNS stands for Domain Name System.
-
-It converts domain names into IP addresses.
-
-Example:
-
-```
-www.google.com
+```bash
+ip route add default via 192.168.1.1
 ```
 
-DNS resolves the domain name into an IP address so the system can communicate with the destination.
+This configuration is generally runtime-only and may not survive reboot or network profile reload.
 
-### **Q58. How do you find the IP address of a hostname? Explain DNS resolution.**
+### 3. Configure a Persistent Static IP Using nmcli
+
+Identify connection names:
+
+```bash
+nmcli connection show
+```
+
+Configure the connection:
+
+```bash
+nmcli connection modify "Wired connection 1" \
+ipv4.method manual \
+ipv4.addresses 192.168.1.50/24 \
+ipv4.gateway 192.168.1.1 \
+ipv4.dns 8.8.8.8
+```
+
+Activate the connection:
+
+```bash
+nmcli connection up "Wired connection 1"
+```
+
+Verify:
+
+```bash
+ip addr show
+ip route
+```
+
+### 4. Configure DHCP
+
+```bash
+nmcli connection modify "Wired connection 1" ipv4.method auto
+nmcli connection up "Wired connection 1"
+```
+
+**Important:**
+
+The actual connection name and interface name may differ. We must identify them before executing commands.
+
+---
+
+## Q37. How do you troubleshoot network connectivity using ping, traceroute and nslookup?
 
 **Answer:**
 
-We use the `nslookup` command to identify the IP address associated with a hostname.
+We use different commands to identify network connectivity and name-resolution problems.
 
-**Command:**
+### 1. ping
 
-```
-nslookup hostname
-```
+Used to check whether a destination is reachable through ICMP Echo messages.
 
 Example:
 
+```bash
+ping 192.168.1.1
 ```
+
+Send a limited number of packets:
+
+```bash
+ping -c 5 192.168.1.1
+```
+
+If replies are received, it indicates successful ICMP communication with that destination.
+
+However, a failed ping does not always mean the destination is down because ICMP may be filtered.
+
+### 2. traceroute
+
+Used to identify the network path taken by packets toward a destination.
+
+Example:
+
+```bash
+traceroute 8.8.8.8
+```
+
+It helps identify where packets may be getting delayed or stopped along the route.
+
+### 3. nslookup
+
+Used to query DNS and resolve domain names.
+
+Example:
+
+```bash
 nslookup google.com
 ```
 
-It displays the IP address associated with the domain name.
+It displays DNS resolution information.
 
-**DNS Resolution Process:**
+### Basic Troubleshooting Sequence
 
-1. A user enters a domain name.
-2. The system checks the DNS resolver.
-3. The DNS resolver queries the required DNS server.
-4. The DNS server resolves the domain name into an IP address.
-5. The IP address is returned to the client.
-6. The client communicates with the destination using that IP address.
+1. Check whether the network interface is up.
+2. Verify the configured IP address.
+3. Verify subnet mask or prefix.
+4. Verify the default gateway.
+5. Ping the local gateway.
+6. Ping a known remote IP address.
+7. Test DNS using `nslookup`.
+8. Use `traceroute` to investigate the network path.
 
-### **Q59. What are the port numbers of SSH, FTP, HTTP and iSCSI?**
+---
 
-**Answer:**
-
-The commonly used default port numbers are:
-
-| Protocol | Port Number | Purpose                                   |
-| -------- | ----------- | ----------------------------------------- |
-| SSH      | 22          | Secure remote login                       |
-| FTP      | 21          | File Transfer Protocol control connection |
-| HTTP     | 80          | Web communication                         |
-| iSCSI    | 3260        | iSCSI storage communication               |
-
-### **Q60. What is the use of&#x20;**`netstat`**? How do you check network connections and listening ports?**
+## Q38. What is SSH and Telnet? Explain remote access using PuTTY.
 
 **Answer:**
 
-`netstat` stands for Network Statistics.
+### SSH
 
-It is used to display network connections, listening ports, routing information and network statistics.
+SSH stands for Secure Shell.
 
-**1. To display network connections:**
+It is a secure protocol used to access and administer remote Linux systems.
 
-```
-netstat -an
-```
-
-**2. To display listening TCP and UDP ports:**
-
-```
-netstat -tuln
-```
-
-**3. To display processes associated with listening ports:**
-
-```
-netstat -tulnp
-```
-
-Root privileges may be required to display process information.
-
-**Note:** On modern Linux distributions, `ss` is commonly used as a replacement for `netstat`.
-
-### **Q61. What are SSH, WinSCP and RDP? How do you connect to a remote Linux machine?**
-
-**Answer:**
-
-**1. SSH – Secure Shell:**
-
-SSH is used to establish a secure remote connection to another Linux machine.
+It provides encrypted communication.
 
 Default port:
 
-```
-22
-```
-
-Syntax:
-
-```
-ssh username@IP_address
+```text
+TCP 22
 ```
 
 Example:
 
+```bash
+ssh username@192.168.1.100
 ```
-ssh root@192.168.0.100
-```
 
-**2. WinSCP:**
+### Telnet
 
-WinSCP is a tool used to transfer files between Windows and remote systems.
-
-It commonly uses the SFTP protocol over SSH.
-
-**3. RDP – Remote Desktop Protocol:**
-
-RDP is used to access and control a remote desktop, commonly a Windows machine.
+Telnet is a remote login protocol used to access another system over a network.
 
 Default port:
 
+```text
+TCP 23
 ```
-3389
-```
 
-**Difference:**
+Unlike SSH, traditional Telnet does not encrypt the session, so credentials and data can be exposed.
 
-| SSH                        | WinSCP                          | RDP                       |
-| -------------------------- | ------------------------------- | ------------------------- |
-| Remote command-line access | File transfer                   | Remote graphical desktop  |
-| Commonly used for Linux    | Used for file transfers         | Commonly used for Windows |
-| Port 22                    | Commonly uses SFTP over port 22 | Port 3389                 |
+### Difference
 
-### **Q62. How do you copy files and directories between two Linux machines using&#x20;**`scp`**?**
+| SSH | Telnet |
+|---|---|
+| Secure remote access protocol | Traditional unencrypted remote access protocol |
+| Encrypts communication | Does not encrypt communication by default |
+| Default port 22 | Default port 23 |
+| Preferred for remote administration | Generally avoided for production administration |
+
+### PuTTY
+
+PuTTY is a remote access client commonly used from Windows systems.
+
+It supports protocols such as SSH and Telnet.
+
+**Steps to connect using PuTTY:**
+
+1. Open PuTTY.
+2. Enter the Linux server IP address.
+3. Select SSH.
+4. Specify port 22.
+5. Click Open.
+6. Enter the username.
+7. Enter the password or use the configured authentication method.
+8. After successful authentication, the remote terminal opens.
+
+**Important interview point:**
+
+SSH is preferred over Telnet because it provides encrypted communication.
+
+---
+
+# SECTION 17 — ADDITIONAL LINUX COMMANDS
+
+## Q39. Explain tar, zip, wget, uptime, date, uname, hostname and crontab.
 
 **Answer:**
 
-`scp` stands for Secure Copy.
+### 1. tar
 
-It is used to transfer files and directories between remote systems using SSH.
+Used to archive multiple files or directories.
 
-**Syntax to copy a file from local machine to remote machine:**
+Create a tar archive:
 
-```
-scp file.txt username@192.168.0.100:/home/user/
-```
-
-**To copy a file from remote machine to local machine:**
-
-```
-scp username@192.168.0.100:/home/user/file.txt .
+```bash
+tar -cvf backup.tar file1 file2
 ```
 
-**To copy a directory:**
+Create a compressed gzip archive:
 
-```
-scp -r mydir username@192.168.0.100:/home/user/
-```
-
-The `-r` option is used to copy directories recursively.
-
-### **Q63. What is the use of the&#x20;**`curl`**&#x20;command?**
-
-**Answer:**
-
-`curl` is a command-line tool used to transfer data to or from servers using supported network protocols.
-
-It is commonly used to communicate with HTTP and HTTPS endpoints.
-
-**To check a website:**
-
-```
-curl https://example.com
+```bash
+tar -czvf backup.tar.gz directory/
 ```
 
-**To display HTTP response headers:**
+Extract a tar archive:
 
-```
-curl -I https://example.com
-```
-
-**To download a file:**
-
-```
-curl -O https://example.com/file.txt
+```bash
+tar -xvf backup.tar
 ```
 
-It is useful for checking network connectivity and testing web endpoints.
+Extract a gzip-compressed tar archive:
 
-### **Q64. What is the use of the&#x20;**`ping`**&#x20;command? How do you check whether a remote machine is reachable?**
-
-**Answer:**
-
-The `ping` command is used to check whether a remote device is reachable through the network.
-
-It sends ICMP Echo Request packets to the destination and waits for Echo Reply packets.
-
-**Syntax:**
-
+```bash
+tar -xzvf backup.tar.gz
 ```
-ping <IP_address>
+
+### 2. zip
+
+Used to compress files into a ZIP archive.
+
+```bash
+zip backup.zip file1 file2
+```
+
+Extract:
+
+```bash
+unzip backup.zip
+```
+
+### 3. wget
+
+Used to download files from a URL.
+
+```bash
+wget https://example.com/file.iso
+```
+
+### 4. uptime
+
+Displays how long the system has been running since the last boot.
+
+```bash
+uptime
+```
+
+It also displays load average values.
+
+### 5. date
+
+Displays the current system date and time.
+
+```bash
+date
+```
+
+### 6. uname
+
+Displays operating system and kernel information.
+
+Examples:
+
+```bash
+uname
+uname -a
+uname -r
+```
+
+`uname -r` displays the kernel release version.
+
+### 7. hostname
+
+Displays the system hostname.
+
+```bash
+hostname
+```
+
+Change the hostname:
+
+```bash
+hostnamectl set-hostname new-hostname
+```
+
+### 8. crontab
+
+Used to schedule commands or scripts to execute automatically at specified times.
+
+Edit the current user's cron jobs:
+
+```bash
+crontab -e
+```
+
+List cron jobs:
+
+```bash
+crontab -l
+```
+
+Remove the current user's cron jobs:
+
+```bash
+crontab -r
+```
+
+**Cron syntax:**
+
+```text
+minute hour day-of-month month day-of-week command
 ```
 
 Example:
 
-```
-ping 192.168.0.173
-```
-
-**To send five packets:**
-
-```
-ping -c 5 192.168.0.173
+```bash
+0 2 * * * /home/user/backup.sh
 ```
 
-If the destination responds, we receive replies.
+This schedules the script to run every day at 2:00 AM.
 
-If there is no response, possible reasons include:
+### 9. man and --help
 
-- Network connectivity problem.
-- Incorrect IP address.
-- Firewall blocking ICMP.
-- Destination device unavailable.
+To view the manual page:
 
-### **Q65. What are Hub, Switch and Router? What is VLAN, and why is it used?**
+```bash
+man ls
+```
+
+To view command help:
+
+```bash
+ls --help
+```
+
+These commands are useful when we need to understand command syntax and available options.
+
+---
+
+# PRACTICAL LINUX TROUBLESHOOTING SCENARIOS
+
+## Q40. A Linux server is unable to detect a newly connected storage drive. How would you troubleshoot the issue?
 
 **Answer:**
 
-**1. Hub:**
+As a Storage QA Engineer, I would troubleshoot the issue layer by layer instead of immediately concluding that the drive is defective.
 
-A Hub operates at the Physical Layer (Layer 1) of the OSI model.
+### Step 1 — Check Physical Connectivity
 
-It sends received data to all connected devices.
+- Verify the drive is seated correctly.
+- Verify the slot and backplane connections.
+- Check the drive power and indicator status.
+- Check whether the issue is limited to one slot.
 
-It does not maintain a MAC address table.
+### Step 2 — Check BIOS/UEFI
 
-**2. Switch:**
+- Enter BIOS/UEFI.
+- Check whether the drive is detected.
+- Verify controller and storage configuration.
+- Check whether the drive is visible in the expected storage mode.
 
-A Switch operates mainly at the Data Link Layer (Layer 2).
+### Step 3 — Check PCIe or Controller Detection
 
-It uses MAC addresses to forward frames to the destination device.
+For PCIe/NVMe devices:
 
-It maintains a MAC address table.
-
-**3. Router:**
-
-A Router operates at the Network Layer (Layer 3).
-
-It uses IP addresses to connect different networks and forward packets between them.
-
-**Difference:**
-
-| Hub                               | Switch                               | Router                      |
-| --------------------------------- | ------------------------------------ | --------------------------- |
-| Layer 1                           | Layer 2                              | Layer 3                     |
-| Does not use MAC address table    | Uses MAC address table               | Uses IP routing table       |
-| Sends data to all ports           | Forwards frames to appropriate ports | Connects different networks |
-| No intelligent traffic forwarding | MAC-based forwarding                 | IP-based routing            |
-
-**VLAN – Virtual Local Area Network:**
-
-VLAN is a logical network that separates devices into different broadcast domains.
-
-We use VLANs to:
-
-1. Separate devices into logical networks.
-2. Improve network security.
-3. Reduce unnecessary broadcast traffic.
-4. Manage network segmentation.
-
-For example, we can create different VLANs for storage traffic, management traffic and application traffic in an enterprise server environment.
-
-# **Section 8 – Linux Installation and Configuration**
-
-### **Q66. What are the different ways of installing Linux on a physical server? Explain installation using USB/Pen Drive, BMC Virtual Media, PXE/Network Boot and SAN Boot.**
-
-**Answer:**
-
-According to my notes, there are four different ways to install Linux on a physical server:
-
-1. USB/Pen Drive.
-2. BMC Virtual Media.
-3. PXE/Network Boot.
-4. SAN Boot.
-
-**1. Installation using USB/Pen Drive:**
-
-This method uses a bootable USB drive containing the Linux installation ISO.
-
-**Steps:**
-
-1. Download the required Linux ISO image.
-2. Create a bootable USB using a tool such as Rufus.
-3. Power off the server.
-4. Insert the bootable USB into the server.
-5. Power on the server.
-6. Enter the boot menu using the appropriate key, such as F11 or F12, depending on the server.
-7. Select the USB device as the boot device.
-8. The Linux installation screen appears.
-9. Select the installation disk.
-10. Configure partitions and filesystem.
-11. Configure hostname and root password.
-12. Start the installation.
-13. Wait until installation is completed.
-14. Remove the USB and reboot the server.
-15. Verify that Linux boots successfully.
-
-**2. Installation using BMC Virtual Media:**
-
-BMC Virtual Media allows us to mount an ISO image remotely through the server's management interface.
-
-**Steps:**
-
-1. Connect your laptop to the same network as the BMC.
-2. Find the BMC IP address.
-3. Open the BMC web interface using its IP address.
-4. Enter the BMC username and password.
-5. Open the Virtual Media option.
-6. Select the required ISO image from the laptop.
-7. Map the ISO to the server as virtual media.
-8. Configure the server to boot from Virtual CD/DVD.
-9. Reboot the server.
-10. The server boots from the mounted ISO.
-11. Complete the Linux installation.
-12. Unmount the ISO after installation.
-13. Reboot the server and verify successful installation.
-
-**3. Installation using PXE/Network Boot:**
-
-PXE stands for Preboot Execution Environment.
-
-It allows us to boot and install an operating system over the network without using a physical USB drive.
-
-**Steps:**
-
-1. Power on the server.
-2. Enter the boot menu.
-3. Select Network Boot/PXE Boot.
-4. The server sends a DHCP request to obtain an IP address.
-5. The DHCP server assigns an IP address and provides boot information.
-6. The server downloads the boot files from the PXE server.
-7. The Linux installation environment starts.
-8. Select the language, keyboard layout and other settings.
-9. Select the installation disk.
-10. Configure partitions, hostname and root password.
-11. Start the installation.
-12. After installation, reboot the server.
-13. Verify that Linux boots successfully from the installed disk.
-
-**4. Installation using SAN Boot:**
-
-SAN Boot is a method of booting a server from a boot LUN provided by an external storage system.
-
-**Steps:**
-
-1. Create a boot LUN on the storage array.
-2. Create a host group and add the server's HBA WWPN.
-3. Configure SAN zoning between the server HBA and storage port.
-4. Map the boot LUN to the host.
-5. Verify that the server can detect the boot LUN.
-6. Configure the BIOS boot settings to boot from SAN.
-7. Mount the Linux installation ISO using USB, BMC Virtual Media or PXE.
-8. Start the Linux installation.
-9. Select the mapped boot LUN as the installation disk.
-10. Complete the OS installation.
-11. Reboot the server.
-12. Verify the boot path:
-
-```
-Server HBA
-    |
-SAN Switch
-    |
-Storage Array
-    |
-Boot LUN
-    |
-Linux Operating System
+```bash
+lspci
 ```
 
-### **Q67. What are the minimum partition requirements for Linux installation? What are the commonly created partitions and directories during installation?**
+For SCSI/SAS devices:
 
-**Answer:**
-
-A Linux installation requires a filesystem structure that provides space for the operating system and its required files.
-
-**Commonly used partitions:**
-
-1. `/` – Root partition. It contains the Linux operating system and its main directory structure.
-2. `/boot` – Stores boot-related files such as the kernel and bootloader files.
-3. `swap` – Used as additional virtual memory when physical RAM is under pressure.
-4. `/home` – Can be created separately to store user data.
-
-For UEFI-based installations, an EFI System Partition is also required.
-
-**Minimum partition requirement:**
-
-A basic Linux installation can use a single root filesystem partition, with additional boot and swap arrangements depending on the installation mode and requirements.
-
-**Example partition layout:**
-
-| Partition   | Purpose                             |
-| ----------- | ----------------------------------- |
-| `/boot/efi` | UEFI boot files                     |
-| `/boot`     | Kernel and bootloader-related files |
-| `/`         | Main operating system filesystem    |
-| `swap`      | Swap memory                         |
-| `/home`     | User data                           |
-
-**Important:** These are mount points and partitions, not all separate root directories. Linux creates its normal directory hierarchy under `/`.
-
-### **Q68. What is the maximum supported filename length in Linux?**
-
-**Answer:**
-
-In most commonly used Linux filesystems, the maximum filename length for a single filename component is typically **255 bytes**.
-
-For example:
-
-```
-/home/user/test.txt
+```bash
+lsscsi
 ```
 
-Here, `test.txt` is one filename component.
+### Step 4 — Check Linux Block Devices
 
-The maximum filename length depends on the filesystem.
+```bash
+lsblk
+```
 
-Also, the complete path can have a different length limit from an individual filename.
+Also check:
 
-# **Linux – Final Completion Summary**
+```bash
+fdisk -l
+```
 
-68/68 Questions Answered
+### Step 5 — Check Kernel Logs
 
-## **Important Linux commands for interview revision**
+```bash
+dmesg -T
+```
 
-| Operation                 | Command                           |
-| ------------------------- | --------------------------------- |
-| Present working directory | `pwd`                             |
-| List files                | `ls -l`                           |
-| List hidden files         | `ls -a`                           |
-| Create file               | `touch file.txt`                  |
-| Create directory          | `mkdir dir`                       |
-| Copy file                 | `cp file1 file2`                  |
-| Rename file               | `mv file1 file2`                  |
-| Delete file               | `rm file.txt`                     |
-| Display file contents     | `cat file.txt`                    |
-| First 10 lines            | `head file.txt`                   |
-| Last 10 lines             | `tail file.txt`                   |
-| Search text               | `grep "word" file.txt`            |
-| Find file                 | `find / -name "file.txt"`         |
-| Change permissions        | `chmod 755 file.txt`              |
-| Find inode                | `ls -i file.txt`                  |
-| Create hard link          | `ln file1 hardlink`               |
-| Create soft link          | `ln -s file1 softlink`            |
-| CPU information           | `lscpu`                           |
-| Memory information        | `free -h`                         |
-| Hardware information      | `dmidecode`                       |
-| Block devices             | `lsblk`                           |
-| SCSI devices              | `lsscsi`                          |
-| PCI devices               | `lspci`                           |
-| Disk utilization          | `df -h`                           |
-| Directory usage           | `du -sh`                          |
-| Real-time performance     | `top`                             |
-| Storage I/O statistics    | `iostat -x`                       |
-| IP address                | `ip addr`                         |
-| Hostname                  | `hostname`                        |
-| DNS lookup                | `nslookup`                        |
-| Network reachability      | `ping`                            |
-| Remote connection         | `ssh`                             |
-| Remote file copy          | `scp`                             |
-| Kernel modules            | `lsmod`                           |
-| Service status            | `systemctl status`                |
-| Package installation      | `yum install` / `apt-get install` |
-| Linux version             | `cat /etc/os-release`             |
+Or:
 
-**Linux preparation is complete.**
+```bash
+journalctl -k
+```
+
+Look for:
+
+- Device detection errors.
+- Driver errors.
+- Link failures.
+- Timeouts.
+- Controller errors.
+
+### Step 6 — Check Device Driver
+
+Verify whether the appropriate driver or kernel module is loaded.
+
+```bash
+lsmod
+```
+
+### Step 7 — Isolate the Failure
+
+- Try another known-good drive in the same slot.
+- Try the suspected drive in another supported slot.
+- If available, try the drive in another compatible server.
+
+This helps determine whether the failure is related to the drive, slot, backplane, controller or host platform.
+
+### Step 8 — Collect Evidence
+
+Collect:
+
+- `lspci` output.
+- `lsblk` output.
+- `lsscsi` output.
+- `dmesg` output.
+- System logs.
+- BMC System Event Logs.
+- Firmware and hardware configuration details.
+
+Finally, identify the failure source and report the defect with reproducible steps and supporting evidence.
+
+---
+
+# FINAL LINUX AND NETWORKING REVISION
+
+## Important Command Reference
+
+| Task | Linux Command |
+|---|---|
+| List files | `ls` |
+| Create file | `touch` |
+| Display file | `cat` |
+| Copy file | `cp` |
+| Move/rename file | `mv` |
+| Delete file | `rm` |
+| Create directory | `mkdir` |
+| Change directory | `cd` |
+| Current directory | `pwd` |
+| File permissions | `chmod` |
+| Change ownership | `chown` |
+| User information | `id` |
+| Current user | `whoami` |
+| Disk devices | `lsblk` |
+| Partition information | `fdisk -l` |
+| Filesystem usage | `df -h` |
+| Directory usage | `du -sh` |
+| Mount filesystems | `mount` |
+| Running processes | `ps -ef` |
+| Live process monitoring | `top` |
+| Terminate process | `kill` |
+| Process by name | `pkill` |
+| Memory information | `free -h` |
+| Service status | `systemctl status` |
+| Kernel messages | `dmesg` |
+| System logs | `journalctl` |
+| PCI devices | `lspci` |
+| SCSI devices | `lsscsi` |
+| Hardware information | `dmidecode` |
+| Loaded modules | `lsmod` |
+| Load module | `modprobe` |
+| Network interface details | `ip addr` |
+| Routing table | `ip route` |
+| Connectivity | `ping` |
+| Network path | `traceroute` |
+| DNS lookup | `nslookup` |
+| SSH connection | `ssh user@IP` |
+| Download a file | `wget URL` |
+| Kernel version | `uname -r` |
+| Hostname | `hostname` |
+
+## Important Differences for Interviews
+
+| Topic | Key Difference |
+|---|---|
+| Linux vs Windows | Open-source Linux ecosystem vs proprietary Windows ecosystem |
+| Desktop OS vs Server OS | Personal interactive computing vs network service delivery |
+| BIOS vs UEFI | Legacy firmware interface vs modern firmware interface |
+| MBR vs GPT | Traditional partition table vs modern GUID partition table |
+| Hard Link vs Soft Link | Same inode vs pathname reference |
+| chmod vs chown | Change permissions vs change ownership |
+| kill vs kill -9 | Graceful termination request vs forced termination |
+| RAM vs Swap | Physical memory vs disk-based virtual memory |
+| df vs du | Filesystem usage vs directory/file usage |
+| RPM vs YUM/DNF | Package-level tool vs repository/dependency manager |
+| Service start vs enable | Start now vs start automatically during boot |
+| insmod vs modprobe | Direct module insertion vs dependency-aware module loading |
+| IP vs MAC | Logical network address vs link-layer hardware address |
+| IPv4 vs IPv6 | 32-bit vs 128-bit address |
+| Static vs Dynamic IP | Manually/reserved configuration vs DHCP assignment |
+| SSH vs Telnet | Encrypted remote access vs unencrypted remote access |
+
+---
+
+# END OF LINUX AND NETWORKING PREPARATION DOCUMENT
