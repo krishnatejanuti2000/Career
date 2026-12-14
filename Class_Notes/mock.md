@@ -307,7 +307,7 @@
 
 ### **RAID: Redundant Array of Independent Disks**
 
-- RAID combines multiple physical drives into a single logical storage arrangement.
+\- RAID combines multiple physical drives into a single logical storage arrangement.
 
 ### **We use RAID because:**
 
@@ -323,14 +323,15 @@
 - Striping divides data into blocks and distributes those blocks across multiple drives.
 - It improves performance through parallel I/O operations.
 - Striping alone does not provide redundancy or fault tolerance.
-- It is used in RAID 0, RAID 4, RAID 5 and RAID 6. RAID 3 uses byte-level striping, while RAID 2 uses bit-level striping.
+- Block-level striping is used in RAID 0, RAID 4, RAID 5 and RAID 6, as well as in the striping components of RAID 10, RAID 01, RAID 50 and RAID 60.
+- RAID 3 uses byte-level striping, while RAID 2 uses bit-level striping.
 
 ### **Mirroring:**
 
 - Mirroring writes identical copies of data to two or more drives.
 - It provides redundancy and protects against supported drive failures.
 - Read performance can improve because read requests may be serviced by different mirror drives.
-- It is used in RAID 1 and RAID 10.
+- It is used in RAID 1, RAID 10 and RAID 01.
 
 ### **Parity:**
 
@@ -367,8 +368,8 @@
 - It follows bit-level striping, where data is distributed bit by bit across multiple data disks.
 - It uses dedicated ECC disks to store error-correction information.
 - It uses Hamming-code-based ECC to detect and correct certain bit-level errors.
-- IBM's classic RAID reference specifies a minimum of 3 raw drives; the exact configuration depends on the data width and ECC requirements.
-- Classic RAID comparisons describe protection against one drive failure.
+- It requires a minimum of 3 drives, with the exact data and ECC disk configuration depending on the data width and ECC requirements.
+- Classic RAID comparisons list fault tolerance of one drive failure.
 - Unlike RAID 1, it stores error-correction information instead of maintaining a complete duplicate copy of the data.
 - RAID 2 is rarely used in modern storage systems because of its complexity and the ECC mechanisms already available inside modern drives.
 
@@ -403,7 +404,8 @@
 - Its usable capacity is `(N-1) × capacity of the smallest drive` because one drive's worth of capacity is reserved for parity.
 - It provides good read performance through parallel I/O operations.
 - Write performance is generally slower than RAID 0 because parity information must be calculated and updated during write operations.
-- For small random writes, RAID 5 commonly has a write penalty of 4 I/O operations (2 reads + 2 writes).
+- For small random partial-stripe writes, RAID 5 commonly has a write penalty of 4 physical I/O operations (2 reads + 2 writes).
+- Full-stripe writes can avoid the additional old-data and old-parity reads.
 - If a second drive fails while the array is already degraded due to a first drive failure, the array cannot reconstruct all the missing data.
 
 ## **9. RAID 6**
@@ -415,9 +417,9 @@
 - Its usable capacity is `(N-2) × capacity of the smallest drive` because two drives' worth of capacity are reserved for parity.
 - It provides good read performance through parallel I/O operations.
 - Write performance is generally slower than RAID 5 because two sets of parity information must be calculated and updated.
-- For small random writes, RAID 6 commonly has a write penalty of 6 I/O operations.
+- For small random partial-stripe writes, RAID 6 commonly has a write penalty of 6 physical I/O operations (3 reads + 3 writes).
+- Full-stripe writes can avoid the additional old-data and old-parity reads.
 - It provides greater fault tolerance than RAID 5, making it suitable for larger-capacity storage arrays.
-
 
 ## **10. RAID 10 (RAID 1+0)**
 
@@ -463,19 +465,18 @@
 - Write performance is generally slower than RAID 50 because each RAID 6 group must calculate and update two sets of parity information.
 - It is suitable for large-capacity enterprise storage systems where higher fault tolerance is required.
 
-
 ## **14. RAID 5 vs RAID 6**
 
-| Feature                    | RAID 5                               | RAID 6                      |
-| -------------------------- | ------------------------------------ | --------------------------- |
-| Minimum drives             | 3                                    | 4                           |
-| Striping                   | Block-level                          | Block-level                 |
-| Parity                     | Single distributed parity            | Double distributed parity   |
-| Fault tolerance            | 1 drive                              | Up to 2 drives              |
-| Usable capacity            | (N-1) × S                            | (N-2) × S                   |
-| Read performance           | Good                                 | Good                        |
-| Write performance          | Better than RAID 6 in many workloads | Generally lower than RAID 5 |
-| Small random write penalty | 4                                    | 6                           |
+| Feature                                   | RAID 5                               | RAID 6                      |
+| ----------------------------------------- | ------------------------------------ | --------------------------- |
+| Minimum drives                            | 3                                    | 4                           |
+| Striping                                  | Block-level                          | Block-level                 |
+| Parity                                    | Single distributed parity            | Double distributed parity   |
+| Fault tolerance                           | 1 drive                              | Up to 2 drives              |
+| Usable capacity                           | (N-1) × S                            | (N-2) × S                   |
+| Read performance                          | Good                                 | Good                        |
+| Write performance                         | Better than RAID 6 in many workloads | Generally lower than RAID 5 |
+| Small random partial-stripe write penalty | 4                                    | 6                           |
 
 - RAID 5 uses one parity calculation, whereas RAID 6 uses two sets of parity information, P and Q.
 - RAID 6 provides greater fault tolerance than RAID 5.
@@ -650,7 +651,7 @@ Reconstructed Drive 2 Data = 1100
 - It is commonly used for JBOD configurations and software-defined storage solutions such as ZFS and Ceph.
 - Some controller products support both RAID mode and HBA mode.
 
-**Main difference:** A RAID controller manages hardware RAID, whereas an HBA generally exposes physical drives for host-level management.&#x20;
+**Main difference:** A RAID controller manages hardware RAID, whereas an HBA generally exposes physical drives for host-level management.
 
 ## **20. Hardware RAID vs Software RAID**
 
@@ -740,9 +741,7 @@ RAID initialization prepares a newly created virtual drive for use. The initiali
 | Focuses on physical drive health.                 | Focuses on RAID redundancy consistency.                  |
 | Helps identify potential media failures.          | Helps identify parity or mirror inconsistencies.         |
 
-## **25. OCE and RLM — RAID Expansion and Migration**
-
-**Correct terminology:** The commonly used terms are **OCE** and **RLM**. The original document's `ORCE` should be corrected to `OCE`.
+## **25. OCE and ORLM — RAID Expansion and Migration**
 
 ### **OCE (Online Capacity Expansion):**
 
@@ -752,16 +751,16 @@ RAID initialization prepares a newly created virtual drive for use. The initiali
 - On supported controllers, this operation can be performed while the virtual drive remains online.
 - Performance may be affected while the expansion is running.
 
-### **RLM (RAID Level Migration):**
+### **ORLM (Online RAID Level Migration):**
 
-- RLM is the process of changing an existing RAID virtual drive from one RAID level to another.
+- ORLM is the process of changing an existing RAID virtual drive from one RAID level to another.
 - For example, a controller may support migration from RAID 5 to RAID 6.
 - It allows administrators to change the RAID protection level without recreating the entire storage configuration.
 - On supported controllers, migration can be performed while the virtual drive remains online.
 - Performance may be affected during migration.
+- Some vendors use the shorter abbreviation RLM for RAID Level Migration.
 
 **Important:** Not every RAID-level conversion or expansion is supported by every controller. Supported source levels, target levels and drive configurations are vendor-specific.
-
 
 ## **26. Hot Spare**
 
@@ -818,7 +817,6 @@ RAID initialization prepares a newly created virtual drive for use. The initiali
 - Once copyback completes, the hot spare can return to its standby state.
 - It restores the original physical drive arrangement and makes the hot spare available for future failures.
 - Copyback and automatic replacement behavior depend on the RAID controller and its configuration.
-
 
 ## **30. mdadm Commands**
 
