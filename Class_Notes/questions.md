@@ -396,5 +396,260 @@
 4. What are Platform-Specific Firmware Versions? How do you verify them?
 
 ---
+# 8. Python and Pytest
+
+# PRIORITY 1 — MUST PREPARE FIRST
+
+1. What are the different built-in data types available in Python? Explain them with examples.
+
+2. What is the difference between List, Tuple, Set and Dictionary?
+
+3. What are dictionaries in Python? Explain important dictionary operations and methods such as get(), update(), pop(), keys(), values() and items().
+
+4. What is the difference between mutable and immutable objects in Python? Give examples.
+
+5. What is the difference between aliasing, shallow copy and deep copy? Explain with a nested-list example.
+
+6. What is the difference between == and is operators in Python?
+
+7. How does memory management work in Python? Explain memory allocation and deallocation.
+
+8. What is reference counting? What is garbage collection? How does Python handle circular references?
+
+9. What is a function in Python? Explain parameters, arguments, positional arguments, keyword arguments, default arguments and variable scope.
+
+10. What are *args and **kwargs? What is the difference between them? Explain argument packing and unpacking.
+
+11. What is the difference between print() and return? Also explain break, continue and pass.
+
+
+12. What are lambda functions? Explain map(), filter() and reduce() with examples.
+
+13. What is the difference between an iterable, iterator and generator? Explain iter(), next(), yield and return.
+
+14. How do you handle files and exceptions in Python? Explain file modes, read(), write(), the with statement, try, except, else, finally and raise.
+
+---
+### OOP Fundamentals
+
+1. What is Object-Oriented Programming? Why do we use OOP in Python test automation and storage validation?
+
+2. What is a class and what is an object? Explain with an NVMe drive example.
+
+3. What is self in Python?
+
+4. What is the purpose of the __init__() method?
+
+5. What is the difference between instance variables and class variables?
+
+6. What is the difference between instance methods, class methods and static methods?
+
+7. What are the four pillars of Object-Oriented Programming? Explain each briefly with examples.
+
+8. What is encapsulation? Why is it important in Python?
+
+9. How do you implement encapsulation in Python? Explain public, protected and private attributes, getters, setters and the @property decorator with a storage-device example.
+
+10. What is inheritance? Why is it useful in a storage validation framework?
+
+11. What is method overriding? Explain using StorageDevice, NVMeDrive and SASDrive.
+
+12. What is super() in Python? Why and when do we use it?
+
+13. What is polymorphism? Explain runtime polymorphism with a practical Python example.
+
+14. What is duck typing? How can it help when validating different storage devices?
+
+15. What is abstraction? Explain using an enterprise storage-device example.
+
+16. What is an abstract class and an abstract method in Python? How do ABC and @abstractmethod help enforce a common interface?
+
+17. What is the difference between encapsulation and abstraction?
+
+
+18. What is composition in Python? Explain using a StorageSystem containing a RAIDManager or HealthMonitor.
+
+19. What is the difference between inheritance and composition? When would you use each in a storage validation framework?
+
+
+##REGEX THEORY
+
+1. What is a Regular Expression (Regex)? Why do we use regular expressions in Python? Explain raw strings and regex patterns.
+
+2. What is the difference between re.match(), re.search() and re.fullmatch()?
+
+3. What is the difference between re.findall() and re.finditer()?
+
+4. Explain regex character classes, quantifiers, groups, anchors and lookaheads with examples.
+
+5. How do you use regular expressions for input validation? Explain the basic principles of mobile-number, email, MAC-address and IPv4-address validation.
+
+### Pytest Fundamentals
+
+1. What is pytest? Why would you use it for storage-device validation?
+
+2. How does pytest identify test files and test functions?
+
+3. What is an assertion in pytest? How do you validate expected and actual results?
+
+### Fixtures
+
+4. What is a pytest fixture? Why do we use fixtures?
+
+5. How do you create and use a pytest fixture to initialize an NVMe drive object?
+
+6. What are the different fixture scopes in pytest?
+
+7. How do setup and teardown work in pytest? Explain using yield in a fixture.
+
+### Test Execution and Validation
+
+8. What is parameterization in pytest? How would you test NVMe, SAS and SATA devices using @pytest.mark.parametrize?
+
+9. How do you test exceptions in pytest using pytest.raises()?
+
+10. How do you integrate Python classes and objects into pytest test automation?
+
+11. How do you ensure test cases execute independently without sharing unwanted object or device state?
+
+12. How do you capture and validate application or storage-device logs using pytest?
+
+
+# PRIORITY 2 — IMPORTANT QUESTIONS
+
+
+1. What are some less commonly used Python built-in functions? Explain enumerate(), zip(), any(), all(), sorted(), isinstance() and id().
+
+2. What are decorators and closures in Python? Why do we use decorators?
+
+3. What are comprehensions in Python? Explain list, set and dictionary comprehensions.
+
+4. Explain advanced Python memory management and additional language concepts, including object references, reference cycles and object allocation.
+
+---
+
+## OOP THEORY
+
+1. What is the difference between __new__() and __init__()?
+
+2. What happens when you modify a class variable through a class name versus through an object?
+
+3. What happens when a child class defines its own constructor? How do you initialize parent attributes?
+
+4. What are the different types of inheritance in Python?
+
+5. What is Method Resolution Order (MRO)? Why is it important?
+
+6. How does super() work in multiple inheritance? What is cooperative inheritance?
+
+7. Does Python support traditional method overloading? How can you handle different arguments using default arguments, *args and **kwargs?
+
+8. Can an abstract class contain normal methods, constructors and multiple abstract methods?
+
+9. Can an abstract method contain an implementation? How can a child class reuse that implementation using super()?
+
+---
+
+## PART C — REGEX THEORY
+
+1. Explain re.sub() and re.split(). How do you extract and replace patterns in text?
+
+2. What is the difference between greedy and non-greedy matching in regular expressions?
+
+3. What are the limitations of regex-based validation? How do you choose suitable validation rules for different inputs?
+
+
+## PYTEST THEORY
+
+1. What is conftest.py? Why is it useful in a larger test automation framework?
+
+2. What is an autouse fixture? When would you use it?
+
+3. What are pytest markers? Explain skip, skipif and xfail.
+
+4. How can one fixture depend on another fixture?
+
+5. What are commonly used pytest command-line options such as -v, -s, -k and -m?
+
+6. How would you mock or replace hardware-dependent operations when testing storage validation logic without accessing a physical SSD?
+
+7. How do you debug a failed pytest test and identify its root cause?
+
+8. How do you generate and use pytest reports, such as JUnit XML reports?
+
+9. How would you organize test files, test classes and reusable fixtures in a larger storage validation automation framework?
+
+# PRIORITY 3 — ADDITIONAL TECHNICAL QUESTIONS
+
+1. What is operator overloading? Explain __add__() using a storage-capacity example.
+
+2. What is name mangling in Python? Does it provide true private access?
+
+3. What is an abstract property? How do you implement it?
+
+4. What is the diamond problem in multiple inheritance, and how does Python's MRO handle it?
+
+# ADDITIONAL MANDATORY PREPARATION
+
+## PYTEST FRAMEWORK EXPLANATION
+
+Prepare to answer these six framework-discussion prompts:
+
+1. Explain the complete directory structure of your Python Pytest automation framework.
+
+2. Explain the responsibilities of devices/, tests/, utils/, conftest.py, logs/ and reports/.
+
+3. Explain how fixtures initialize the test environment and provide resources to test functions.
+
+4. Explain the complete Pytest execution flow, starting from test discovery through setup, test execution, assertions and teardown.
+
+5. Explain how logging, failure investigation and test reports are handled.
+
+6. Explain how you would maintain test independence and organize a larger storage validation automation framework.
+
+# SEPARATE CODING PREPARATION
+
+These coding questions are additional to the 79 theory questions.
+
+## 1. Python Coding
+
+- Palindrome checking.
+- Anagram checking.
+- Character-frequency counting.
+- Duplicate character removal.
+- First non-repeating character.
+- Maximum and minimum values.
+- Second-highest distinct value.
+- List sorting and merging.
+- Dictionary frequency counting.
+- Nested dictionary processing.
+- Flattening nested dictionaries.
+- Number-based logic.
+- Searching and filtering.
+- Reading log files.
+- Finding errors and counting occurrences.
+
+## 2. OOP Coding
+
+- Create classes and objects.
+- Implement encapsulation.
+- Use @property and setters.
+- Implement inheritance.
+- Demonstrate method overriding.
+- Use super().
+- Implement class, instance and static methods.
+- Implement abstract classes.
+- Demonstrate polymorphism and composition.
+
+## 3. Regex Coding
+
+- Indian mobile-number validation.
+- Email validation.
+- MAC-address validation.
+- IPv4-address validation.
+- URL validation.
+- Password-strength validation.
+- Extract numbers and dates from strings.
+- Extract device names and firmware versions.
 
 # END OF MASTER MOCK PREPARATION SYLLABUS
