@@ -1,4 +1,4 @@
-# STORAGE — PRIORITY 1
+# STORAGE — PRIORITY 1 (25 QUESTIONS)
 
 ## Q1. What is Storage? Explain Primary Storage, Secondary Storage, Local Storage and Remote Storage.
 
@@ -391,11 +391,10 @@ Both provide 50% usable capacity when all drives have equal capacity.
 
 ---
 
+
 ## Q7. What is the difference between RAID 5 and RAID 6?
 
 RAID 5 and RAID 6 both use block-level striping with distributed parity, but they differ in the number of parity values, drive-failure tolerance, usable capacity and write overhead.
-
-### Comparison Table
 
 | Characteristic | RAID 5 | RAID 6 |
 |---|---|---|
@@ -407,33 +406,23 @@ RAID 5 and RAID 6 both use block-level striping with distributed parity, but the
 | Parity overhead | Lower | Higher |
 | Partial-stripe read-modify-write | 4 I/O operations | 6 I/O operations |
 
-### 1. RAID 5
+### RAID 5
 - Uses striping with one distributed parity block per stripe.
 - Can tolerate one drive failure.
 - Provides more usable capacity than RAID 6 with the same number and size of drives.
-- A conventional partial-stripe read-modify-write operation requires four I/O operations:
-  - Read old data.
-  - Read old parity.
-  - Write new data.
-  - Write new parity.
+- A conventional partial-stripe read-modify-write operation requires four I/O operations: read old data, read old parity, write new data and write new parity.
 
-### 2. RAID 6
+### RAID 6
 - Uses striping with two independent distributed parity values, called P and Q.
 - Can tolerate two simultaneous drive failures.
 - Provides less usable capacity than RAID 5 with the same number and size of drives because it uses an additional parity block.
-- A conventional partial-stripe read-modify-write operation requires six I/O operations:
-  - Read old data.
-  - Read old P parity.
-  - Read old Q parity.
-  - Write new data.
-  - Write new P parity.
-  - Write new Q parity.
+- A conventional partial-stripe read-modify-write operation requires six I/O operations: read old data, read old P parity, read old Q parity, write new data, write new P parity and write new Q parity.
 
 ### Main Difference
-
 RAID 5 uses single distributed parity and tolerates one drive failure, whereas RAID 6 uses dual distributed parity and tolerates two drive failures. RAID 6 provides greater fault tolerance at the cost of additional capacity and write overhead.
 
 ---
+
 ## Q8. What is the difference between a RAID Controller and an HBA?
 
 A RAID Controller manages multiple physical drives and presents them to the operating system as logical or virtual drives.
@@ -1149,3 +1138,1318 @@ It displays multipath devices, their paths and their current status.
 Multipathing is important in enterprise storage because it provides path redundancy, high availability, failover and load balancing, helping servers maintain continuous access to shared storage.
 
 ---
+
+# STORAGE — PRIORITY 2
+
+---
+
+## Q1. Explain RAID 3 and RAID 4.
+
+Both RAID 3 and RAID 4 use **byte/block striping with a dedicated parity drive**. They require at least three drives and can tolerate one drive failure.
+
+- **RAID 3:** Uses **byte-level striping**. Data is split across the data drives, with parity stored on a separate drive. It is suited to large sequential transfers, but the drives work in a synchronized manner and the dedicated parity drive can become a bottleneck.
+- **RAID 4:** Uses **block-level striping**. Each data block can be read independently from its drive, while parity remains on a dedicated drive. The dedicated parity drive can become a write bottleneck.
+
+| Feature | RAID 3 | RAID 4 |
+|---|---|---|
+| Striping | Byte-level | Block-level |
+| Parity | Dedicated drive | Dedicated drive |
+| Minimum drives | 3 | 3 |
+| Failure tolerance | 1 drive | 1 drive |
+| Main limitation | Synchronized access | Parity-drive write bottleneck |
+
+**Usable capacity:** For `N` equal-sized drives of size `S`, capacity is `(N - 1) × S`.
+
+**Key point:** RAID 3 stripes at the byte level; RAID 4 stripes at the block level. Both use a dedicated parity drive.
+
+---
+
+## Q2. Explain RAID 50 and RAID 60.
+
+RAID 50 and RAID 60 are nested RAID levels. They combine multiple parity RAID groups and stripe data across those groups.
+
+### RAID 50 — RAID 5 + RAID 0
+
+- Multiple RAID 5 groups are striped together using RAID 0.
+- Each RAID 5 group can tolerate **one drive failure**.
+- A common minimum layout is six drives: two three-drive RAID 5 groups.
+
+**Example — six 1 TB drives:**
+
+```text
+                 RAID 50
+              /          \
+          RAID 5          RAID 5
+         D1 D2 D3        D4 D5 D6
+```
+
+Usable capacity = `2 × (3 - 1) × 1 TB = 4 TB`.
+
+RAID 50 can survive multiple failures only when no individual RAID 5 group loses more than one drive.
+
+### RAID 60 — RAID 6 + RAID 0
+
+- Multiple RAID 6 groups are striped together using RAID 0.
+- Each RAID 6 group can tolerate **two drive failures**.
+- A common minimum layout is eight drives: two four-drive RAID 6 groups.
+
+**Example — eight 1 TB drives:**
+
+```text
+                 RAID 60
+              /          \
+          RAID 6          RAID 6
+        D1 D2 D3 D4     D5 D6 D7 D8
+```
+
+Usable capacity = `2 × (4 - 2) × 1 TB = 4 TB`.
+
+RAID 60 can survive up to two failures in each RAID 6 group, provided neither group exceeds its two-drive tolerance.
+
+| Feature | RAID 50 | RAID 60 |
+|---|---|---|
+| Group type | RAID 5 | RAID 6 |
+| Parity per group | Single | Dual |
+| Failures tolerated per group | 1 | 2 |
+| Common minimum drives | 6 | 8 |
+| Trade-off | More capacity per group | Higher fault tolerance, more parity overhead |
+
+**Key point:** Always evaluate failures per RAID group. Do not assume that RAID 50 or RAID 60 can tolerate a fixed total number of failures regardless of which drives fail.
+
+---
+
+## Q3. What is RAID Initialization? Explain Rebuild and Copyback.
+
+These are three different RAID operations.
+
+### 1. RAID Initialization
+
+RAID initialization prepares a newly created virtual/logical drive for use. Depending on the controller, it may initialize RAID metadata and parity information.
+
+- **Fast initialization:** Performs a quick initialization of required metadata or selected areas; it does not necessarily initialize parity across the entire logical drive.
+- **Full initialization:** Performs a more complete initialization and can take longer. Its exact effect on existing data depends on the controller and operation, so treat it as potentially destructive.
+- **Background initialization:** Runs while the logical drive may be available, depending on controller support and configuration.
+
+### 2. Rebuild
+
+A **rebuild** reconstructs the missing data of a failed RAID member onto an eligible replacement drive or hot spare.
+
+**Example (RAID 5):** A drive fails, the array becomes degraded, and the controller uses the surviving data and parity to reconstruct the missing member on a hot spare or replacement drive. When the rebuild completes, redundancy is restored. Performance may be reduced during the rebuild.
+
+### 3. Copyback
+
+**Copyback** transfers the rebuilt data from a hot spare to the newly installed replacement drive. After it completes, the replacement drive takes the failed member's place and the hot spare can return to standby, depending on controller policy.
+
+| Operation | Purpose |
+|---|---|
+| Initialization | Prepare a newly created logical drive and initialize required metadata/parity |
+| Rebuild | Reconstruct a failed member onto a replacement drive or hot spare |
+| Copyback | Move rebuilt data from a hot spare to the replacement drive |
+
+**Useful checks:**
+
+```bash
+sudo storcli /c0 show                 # Controller / virtual-drive status
+sudo storcli /c0/eall/sall show       # Physical-drive status
+watch cat /proc/mdstat                # Linux mdraid rebuild progress
+sudo mdadm --detail /dev/md0          # Linux mdraid details
+```
+
+StorCLI is for supported hardware RAID controllers; `mdadm` is for Linux software RAID. Actual controller, enclosure, slot and array identifiers must be confirmed on the test system.
+
+---
+
+## Q4. What are ORCE and ORLM?
+
+These are online RAID reconfiguration operations supported by some RAID controllers.
+
+- **ORCE — Online RAID Capacity Expansion:** Increases the usable capacity of a supported RAID group or logical drive, commonly by adding compatible drives and expanding the logical drive.
+- **ORLM — Online RAID Level Migration:** Changes a supported RAID group from one RAID level to another while preserving its data, for example a supported RAID 1-to-RAID 5 migration. Additional drives may be required.
+
+| Operation | What changes? | Example |
+|---|---|---|
+| ORCE | Usable capacity | Expand a supported RAID group |
+| ORLM | RAID level/layout | Migrate a supported RAID 1 group to RAID 5 |
+
+Both operations depend on the controller, source/destination RAID levels, drive count and compatibility. Not every migration path is supported, and there is no universal StorCLI command for every controller.
+
+---
+
+## Q5. What is a RAID Consistency Check?
+
+A **RAID consistency check** verifies that the data and parity in a redundant RAID group are consistent. It is mainly relevant to parity RAID levels such as RAID 5 and RAID 6.
+
+**Basic process:**
+1. The controller reads data and stored parity.
+2. It recalculates the expected parity from the data.
+3. It compares the calculated parity with the stored parity.
+4. It reports a mismatch and may correct an eligible inconsistency, depending on controller policy.
+
+It helps detect parity inconsistencies that could affect recovery after a drive failure. The operation creates background I/O and may affect performance.
+
+```bash
+sudo storcli /c0 show cc/ConsistencyCheck
+```
+
+**Remember:** A consistency check checks RAID data/parity consistency. It is not a backup or a check that application data is logically correct. Patrol Read has a different purpose: checking physical-drive media readability.
+
+---
+
+## Q6. What is Patrol Read?
+
+**Patrol Read** is a background RAID-controller operation that scans physical drives to detect potential media errors, such as unreadable sectors, before normal host I/O requests those locations.
+
+The controller reads drive locations and reports or handles detected media problems according to the drive and controller capabilities. It helps identify potential disk problems early, but it does not replace backups or application-level data validation.
+
+```bash
+sudo storcli /c0 show patrolread   # Check status
+sudo storcli /c0 start patrolread  # Start, if supported
+```
+
+| Consistency Check | Patrol Read |
+|---|---|
+| Checks data/parity consistency in a RAID group | Scans physical drives for media-read problems |
+
+---
+
+## Q7. What are SAS Expanders? Explain Edge and Fan-out Expanders.
+
+A **SAS expander** is a switching component in a SAS domain that allows an HBA/initiator to communicate with more SAS devices than it could connect to directly.
+
+- **Edge Expander:** Provides connectivity to end devices such as SAS HDDs and SSDs.
+- **Fan-out Expander:** Connects to other expanders, commonly Edge Expanders, to extend the SAS topology and support more devices.
+
+```text
+             Server HBA
+                 |
+          Fan-out Expander
+             /       \
+       Edge Expander  Edge Expander
+            |             |
+        SAS Drives     SAS Drives
+```
+
+**Why it matters:** Enterprise enclosures may contain many drive bays, while an HBA has a limited number of PHY connections. Expanders provide the connectivity between the HBA and those drives.
+
+**Validation point:** If a drive is not detected, check the HBA-to-expander path, expander health/power, expander-to-backplane connections and PHY/link status—not only the drive itself.
+
+---
+
+## Q8. What are SAS PHYs and Ports? Explain Narrow and Wide Ports.
+
+- **PHY:** The physical SAS communication interface that transmits and receives data over one SAS link.
+- **SAS Port:** A logical port formed from one or more PHYs.
+- **Narrow Port:** Contains one PHY.
+- **Wide Port:** Combines two or more PHYs into one logical port, providing higher aggregate bandwidth.
+
+```text
+Narrow Port:                 Wide Port:
+  SAS Port                    SAS Port
+     |                      /   |   |   \
+   PHY 1                  PHY1 PHY2 PHY3 PHY4
+```
+
+A four-PHY wide port can provide up to four times the aggregate link bandwidth of a single PHY when all PHYs negotiate the same rate, before protocol overhead and implementation limits.
+
+**Validation point:** Check whether the expected PHYs are up, the negotiated link rate is correct, and the expected wide port is formed. A failed PHY may reduce available bandwidth or affect connectivity.
+
+---
+
+## Q9. What is SAS WWN?
+
+**WWN** means **World Wide Name**. In SAS, the identifier is commonly called a **SAS address** and is a 64-bit value used to identify SAS devices and ports in the storage topology.
+
+It helps distinguish initiator ports, target devices such as SAS drives, and expander-related SAS components. It is useful when correlating a drive with its enclosure slot or tracing a SAS path.
+
+Do not confuse these identifiers:
+
+| Identifier | Meaning |
+|---|---|
+| SAS address / WWN | SAS device or port identifier |
+| Serial number | Manufacturer-assigned physical-drive identifier |
+| `/dev/sdX` | Linux device name; may change with discovery order |
+
+Useful checks include:
+
+```bash
+lsscsi -t
+ls -l /sys/class/sas_device/
+```
+
+The information exposed depends on the HBA driver and platform.
+
+---
+
+## Q10. Explain SCSI Architecture, SCSI Command Descriptor Block (CDB) and important SCSI Commands.
+
+**SCSI (Small Computer System Interface)** defines a storage command architecture. An initiator sends commands to a target, which provides one or more logical units (LUs).
+
+### Main Components
+
+- **Initiator:** Sends SCSI commands; for example, a host HBA or software iSCSI initiator.
+- **Target:** Receives and processes commands; for example, a storage device or storage-array target port.
+- **Logical Unit (LU):** An addressable logical storage unit presented by the target, identified in its addressing context by a LUN.
+- **CDB:** The command block sent by the initiator to request an operation.
+
+```text
+Host / Initiator
+       |
+ SCSI command layer
+       |
+SAS / Fibre Channel / iSCSI transport
+       |
+     Target
+       |
+ Logical Unit (LUN)
+       |
+  Storage media
+```
+
+SCSI is the command architecture; SAS, Fibre Channel and iSCSI are transports that can carry SCSI commands.
+
+### SCSI Command Descriptor Block (CDB)
+
+A **CDB** contains the command's **opcode** and the parameters required for that operation. Depending on the command, these can include the starting LBA, transfer length and other command-specific fields.
+
+For example, a READ CDB specifies which logical blocks the initiator wants to read and how many blocks are involved.
+
+### Important SCSI Commands
+
+| Command | Purpose |
+|---|---|
+| INQUIRY | Retrieves device identification and supported information |
+| TEST UNIT READY | Checks whether the logical unit is ready |
+| READ / WRITE | Reads from or writes to logical blocks |
+| READ CAPACITY | Reports logical-unit capacity and block size |
+| REQUEST SENSE | Retrieves error/sense information |
+| REPORT LUNS | Reports logical units accessible through a target |
+| SYNCHRONIZE CACHE | Requests synchronization of cached data to non-volatile media |
+| UNMAP | Informs the device that specified logical blocks are no longer needed |
+
+Useful Linux inspection commands:
+
+```bash
+lsscsi -t
+sudo sg_inq /dev/sgX
+sudo sg_turs /dev/sgX
+sudo sg_readcap /dev/sgX
+```
+
+`/dev/sgX` is an example; identify the correct device first. Commands that modify storage state must only be run on an approved test device.
+
+---
+
+## Q11. Explain PCIe Architecture, Lanes, Switches and PCIe Device Enumeration.
+
+**PCIe (Peripheral Component Interconnect Express)** is a high-speed serial interface used to connect devices such as NVMe SSDs, network cards and GPUs to the host.
+
+### Main Components
+
+- **Root Complex (RC):** Connects the CPU/memory side of the system to the PCIe hierarchy.
+- **Root Port:** Provides a connection from the Root Complex to a PCIe link or device.
+- **PCIe Switch:** Expands connectivity; it has an upstream connection toward the Root Complex and downstream connections toward devices or other switches.
+- **Endpoint:** The PCIe device, such as an NVMe SSD.
+
+```text
+             CPU / Memory
+                  |
+             Root Complex
+                  |
+               Root Port
+                  |
+              PCIe Switch
+              /         \
+          Endpoint    Endpoint
+          NVMe SSD    NIC / GPU
+```
+
+### PCIe Lane
+
+A **lane** consists of one differential pair for transmitting and one differential pair for receiving. A PCIe link can combine multiple lanes, such as x1, x4, x8 or x16. More lanes provide greater potential bandwidth. The negotiated link speed and width depend on the capabilities of both ends and the platform configuration.
+
+### PCIe Device Enumeration
+
+Enumeration is the process by which firmware and/or the operating system discovers PCIe functions and configures them so that the OS can use them.
+
+In simplified terms:
+1. The system detects devices and bridges in the PCIe hierarchy.
+2. It assigns bus/device/function addresses (BDFs) and reads configuration information.
+3. It allocates required resources, including memory address ranges described by BARs.
+4. The operating system identifies the device and binds a suitable driver.
+
+A **BAR (Base Address Register)** describes a device resource, commonly a memory-mapped register area used by its driver.
+
+Useful Linux commands:
+
+```bash
+lspci -nn       # List PCI devices and IDs
+lspci -t        # Show PCIe topology
+sudo lspci -vv  # Show detailed link and device information
+lspci -k        # Show associated drivers
+sudo dmesg | grep -i -E 'pci|pcie'
+```
+
+**Storage validation example:** If an NVMe SSD does not appear in `lspci`, investigate slot/backplane connection, power/reset, link training, switch path and BIOS/UEFI configuration. If it appears in `lspci` but no `/dev/nvme...` device is created, check driver binding, kernel messages, controller initialization and namespace availability.
+
+---
+
+## Q12. What is NVMe Namespace Management?
+
+An **NVMe Namespace** is a logical block-storage unit exposed by an NVMe controller. It contains a range of LBAs and is identified by a **Namespace Identifier (NSID)**. One controller can support one or multiple namespaces, depending on its capabilities.
+
+For example, `/dev/nvme0` refers to the controller, while `/dev/nvme0n1` commonly refers to namespace 1 exposed through that controller.
+
+### Main Namespace Management Operations
+
+1. **Create Namespace:** Creates a namespace with requested size/capacity and an LBA format supported by the controller. The controller returns an NSID.
+2. **Attach Namespace:** Makes an existing namespace accessible to selected controller(s).
+3. **Detach Namespace:** Removes a namespace's association with selected controller(s); the namespace itself can continue to exist.
+4. **Delete Namespace:** Deletes the namespace.
+
+**Important distinction:** Creating a namespace does not automatically attach it to a controller. It must be attached before that controller can expose it to the host.
+
+```text
+Check controller capabilities
+          |
+    Create namespace
+          |
+       Get NSID
+          |
+    Attach to controller
+          |
+  Verify namespace on host
+
+Removal: Detach  ->  Delete
+```
+
+Useful `nvme-cli` checks and management commands:
+
+```bash
+sudo nvme list                         # Visible controllers and namespaces
+sudo nvme list-ns /dev/nvme0           # Namespace IDs on a controller
+sudo nvme id-ns /dev/nvme0n1           # Namespace information
+
+# Management examples — replace placeholders with actual values
+sudo nvme create-ns /dev/nvme0 --nsze=<blocks> --ncap=<blocks> --flbas=<format>
+sudo nvme attach-ns /dev/nvme0 --namespace-id=<NSID> --controllers=<CNTLID>
+sudo nvme detach-ns /dev/nvme0 --namespace-id=<NSID> --controllers=<CNTLID>
+sudo nvme delete-ns /dev/nvme0 --namespace-id=<NSID>
+```
+
+The device must support namespace management, and exact options depend on the `nvme-cli` version and controller. Create, detach and delete operations change storage visibility or layout. Run them only on an approved test SSD after confirming the controller, NSID, capacity and data-protection requirements—never on the protected system drive.
+
+---
+
+## Q13. Explain NAND Cells, Pages, Blocks and Dies. What are SLC, MLC, TLC and QLC?
+
+NAND Flash stores data in **cells**. Cells are grouped into pages, pages into blocks, and blocks are organized within dies (often with planes inside a die).
+
+```text
+NAND Die
+  └── Plane(s)
+       └── Block(s)
+            └── Page(s)
+                 └── NAND Cells
+```
+
+- **Cell:** Stores bits by holding charge at a programmed threshold-voltage level.
+- **Page:** A group of cells and the basic unit commonly used for NAND read/program operations.
+- **Block:** A group of pages and the basic erase unit. NAND erase is performed at block granularity.
+- **Die:** A NAND silicon unit containing arrays of blocks/planes. Multiple dies can allow internal parallel operations.
+
+### NAND Types
+
+The names describe how many bits are stored in each cell:
+
+| Type | Bits per cell | General characteristics |
+|---|---:|---|
+| SLC | 1 | Highest endurance and typically fastest programming; lowest density and highest cost per bit |
+| MLC | 2 | Higher density than SLC; generally more endurance than TLC/QLC |
+| TLC | 3 | Higher density and lower cost per bit; more complex programming and lower endurance than SLC/MLC |
+| QLC | 4 | Highest density among these; generally lower endurance and more demanding error correction |
+
+More bits per cell require more distinguishable voltage states. This increases storage density but generally makes programming and error management more complex.
+
+**Key point:** Pages are programmed/read, blocks are erased, and SLC/MLC/TLC/QLC indicate 1/2/3/4 bits per cell respectively.
+
+---
+
+## Q14. What is FTL (Flash Translation Layer)?
+
+The **Flash Translation Layer (FTL)** is the SSD controller's firmware/software layer that maps the host's logical block addresses (LBAs) to physical NAND locations.
+
+The host addresses data using LBAs, but NAND stores data in physical pages. Because SSDs use out-of-place writes, the physical location of an LBA can change. The FTL maintains the mapping so the host can continue using the same LBA.
+
+### Basic Working
+
+**Read:** Host requests an LBA → FTL looks up its physical page → controller reads that page and returns the data.
+
+**Write/update:** Host writes an LBA → controller programs the new data into a free page → FTL updates the LBA-to-physical mapping → the old page becomes invalid.
+
+The FTL also supports flash-management functions such as garbage collection, wear leveling and bad-block management.
+
+```text
+Host LBA
+   |
+  FTL mapping
+   |
+Physical NAND page
+```
+
+**Key point:** The FTL hides NAND's physical layout and out-of-place write behavior from the host.
+
+---
+
+## Q15. What is Wear Leveling?
+
+**Wear Leveling** is an SSD firmware technique that distributes erase cycles across NAND blocks so that some blocks do not wear out much earlier than others.
+
+NAND blocks have a limited number of program/erase (P/E) cycles. The controller tracks block wear, commonly using erase counts, and moves data or directs new writes to balance usage. The FTL is updated when data is moved.
+
+### Types of Wear Leveling
+
+- **Dynamic Wear Leveling:** Distributes new writes among available blocks, generally choosing blocks with lower erase counts. It focuses on blocks participating in new writes.
+- **Static Wear Leveling:** Also moves cold data (data that rarely changes) from lightly worn blocks so those blocks can be used for new writes. This helps balance wear across both active and inactive blocks.
+
+**Why it matters:** It helps use NAND more evenly and extends the useful life of the SSD. It does not eliminate NAND wear; it balances it.
+
+---
+
+## Q16. What is Garbage Collection?
+
+**Garbage Collection (GC)** is an internal SSD process that reclaims NAND space occupied by invalid pages so that the blocks can be reused.
+
+Because NAND updates use out-of-place writes, old pages become invalid. Those pages cannot be reused individually until their containing block is erased.
+
+### Basic GC Process
+
+1. The controller selects a block with invalid pages to reclaim.
+2. It reads and preserves the valid pages in that block.
+3. It writes those valid pages to another free location and updates the FTL mapping.
+4. It erases the original block.
+5. The erased block returns to the free-block pool.
+
+**Background GC** performs this cleanup during idle or lower-activity periods when possible, preparing free blocks before they are needed by future host writes. GC can affect write latency and contributes to internal NAND writes.
+
+**Key point:** GC moves valid data, erases blocks containing obsolete pages, and creates reusable free blocks.
+
+---
+
+## Q17. What is Write Amplification?
+
+**Write Amplification (WA)** occurs when the SSD writes more data to NAND internally than the host requested.
+
+It happens because SSD firmware may need to move valid pages during garbage collection or wear leveling in addition to programming the host's data.
+
+### Write Amplification Factor (WAF)
+
+\[
+\text{WAF} = \frac{\text{Total NAND writes}}{\text{Host writes}}
+\]
+
+**Example:** If the host writes 100 GB and the NAND receives 150 GB of writes:
+
+`WAF = 150 / 100 = 1.5`
+
+This means the NAND received 1.5 times the host-written data.
+
+Higher WAF means more internal NAND writing, which can consume endurance faster and may affect performance because internal work competes for SSD resources. WAF depends on workload, drive fill level, firmware and SSD design.
+
+---
+
+## Q18. What is Over-Provisioning?
+
+**Over-Provisioning (OP)** is physical NAND capacity reserved by the SSD for internal management and not exposed as normal host-addressable capacity.
+
+The extra reserve gives the controller more free blocks for operations such as garbage collection, wear leveling and bad-block replacement. This can help reduce write amplification and maintain sustained performance, especially under write-heavy or nearly-full conditions.
+
+**Example:** If an SSD contains 1,000 GB of raw NAND but exposes 960 GB to the host, 40 GB is reserved from normal host access.
+
+`Reserved capacity = 1,000 GB - 960 GB = 40 GB`
+
+OP percentage must be interpreted using the stated denominator (raw NAND capacity or host-visible capacity), because vendors and documents may calculate it differently.
+
+**Key point:** OP is not a user data partition. It is reserved working capacity managed internally by the SSD controller.
+
+## Q19. What are TRIM and UNMAP?
+
+**TRIM** and **UNMAP** are deallocation commands that inform a storage device that specified logical blocks are no longer required by the host.
+
+- **TRIM** is commonly associated with ATA/SATA SSDs.
+- **UNMAP** is the SCSI command used with SCSI-based storage, such as SAS devices and supported SAN LUNs.
+- NVMe provides a similar function through the **Dataset Management command with the Deallocate attribute**.
+
+When a file is deleted, the operating system can notify the storage device that the file's logical blocks are no longer needed. The SSD can then avoid copying those pages during future garbage collection.
+
+**Important:** TRIM/UNMAP do not normally erase NAND immediately. They mark the specified logical ranges as no longer required; the controller reclaims the physical NAND later.
+
+**Linux check:**
+
+```bash
+lsblk -D
+sudo fstrim -av
+```
+
+`lsblk -D` displays discard capability information. `fstrim` requests that a mounted filesystem notify the underlying storage of unused ranges, provided the filesystem and storage path support it.
+
+---
+
+## Q20. What is ECC? Explain Correctable and Uncorrectable Errors.
+
+**ECC (Error Correction Code)** is used by the SSD controller to detect and correct data errors that occur when reading NAND Flash.
+
+The controller stores error-correction information along with the data. During a read, it uses this information to check the data and correct errors within the supported correction capability.
+
+- **Correctable error:** The error is within the ECC engine's capability, so the controller reconstructs the correct data and continues the read.
+- **Uncorrectable error:** The error exceeds the correction capability. The controller cannot reliably recover the data and may return an I/O error to the host.
+
+NAND errors can increase due to cell wear, data retention effects and electrical interference. Modern enterprise SSDs commonly use advanced ECC techniques such as LDPC.
+
+**Key point:** ECC helps maintain data integrity, but it cannot guarantee recovery from every possible error.
+
+---
+
+## Q21. What is SMART? How do you check SSD Health?
+
+**SMART (Self-Monitoring, Analysis and Reporting Technology)** provides health and operational information that helps monitor a storage device.
+
+Common health information includes:
+
+- Temperature and power-on hours.
+- Available spare capacity and percentage used.
+- Media/data integrity errors and critical warnings.
+- Total data written and power cycles.
+
+**For an NVMe SSD:**
+
+```bash
+sudo nvme smart-log /dev/nvme0
+```
+
+**For a SATA/SAS drive supported by smartmontools:**
+
+```bash
+sudo smartctl -a /dev/sdX
+```
+
+For an SSD behind a hardware RAID controller, a controller-specific utility or pass-through option may be required.
+
+When checking health, review critical warnings, temperature, available spare, percentage used, media errors and the error log. Interpret the values using the device manufacturer's documentation.
+
+**Key point:** SMART helps identify health degradation, but a healthy SMART report does not guarantee that a drive cannot fail.
+
+---
+
+## Q22. What is SSD Endurance? Explain P/E Cycles.
+
+**SSD Endurance** is the amount of data an SSD is designed to write over its specified lifetime under defined workload and operating conditions.
+
+**P/E stands for Program/Erase.** A P/E cycle refers to programming and erasing a NAND block. NAND cells have limited P/E endurance; repeated program and erase operations gradually wear the cells and increase the possibility of errors.
+
+The SSD controller monitors NAND health and wear, uses wear leveling to distribute erase activity, and can retire blocks that are no longer reliable.
+
+**Key point:** P/E cycles are a NAND endurance characteristic. SSD endurance also depends on NAND type, workload, write amplification, over-provisioning and controller/firmware design.
+
+---
+
+## Q23. What are TBW and DWPD?
+
+Both are measures used to describe SSD write endurance.
+
+- **TBW (Terabytes Written):** The total amount of host data writes an SSD is rated to handle over its specified endurance period.
+- **DWPD (Drive Writes Per Day):** The number of times the SSD's full usable capacity can be written per day during the specified rating period.
+
+### Formula
+
+\[
+\text{TBW} = \text{Capacity} \times \text{DWPD} \times 365 \times \text{Years}
+\]
+
+**Example:** A 1 TB SSD rated at 1 DWPD for five years has an approximate endurance rating of:
+
+\[
+1 \times 1 \times 365 \times 5 = 1{,}825\ \text{TB}
+\]
+
+Use consistent capacity units and check the manufacturer's actual TBW rating and warranty conditions.
+
+**Key point:** TBW represents total rated writes, whereas DWPD represents the rated daily write workload relative to the drive's capacity.
+
+---
+
+## Q24. What are PLP and SPOR?
+
+- **PLP (Power Loss Protection):** Protects against unexpected power loss. Enterprise SSDs may use stored energy, commonly from capacitors, to allow the controller to commit protected in-flight data and critical metadata to non-volatile storage.
+- **SPOR (Sudden Power-Off Recovery):** Refers to the SSD's recovery process after an unexpected power interruption. When power returns, the firmware performs recovery operations to restore a consistent internal state and make the drive operational again.
+
+| PLP | SPOR |
+|---|---|
+| Protects data during a power interruption. | Describes recovery after the sudden power-off. |
+| Uses protection mechanisms such as stored energy in supported designs. | Uses firmware recovery procedures when the drive powers up again. |
+
+**Key point:** PLP and SPOR are related but different. PLP helps protect data at the time power is lost; SPOR handles recovery after power is restored. The exact protection and recovery behavior depends on the SSD design.
+
+---
+
+## Q25. Explain iSCSI Discovery and Session Establishment.
+
+iSCSI is a protocol that carries SCSI commands over TCP/IP. It allows a server (initiator) to access block storage provided by a remote storage target.
+
+### 1. iSCSI Discovery
+
+Discovery identifies the iSCSI targets available through a target portal (IP address and TCP port). In SendTargets discovery, the initiator contacts the portal and receives the available target names (IQNs).
+
+### 2. Session Establishment
+
+After discovery, the initiator selects a target and performs an iSCSI login. The target validates the login and any configured authentication. After a successful login, an iSCSI session is established and the initiator can send SCSI commands to the target.
+
+### Typical Flow
+
+```text
+Server / iSCSI Initiator
+        |
+        |  Target Portal IP
+        v
+   iSCSI Discovery
+        |
+        |  Target IQN returned
+        v
+   Select Target
+        |
+        v
+   iSCSI Login
+        |
+        v
+   Session Established
+        |
+        v
+   Discover Mapped LUNs
+```
+
+### Common Linux Commands
+
+```bash
+# Discover targets through a portal
+iscsiadm -m discovery -t sendtargets -p <TARGET_IP>
+
+# Log in to the selected target
+iscsiadm -m node -T <TARGET_IQN> -p <TARGET_IP> --login
+
+# Check established sessions
+iscsiadm -m session
+
+# Rescan the session for newly mapped LUNs
+iscsiadm -m session --rescan
+
+# Log out
+iscsiadm -m node -T <TARGET_IQN> -p <TARGET_IP> --logout
+```
+
+iSCSI commonly uses TCP port **3260**.
+
+**Key point:** Discovery finds available targets; login establishes the session through which SCSI commands and storage I/O are carried.
+
+---
+
+## Q26. Explain Fibre Channel Architecture and its important port types, WWN and WWPN.
+
+**Fibre Channel (FC)** is a high-speed networking technology commonly used to provide block-level storage access in an enterprise SAN.
+
+### Basic Architecture
+
+```text
+Server
+  |
+FC HBA
+  |
+FC Switch / Fabric
+  |
+Storage Array FC Port
+  |
+Mapped LUN
+```
+
+The server's FC HBA connects to an FC switch. The switch forms the fabric and provides connectivity to the storage array. The array presents LUNs to authorized hosts.
+
+### Important FC Port Types
+
+| Port | Meaning and purpose |
+|---|---|
+| **N_Port** | Node port on an end device, such as an FC HBA or storage array port. Connects to the fabric. |
+| **F_Port** | Switch fabric port that connects an N_Port device to the switch. |
+| **E_Port** | Expansion port used to connect one FC switch to another through an Inter-Switch Link (ISL). |
+
+### WWN, WWPN and WWNN
+
+- **WWN (World Wide Name):** A globally unique identifier used in Fibre Channel networks.
+- **WWPN (World Wide Port Name):** Identifies a specific FC port.
+- **WWNN (World Wide Node Name):** Identifies the FC node or device.
+
+For example, a dual-port FC HBA normally has a separate WWPN for each physical port. WWPNs are commonly used when registering hosts and configuring SAN zoning.
+
+**Key point:** WWPN identifies the individual port; WWNN identifies the node. FC switches connect devices into the fabric, while WWNs identify the devices and ports in that fabric.
+
+---
+
+## Q27. What is SAN Zoning? Explain Soft and Hard Zoning.
+
+**SAN zoning** is a Fibre Channel switch configuration that controls which devices are allowed to communicate with one another within an FC fabric. It divides the fabric into logical zones.
+
+For example, a zone can contain a server's HBA WWPN and the storage array port WWPN that the server needs to access.
+
+### Types of Zoning
+
+- **Soft zoning:** Controls device visibility through the fabric name service. It commonly uses WWPN-based zone membership. By itself, name-service visibility control is not necessarily the same as hardware traffic enforcement.
+- **Hard zoning:** Enforces zone restrictions in the FC switch hardware. Depending on the switch and configuration, membership and enforcement can be based on switch ports or WWPNs.
+
+The exact implementation depends on the FC switch vendor.
+
+**Key point:** Zoning controls communication at the FC fabric level. It does not replace LUN masking, which controls which hosts can access particular storage volumes on the array.
+
+---
+
+## Q28. What is LUN Masking? What is a Host Group?
+
+**LUN masking** is an access-control mechanism on a storage array. It controls which hosts are allowed to discover and access a particular LUN.
+
+For example, if a LUN is mapped and masked to Server A, Server B should not be able to access it unless Server B is also authorized.
+
+### Host Group
+
+A **Host Group** is a logical collection of host identities configured on a storage array. It can contain identifiers such as:
+
+- FC WWPNs.
+- iSCSI IQNs.
+
+Instead of mapping a LUN separately to several hosts, an administrator can map it to a host group, subject to the array's configuration and supported behavior.
+
+### Difference
+
+| SAN Zoning | LUN Masking |
+|---|---|
+| Configured on the FC fabric/switch. | Configured on the storage array. |
+| Controls which FC devices can communicate. | Controls which hosts can access specific LUNs. |
+
+**Key point:** In an FC SAN, zoning provides fabric connectivity and LUN masking provides storage-level access control. Both are commonly required for a host to access its intended LUN.
+
+---
+
+## Q29. What is a Storage Snapshot?
+
+A **storage snapshot** is a point-in-time representation of a volume or dataset. It allows the data to be viewed or recovered as it existed when the snapshot was taken.
+
+Snapshots are commonly used for:
+
+- Recovering from accidental changes or deletion.
+- Creating temporary test or development copies.
+- Short-term rollback and data-protection workflows.
+
+Many arrays create space-efficient snapshots by initially sharing data blocks with the source volume and tracking changes using techniques such as **Copy-on-Write** or **Redirect-on-Write**. The exact method depends on the storage platform.
+
+**Key point:** A snapshot is useful for point-in-time recovery, but it is not automatically an independent backup. A snapshot stored on the same array may also be affected by failure of that array.
+
+---
+
+## Q30. What is the difference between Synchronous and Asynchronous Replication?
+
+Replication maintains a copy of data on another storage system, commonly at a separate location.
+
+- **Synchronous replication:** A write is coordinated with the remote system before the primary acknowledges it, according to the array's implementation. This can provide a near-zero or zero Recovery Point Objective (RPO) for acknowledged writes under supported failure conditions. It is sensitive to network latency and can increase write latency.
+- **Asynchronous replication:** The primary acknowledges the write before the remote copy is fully updated. Changes are transferred later, so the remote system can lag behind. It supports greater distance and latency, but writes not yet replicated may be lost if the primary fails.
+
+| Synchronous | Asynchronous |
+|---|---|
+| Remote write is coordinated before acknowledgement. | Primary can acknowledge before remote update completes. |
+| Very low or zero RPO under supported conditions. | A non-zero RPO is possible. |
+| More sensitive to network latency. | More tolerant of distance and latency. |
+| Can increase host write latency. | Usually lower impact on primary write latency. |
+
+**Key point:** Synchronous replication prioritizes keeping the remote copy up to date; asynchronous replication prioritizes lower primary write latency and supports longer-distance replication at the cost of a possible replication lag.
+
+---
+
+## Q31. What is the difference between Thin and Thick Provisioning?
+
+Provisioning describes how a storage array allocates physical capacity when creating a volume or LUN.
+
+- **Thin provisioning:** The array presents a logical capacity to the host, but physical capacity is consumed as data is written. It improves capacity utilization, but administrators must monitor the storage pool to prevent it from running out of physical space.
+- **Thick provisioning:** The array reserves the volume's physical capacity when the volume is created. This gives more predictable capacity allocation, but consumes pool capacity upfront even if the host has not written all the data.
+
+| Thin Provisioning | Thick Provisioning |
+|---|---|
+| Physical capacity is allocated as data is written. | Physical capacity is reserved upfront. |
+| Improves capacity utilization. | Provides more predictable reserved capacity. |
+| Requires monitoring for pool exhaustion and overcommitment. | Consumes capacity earlier. |
+
+**Key point:** Thin provisioning allocates physical space on demand; thick provisioning reserves the configured capacity in advance. Thin provisioning does not create extra physical capacity, so the pool must be monitored carefully.
+
+---
+
+# STORAGE — PRIORITY 3 (SECONDARY)
+
+## Q1. Explain detailed SATA Architecture, ATA fundamentals, Protocol Layers and FIS types.
+
+**SATA (Serial Advanced Technology Attachment)** is a serial interface used to connect SATA HDDs and SSDs to a host. It uses the **ATA command set** to request storage operations and transfers those commands and data through SATA frames.
+
+### Basic architecture
+
+```text
+Host / Operating System
+        |
+SATA Host Controller
+        |
+SATA Link and Cable
+        |
+SATA Device (HDD / SSD)
+```
+
+### ATA fundamentals
+
+- **ATA** defines the storage command set used to communicate with the device.
+- The host issues commands such as `IDENTIFY DEVICE`, `READ`, `WRITE`, `FLUSH CACHE` and supported SMART commands.
+- **SATA** provides the serial connection and protocol layers used to transfer ATA commands, data and status between the host and device.
+- A direct SATA connection is point-to-point: one host port connects to one SATA device.
+
+### SATA protocol layers
+
+| Layer | Main responsibility |
+|---|---|
+| **Application** | Handles ATA commands and command execution requests. |
+| **Transport** | Places command, control and data information into Frame Information Structures (FIS). |
+| **Link** | Handles frame transmission, synchronization, flow control and CRC-based error detection. |
+| **Physical** | Handles electrical signaling and bit transmission over the SATA connection. |
+
+### Important FIS types
+
+**FIS** stands for **Frame Information Structure**. It is the frame format used to exchange commands, status, control information and data between the SATA host and device.
+
+| FIS type | Purpose |
+|---|---|
+| **Register Host-to-Device** | Host sends ATA command and register information to the device. |
+| **Register Device-to-Host** | Device returns register information and command status. |
+| **DMA Setup** | Provides information needed to coordinate a DMA transfer. |
+| **DMA Activate** | Indicates that the device is ready to proceed with a DMA data transfer. |
+| **PIO Setup** | Provides information for a PIO data transfer. |
+| **Data FIS** | Carries the actual data. |
+| **Set Device Bits** | Communicates device status and notification information. |
+
+**Simplified command flow:** The host sends a Register Host-to-Device FIS, the device processes the ATA command, data is transferred using the selected method, and the device returns status through an appropriate FIS.
+
+**Key point:** ATA defines the commands; SATA defines the serial interface and the way those commands, data and status are transported. SOF, EOF and CRC are frame-control/integrity mechanisms, not separate FIS types.
+
+---
+
+## Q2. Explain SAS Architecture Layers and SAS Primitives.
+
+**SAS (Serial Attached SCSI)** is a serial storage interface used in enterprise environments. It transports SCSI commands and supports SAS devices, expanders and supported SATA devices.
+
+### SAS architecture layers
+
+| Layer | Main responsibility |
+|---|---|
+| **Application** | Handles the storage command protocol presented by the host. |
+| **Transport** | Transfers command and data information using the selected SAS protocol. |
+| **Port** | Manages SAS ports and the PHYs that form them. |
+| **Link** | Handles frames, link control, connection management and primitives. |
+| **PHY** | Handles PHY-level signaling and encoding/decoding functions. |
+| **Physical** | Provides the electrical interface and physical connectivity. |
+
+### Important SAS protocols
+
+- **SSP (Serial SCSI Protocol):** Transports SCSI commands to SAS devices.
+- **STP (Serial ATA Tunneling Protocol):** Allows communication with SATA devices through SAS infrastructure.
+- **SMP (Serial Management Protocol):** Used to manage and discover SAS expanders and the SAS topology.
+
+### SAS primitives
+
+SAS primitives are low-level ordered signaling sequences used for link initialization, connection management, frame boundaries and flow control.
+
+| Primitive | Purpose |
+|---|---|
+| **OPEN** | Requests a connection to another SAS address. |
+| **CLOSE** | Closes an established connection. |
+| **BREAK** | Aborts or breaks a connection. |
+| **SOF / EOF** | Mark the start and end of a frame. |
+| **ACK / NAK** | Acknowledge successful frame reception or indicate a negative acknowledgement. |
+| **RRDY** | Indicates receiver readiness. |
+| **HOLD / HOLDA** | Temporarily pause transmission and acknowledge the hold condition. |
+| **ALIGN** | Maintains alignment of transmitted data. |
+| **IDLE** | Indicates an idle link condition. |
+| **IDENTIFY** | Identifies the attached SAS device or expander and communicates identification information during link setup. |
+
+**Link-initialization note:** SAS PHYs also use an **Out-of-Band (OOB) sequence** before normal high-speed communication. SAS OOB signaling includes **COMINIT** and **COMSAS**, followed by speed negotiation. These OOB signals are not the same category as the normal frame/link primitives listed above. **COMWAKE** and **COMRESET** are commonly associated with SATA OOB signaling; do not list them as ordinary SAS primitives.
+
+**Key point:** SAS protocols define how commands and management information are transported; SAS primitives provide low-level link signaling, while OOB signaling initializes the physical link before normal communication begins.
+
+---
+
+## Q3. Explain Fibre Channel Layers in detail.
+
+**Fibre Channel (FC)** is a high-speed storage networking technology commonly used to connect enterprise servers and storage arrays through a dedicated SAN fabric. It uses a layered architecture to transport storage protocols.
+
+### Fibre Channel layers
+
+| Layer | Responsibility |
+|---|---|
+| **FC-0 — Physical** | Defines the physical media, connectors, signaling and link speeds. |
+| **FC-1 — Transmission** | Defines transmission coding, encoding/decoding and related transmission functions. |
+| **FC-2 — Framing and Signaling** | Defines frame format, addressing, sequences, exchanges, and link-level flow-control mechanisms. |
+| **FC-3 — Common Services** | Defines services common to multiple FC protocols or ports. |
+| **FC-4 — Protocol Mapping** | Maps upper-layer protocols onto Fibre Channel. Examples include **FCP** for SCSI and **NVMe/FC** for NVMe. |
+
+### Simplified architecture
+
+```text
+Storage Protocols (SCSI / NVMe)
+             |
+       FC-4: Protocol Mapping
+             |
+       FC-3: Common Services
+             |
+     FC-2: Frames and Signaling
+             |
+       FC-1: Transmission
+             |
+        FC-0: Physical
+             |
+       Fibre Channel Link
+```
+
+**Key point:** FC-0 and FC-1 handle the physical transmission; FC-2 handles frames and exchanges; FC-4 allows storage protocols such as SCSI and NVMe to use the Fibre Channel fabric.
+
+---
+
+## Q4. What is FCoE (Fibre Channel over Ethernet)?
+
+**FCoE (Fibre Channel over Ethernet)** carries Fibre Channel frames directly over Ethernet networks. It allows supported Ethernet infrastructure to carry storage traffic and regular network traffic over converged infrastructure.
+
+### How it works
+
+1. The server uses a **Converged Network Adapter (CNA)** to handle Ethernet and Fibre Channel traffic.
+2. Fibre Channel frames are encapsulated in Ethernet frames.
+3. **FIP (FCoE Initialization Protocol)** supports discovery and setup of FCoE virtual links between FCoE nodes and forwarders.
+4. The Ethernet network uses suitable **Data Center Bridging (DCB)** features, including **Priority-based Flow Control (PFC)**, to support lossless handling for the FCoE traffic class.
+5. An FCoE-capable switch or **FCoE Forwarder (FCF)** forwards the traffic toward the Fibre Channel fabric and storage array.
+
+### Simplified architecture
+
+```text
+Server
+  |
+Converged Network Adapter (CNA)
+  |
+Ethernet Network with DCB
+  |
+FCoE-capable Switch / FCF
+  |
+Fibre Channel Fabric
+  |
+Storage Array
+```
+
+### Important characteristics
+
+- Carries Fibre Channel frames over Ethernet; it does not encapsulate SCSI directly in TCP/IP.
+- Uses Ethernet infrastructure with appropriate DCB support for FCoE traffic.
+- Supports converged networking, reducing the need for separate physical Ethernet and FC cabling in a compatible design.
+- FCoE is distinct from **iSCSI**, which carries SCSI commands over TCP/IP.
+
+**Key point:** FCoE transports Fibre Channel frames over Ethernet. It preserves Fibre Channel storage communication while using a converged Ethernet network; it is not simply Fibre Channel running over TCP/IP.
+
+## Q5. What is NVMe over Fabrics (NVMe-oF)? What is RDMA?
+
+**NVMe over Fabrics (NVMe-oF)** extends the NVMe command set across a network fabric so a host can access remote NVMe storage. Local NVMe normally communicates over PCIe, whereas NVMe-oF uses a supported fabric transport.
+
+### Architecture and transports
+
+```text
+NVMe Host
+    |
+Storage Fabric / Network
+    |
+NVMe Target
+    |
+NVMe Storage
+```
+
+Common NVMe-oF transports include:
+
+- **NVMe over RDMA** — uses an RDMA-capable fabric.
+- **NVMe over Fibre Channel (NVMe/FC)** — uses a Fibre Channel fabric.
+- **NVMe over TCP** — uses TCP/IP over Ethernet.
+
+**RDMA (Remote Direct Memory Access)** allows a system to transfer data to or from memory on another system with low latency and reduced CPU involvement compared with a conventional networking data path. Common RDMA technologies include InfiniBand, RoCE and iWARP.
+
+### Relationship
+
+RDMA is one transport option for NVMe-oF; it is not another name for NVMe-oF. NVMe-oF provides remote NVMe command access, while RDMA provides an efficient way to move data between host and target memory.
+
+**Key point:** NVMe-oF makes NVMe storage accessible across a fabric. RDMA is one supported transport that can provide low-latency, low-CPU-overhead data transfer.
+
+---
+
+## Q6. Explain Storage Array Architecture, including controllers, enclosures, JBOD and expanders.
+
+A **storage array** is an enterprise system that manages multiple drives and presents logical storage to hosts. A typical array contains controllers, host-facing and drive-facing connectivity, drive enclosures, and physical HDDs or SSDs.
+
+### Main components
+
+- **Controllers:** Receive host I/O, manage logical storage, coordinate reads and writes, and provide functions such as RAID or pool management and cache handling.
+- **Front-end ports:** Connect the array to hosts through protocols such as Fibre Channel or iSCSI.
+- **Back-end ports:** Connect controllers to drive enclosures and the underlying storage.
+- **Cache:** High-speed memory used to manage read and write operations. Protected-cache behavior depends on the array design.
+- **Drive enclosure:** Houses the drives and provides power, cooling and internal connectivity.
+- **JBOD (Just a Bunch of Disks):** A drive enclosure or shelf that presents individual drives to the connected storage system; it is not itself a RAID level. RAID or other storage management may be performed by the external controller or host.
+- **SAS expander:** Allows a SAS connection to reach multiple drives or other expanders, increasing connectivity within the supported SAS topology.
+
+### Simplified architecture
+
+```text
+                 Servers
+                    |
+             FC / iSCSI / Other
+                    |
+             Front-end Ports
+                    |
+             Storage Controllers
+              /             \
+           Cache          Back-end Ports
+                                |
+                         SAS Expander
+                                |
+                         Drive Enclosure
+                                |
+                           HDDs / SSDs
+```
+
+**Key distinction:** The controller processes and manages storage I/O; the enclosure houses and connects the drives; a JBOD shelf presents drives; and the expander expands SAS connectivity. Exact layouts vary by vendor and product.
+
+---
+
+## Q7. What is the difference between Active-Active and Active-Passive Architecture?
+
+These terms describe how redundant controllers or nodes service storage workloads.
+
+### Active-Active
+
+- Both controllers are active and can service I/O according to the array design.
+- Workloads may be distributed across controllers.
+- It can provide higher aggregate processing capability while maintaining redundancy.
+- A particular LUN may still have a preferred or optimized controller/path.
+
+### Active-Passive
+
+- One controller services a particular storage resource during normal operation.
+- The other controller is available as the alternate or standby side for that resource.
+- If the active controller fails, service can fail over to the alternate controller.
+- The recovered controller may resume its preferred role after failback, depending on policy.
+
+| Active-Active | Active-Passive |
+|---|---|
+| Multiple controllers can actively service workloads. | One controller normally services the resource; the other is the alternate. |
+| Work may be distributed across controllers. | Alternate controller takes over during a failure. |
+| May provide higher aggregate throughput. | Provides redundancy through standby/takeover. |
+
+**Key point:** Active-Passive does not mean the standby controller is powered off. Also, real arrays may use asymmetric Active-Active designs where a LUN has a preferred controller even though both controllers are active overall. Always check the product's path and ownership behavior.
+
+---
+
+## Q8. What is a Storage Pool? Explain Storage Pool Management.
+
+A **storage pool** is a logical collection of managed physical storage capacity in an array. Administrators allocate capacity from the pool to create logical volumes, which can then be presented to hosts.
+
+### Simplified relationship
+
+```text
+Physical Drives
+      |
+RAID Groups / Storage Organization
+      |
+Storage Pool
+      |
+Logical Volumes
+      |
+LUNs / Host Presentation
+      |
+Hosts
+```
+
+The exact relationship between RAID groups and pools varies by storage platform; some systems abstract RAID details within the pool.
+
+### Basic pool-management workflow
+
+1. Identify available drives and check their health.
+2. Create or select the required RAID groups or storage capacity.
+3. Add the supported capacity to a storage pool.
+4. Check pool health and available capacity.
+5. Create volumes from the pool and choose thin or thick provisioning as required.
+6. Map the volumes to the intended hosts or host groups.
+7. Monitor capacity usage, performance and alerts to avoid pool exhaustion.
+
+**Key point:** RAID or the array's protection scheme organizes and protects physical storage; the pool provides managed capacity from which logical volumes can be allocated. Pool implementation is vendor-specific.
+
+---
+
+---
+
+## Q9. What are Deduplication and Compression?
+
+Both are **data-reduction techniques** used to reduce the physical storage capacity required for data.
+
+### 1. Deduplication
+
+Deduplication identifies duplicate data and stores one unique copy. Other identical copies are represented using metadata or references.
+
+**Example:** If multiple virtual machines contain the same data blocks, the storage system may store one copy of those blocks and reference it from the other virtual machines.
+
+Deduplication can operate at different granularities, such as file-level or block-level.
+
+### 2. Compression
+
+Compression represents data more efficiently so that it occupies less physical space.
+
+**Example:** A 100 MB dataset might compress to 70 MB. The actual reduction depends on how compressible the data is.
+
+### Main difference
+
+| Deduplication | Compression |
+|---|---|
+| Removes duplicate data copies. | Reduces the size of data representation. |
+| Works by identifying repeated content. | Works by encoding data more efficiently. |
+
+**Key point:** Storage systems may use deduplication and compression together. The amount of space saved depends on the data and the array implementation.
+
+---
+
+## Q10. What is Remote Copy?
+
+**Remote Copy** is a storage-array data-protection feature that copies data from a primary storage system to a secondary storage system, usually at a different location.
+
+It is used for:
+- Disaster recovery.
+- Business continuity.
+- Remote data protection and site-level recovery.
+
+### Basic working
+
+```text
+Primary Storage Array
+        |
+        |  Replication Link
+        v
+Secondary Storage Array
+        |
+   Remote Copy
+```
+
+The primary system sends updates to the secondary system according to the configured replication method. Remote Copy may use **synchronous or asynchronous replication**; the behavior depends on the product and configuration.
+
+**Key point:** Remote Copy maintains a remote copy of storage data so that it can support recovery if the primary system or site becomes unavailable. It is not, by itself, a guarantee that every application can resume without recovery steps.
+
+---
+
+## Q11. What is Storage Scalability? Explain Scale Up and Scale Out.
+
+**Storage scalability** is the ability of a storage environment to increase capacity or performance as workload requirements grow.
+
+### 1. Scale Up (Vertical Scaling)
+
+Scale Up means increasing the resources of an existing storage system.
+
+Examples:
+- Adding supported drives or capacity to an existing array.
+- Adding an expansion enclosure to increase the capacity of that system.
+- Increasing supported system resources, such as controller or cache resources, where the platform allows it.
+
+### 2. Scale Out (Horizontal Scaling)
+
+Scale Out means adding more storage nodes or systems and distributing capacity and, where supported, workloads across them.
+
+Example:
+
+```text
+Existing Storage Node
+          |
+     Add Nodes
+          v
+Multiple Storage Nodes
+          |
+Distributed Capacity / Workload
+```
+
+### Main difference
+
+| Scale Up | Scale Out |
+|---|---|
+| Increases resources within an existing system. | Adds nodes or systems to the storage environment. |
+| Expansion is within the supported limits of that platform. | Capacity and workload can be distributed across multiple nodes. |
+
+**Key point:** Scale Up expands an existing system; Scale Out expands the environment by adding systems or nodes. The available options depend on the storage architecture.
+
+---
+
+## Q12. Explain Storage Performance Testing using Iometer and FIO.
+
+**Iometer** and **FIO (Flexible I/O Tester)** are workload-generation tools used to measure storage performance under controlled I/O patterns.
+
+Common measurements include:
+- **IOPS:** Number of I/O operations completed per second.
+- **Throughput:** Amount of data transferred per second.
+- **Latency / Response Time:** Time taken to complete an I/O.
+
+### 1. Iometer
+
+Iometer is commonly used through a graphical interface to configure and run storage workloads.
+
+Typical test workflow:
+1. Select the worker and storage target.
+2. Configure the access specification and block size.
+3. Set the read/write ratio and sequential or random access pattern.
+4. Configure outstanding I/Os, runtime and ramp-up period.
+5. Run the test and record IOPS, throughput and response time.
+
+### 2. FIO
+
+FIO is a flexible command-line I/O testing tool commonly used in Linux environments.
+
+Important parameters:
+
+| Parameter | Purpose |
+|---|---|
+| `--name` | Test name. |
+| `--filename` | Test file or target. |
+| `--size` | Test data size. |
+| `--rw` | Read/write pattern, such as `read`, `write`, `randread` or `randwrite`. |
+| `--bs` | Block size per I/O. |
+| `--iodepth` | Number of outstanding I/Os per job, where supported by the selected I/O engine. |
+| `--numjobs` | Number of jobs. |
+| `--runtime` | Test duration. |
+| `--time_based` | Runs the workload for the specified duration. |
+| `--direct=1` | Uses direct I/O where supported, bypassing the normal page-cache path. |
+| `--ioengine` | Selects the I/O engine. |
+| `--group_reporting` | Displays grouped job results. |
+
+**Example — 4 KB random-read workload using a dedicated test file:**
+
+```bash
+fio --name=randread \
+    --filename=/mnt/test/fio.test \
+    --size=10G \
+    --rw=randread \
+    --bs=4k \
+    --iodepth=32 \
+    --ioengine=libaio \
+    --numjobs=1 \
+    --runtime=60 \
+    --time_based \
+    --direct=1 \
+    --group_reporting
+```
+
+FIO reports read/write IOPS, throughput, latency statistics and errors, depending on the workload.
+
+**Important testing point:** To compare two drives fairly, keep the workload parameters and test conditions consistent. Run write workloads only against a dedicated test file or test device; never target an OS disk or a device containing important data. Ensure the test path has sufficient free space before running the test.
+
+---
+
+# STORAGE PRIORITY 3 — COMPLETED
