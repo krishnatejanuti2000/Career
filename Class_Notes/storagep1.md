@@ -973,75 +973,58 @@ SATA is a cost-effective storage interface, whereas SAS is designed for enterpri
 
 ## Q23. What is the difference between Fibre Channel and iSCSI?
 
-Fibre Channel (FC) and iSCSI (Internet Small Computer System Interface) are storage networking technologies used to provide remote block-level storage through a SAN (Storage Area Network).
+**Fibre Channel (FC)** and **iSCSI (Internet Small Computer System Interface)** are storage networking technologies used to provide remote block-level storage through a **SAN (Storage Area Network)**.
 
-The main difference is that Fibre Channel uses a dedicated storage network, whereas iSCSI uses a TCP/IP network to transfer SCSI commands.
+The main difference is that **Fibre Channel** uses a dedicated storage network, whereas **iSCSI** uses a standard TCP/IP Ethernet network to transfer SCSI commands.
+
+---
 
 ### 1. Fibre Channel (FC)
 
-Fibre Channel is a dedicated high-speed storage networking technology used in enterprise storage environments.
+Fibre Channel is a dedicated, high-speed storage networking technology used in enterprise storage environments.
 
-**Basic Architecture:**
+* **Basic Architecture:**
+  `Server → FC HBA → FC Switch → Storage Array → LUN`
 
-Server → FC HBA → FC Switch → Storage Array → LUN
+* **End-to-End I/O Flow:**
+  In a Fibre Channel SAN, the end-to-end I/O flow starts when the server's OS generates a standard SCSI read or write command and passes it down to the **FC HBA**. The HBA encapsulates that SCSI command into a **Fibre Channel Protocol (FCP)** frame and converts it into optical signals.
 
-**How it works:**
+  Next, the request enters the **FC switch fabric**. Using the **World Wide Port Names (WWPNs)**, the switch checks its **Zoning** configuration to verify that the server is permitted to communicate with the target storage port, and then routes the frame accordingly.
 
-1. The server uses an FC HBA (Fibre Channel Host Bus Adapter) to connect to the storage network.
-2. The FC HBA connects to an FC switch using Fibre Channel cables.
-3. The FC switch establishes communication between the server and the storage array.
-4. The storage array presents LUNs (Logical Unit Numbers) to the server.
-5. Fibre Channel commonly transports SCSI commands using FCP (Fibre Channel Protocol).
-6. FC devices and ports are identified using WWN (World Wide Name), including WWPN (World Wide Port Name).
+  Finally, when the frame reaches the **storage array**, the array unwraps the SCSI command and checks **LUN Masking** to verify which specific LUNs that server's WWPN is authorized to access. Once validated, the array presents the assigned **LUN** and executes the I/O operation.
 
-**Important Points:**
-- FC uses dedicated Fibre Channel networking infrastructure.
-- It requires FC HBAs and FC switches in a switched fabric.
-- Common FC speeds include 8, 16 and 32 Gbps.
-- It is commonly used in enterprise servers and data centers.
-- It supports features such as zoning and multipathing.
+---
 
 ### 2. iSCSI (Internet Small Computer System Interface)
 
 iSCSI transports SCSI commands over a TCP/IP network using Ethernet.
 
-**Basic Architecture:**
+* **Basic Architecture:**
+  `Server → Ethernet NIC / iSCSI HBA → Ethernet Switch → IP Network → Storage Array → LUN`
 
-Server → Ethernet NIC / iSCSI HBA → Ethernet Switch → IP Network → Storage Array → LUN
+* **End-to-End I/O Flow:**
+  In iSCSI, the server creates a SCSI command, and the **iSCSI Initiator** converts it into an iSCSI packet and sends it to the **Ethernet NIC**, where it gets packed into **TCP/IP** packets. It travels through the **Ethernet switch** to the storage array's NIC and hits the **iSCSI Target**. The target checks the server's **IQN** and **LUN masking** permissions—and if it's valid, it presents the storage **LUN** back to the server.
 
-**How it works:**
+---
 
-1. The server uses an iSCSI initiator to communicate with the storage array.
-2. The initiator sends SCSI commands through the iSCSI protocol.
-3. iSCSI encapsulates the SCSI commands and transfers them over TCP/IP using an Ethernet network.
-4. The storage array has an iSCSI target that receives and processes the commands.
-5. The storage array presents LUNs to the server.
-6. iSCSI initiators and targets are identified using IQN (iSCSI Qualified Name).
+### Key Differences at a Glance
 
-**Important Points:**
-- iSCSI uses Ethernet networking infrastructure.
-- It can use a standard Ethernet NIC with a software iSCSI initiator or a hardware-based iSCSI HBA.
-- It commonly uses TCP port 3260.
-- It can use existing Ethernet infrastructure, reducing implementation costs.
-- It is commonly used in enterprise storage environments.
-- It supports multipathing for redundancy and availability.
+| Feature | Fibre Channel (FC) | iSCSI |
+| :--- | :--- | :--- |
+| **Network Type** | Dedicated Fibre Channel fabric | Existing TCP/IP Ethernet network |
+| **Server Hardware** | FC HBA (Host Bus Adapter) | Standard Ethernet NIC (or iSCSI HBA) |
+| **Switch** | FC Switch | Ethernet Switch |
+| **Command Transport** | Encapsulated in FCP frames | Encapsulated in iSCSI over TCP/IP |
+| **Identification** | WWN / WWPN | IQN (iSCSI Qualified Name) |
+| **Access Control** | Zoning & LUN Masking | VLANs, CHAP & LUN Masking |
+| **Cost** | Higher (specialized hardware) | Lower (uses existing Ethernet gear) |
 
-### 3. Main Differences
+---
 
-- **Networking:** FC uses dedicated Fibre Channel networking, whereas iSCSI uses TCP/IP over Ethernet.
-- **Controller:** FC uses FC HBAs, whereas iSCSI commonly uses Ethernet NICs with an iSCSI initiator.
-- **Switch:** FC uses FC switches, whereas iSCSI uses Ethernet switches.
-- **Command Transport:** FC commonly transports SCSI commands through FCP, whereas iSCSI encapsulates SCSI commands over TCP/IP.
-- **Identification:** FC uses WWNs/WWPNs, whereas iSCSI uses IQNs.
-- **Speed:** My institute notes mention FC speeds up to 32 Gbps and iSCSI speeds up to 10 Gbps. Actual speed depends on the FC generation and Ethernet network.
-- **Cost:** FC infrastructure is generally more expensive, whereas iSCSI is generally more cost-effective.
-- **Usage:** Both technologies are used in enterprise SAN environments.
-
-**Conclusion:**
+### Conclusion
 
 Fibre Channel provides dedicated storage networking with FC HBAs and FC switches, whereas iSCSI provides block-level storage over existing TCP/IP Ethernet networks. Both allow servers to access remote storage LUNs and support multipathing.
 
----
 
 ## Q24. What is a LUN? How is it mapped to a host?
 
