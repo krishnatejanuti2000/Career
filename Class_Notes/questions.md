@@ -1,6 +1,552 @@
 # MASTER MOCK PREPARATION SYLLABUS
 ---
+### concept wise questions 
 
+# MASTER MOCK PREPARATION — CONCEPT-WISE CHECKLIST
+
+# 1. STORAGE
+
+## Concept 1: Storage Fundamentals and Storage Models
+
+- [ ] [P1] What is Storage? Explain Primary Storage, Secondary Storage, Local Storage and Remote Storage.
+- [ ] [P1] What is the difference between DAS, SAN and NAS?
+- [ ] [P1] What is the difference between Block-Level and File-Level Storage?
+
+## Concept 2: RAID Fundamentals and RAID Levels
+
+- [ ] [P1] What is RAID? Why do we use RAID?
+- [ ] [P1] Explain RAID 0, RAID 1, RAID 5 and RAID 6. What are their main characteristics?
+- [ ] [P1] How do you calculate RAID usable capacity?
+- [ ] [P1] Explain Striping, Mirroring, Parity and XOR parity.
+- [ ] [P1] What is the difference between RAID 10 and RAID 01?
+- [ ] [P1] What is the difference between RAID 5 and RAID 6?
+- [ ] [P2] Explain RAID 3 and RAID 4.
+- [ ] [P2] Explain RAID 50 and RAID 60.
+
+## Concept 3: RAID Controllers, Configuration and Operations
+
+- [ ] [P1] What is the difference between a RAID Controller and an HBA?
+- [ ] [P1] What is the difference between Hardware RAID and Software RAID?
+- [ ] [P1] How do you create and manage RAID? How do you identify RAID group membership?
+- [ ] [P1] What is a Hot Spare? Explain its types and how it works during a drive failure.
+- [ ] [P2] What is RAID Initialization? Explain Rebuild and Copyback.
+- [ ] [P2] What are ORCE and ORLM?
+- [ ] [P2] What is a RAID Consistency Check?
+- [ ] [P2] What is Patrol Read?
+
+## Concept 4: HDD, SSD and NAND Flash Architecture
+
+- [ ] [P1] What is the difference between HDD and SSD?
+- [ ] [P1] Explain SSD Architecture and the role of the SSD Controller, NAND Flash and DRAM.
+- [ ] [P2] Explain NAND Cells, Pages, Blocks and Dies. What are SLC, MLC, TLC and QLC?
+
+## Concept 5: SSD Internal Working and Flash Management
+
+- [ ] [P2] What is FTL (Flash Translation Layer)?
+- [ ] [P2] What is Wear Leveling?
+- [ ] [P2] What is Garbage Collection?
+- [ ] [P2] What is Write Amplification?
+- [ ] [P2] What is Over-Provisioning?
+- [ ] [P2] What are TRIM and UNMAP?
+- [ ] [P2] What is ECC? Explain Correctable and Uncorrectable Errors.
+
+## Concept 6: SSD Health, Endurance and Reliability
+
+- [ ] [P2] What is SMART? How do you check SSD Health?
+- [ ] [P2] What is SSD Endurance? Explain P/E Cycles.
+- [ ] [P2] What are TBW and DWPD?
+- [ ] [P2] What are PLP and SPOR?
+
+## Concept 7: NVMe Architecture and Working
+
+- [ ] [P1] What is NVMe? Why was it introduced?
+- [ ] [P1] Explain NVMe Architecture and Working.
+- [ ] [P1] Explain NVMe Submission Queues, Completion Queues and Doorbell Registers.
+- [ ] [P1] What is the difference between an NVMe Controller and a Namespace?
+- [ ] [P1] What are NVMe Admin Commands and I/O Commands? Explain their differences.
+- [ ] [P1] How do you identify NVMe drives, check their firmware and perform a firmware update?
+- [ ] [P2] What is NVMe Namespace Management?
+
+## Concept 8: PCIe Architecture and Connectivity
+
+- [ ] [P2] Explain PCIe Architecture, Lanes, Switches and PCIe Device Enumeration.
+
+## Concept 9: SATA and ATA Architecture
+
+- [ ] [P1] What is the difference between SATA and SAS?
+- [ ] [P3] Explain detailed SATA Architecture, ATA fundamentals, Protocol Layers and FIS types.
+
+## Concept 10: SAS and SCSI Architecture
+
+- [ ] [P2] What is SAS WWN?
+- [ ] [P2] Explain SCSI Architecture, SCSI Command Descriptor Block (CDB) and important SCSI Commands.
+- [ ] [P3] Explain SAS Architecture Layers and SAS Primitives.
+
+## Concept 11: Fibre Channel and iSCSI Architecture
+
+- [ ] [P1] What is the difference between Fibre Channel and iSCSI?
+- [ ] [P2] Explain iSCSI Discovery and Session Establishment.
+- [ ] [P2] Explain Fibre Channel Architecture and its important port types, WWN and WWPN.
+- [ ] [P2] What is SAN Zoning? Explain Soft and Hard Zoning.
+- [ ] [P3] Explain Fibre Channel Layers in detail.
+
+## Concept 12: NVMe over Fabrics
+
+- [ ] [P3] What is NVMe over Fabrics (NVMe-oF)? What is RDMA?
+
+## Concept 13: SAN Access, LUN Management and Multipathing
+
+- [ ] [P1] What is a LUN? How is it mapped to a host?
+- [ ] [P1] What is Multipathing? Explain its importance in enterprise storage.
+- [ ] [P2] What is LUN Masking? What is a Host Group?
+
+## Concept 14: Storage Array Architecture
+
+- [ ] [P3] Explain Storage Array Architecture, including controllers, enclosures, JBOD and expanders.
+- [ ] [P3] What is the difference between Active-Active and Active-Passive Architecture?
+
+## Concept 15: Enterprise Storage Features and Data Services
+
+- [ ] [P2] What is a Storage Snapshot?
+- [ ] [P2] What is the difference between Synchronous and Asynchronous Replication?
+- [ ] [P2] What is the difference between Thin and Thick Provisioning?
+- [ ] [P3] What are Deduplication and Compression?
+- [ ] [P3] What is Remote Copy?
+
+---
+
+# 2. SERVERS
+
+## Concept 1: Server Fundamentals and Types
+
+- [ ] [P1] What is a Server? How is it different from a Desktop Computer? Explain Rack, Tower and Blade Servers.
+
+## Concept 2: Enterprise Server Architecture and Components
+
+- [ ] [P1] Explain the Architecture and Major Physical Components of an Enterprise Server.
+- [ ] [P1] Explain CPU Architecture and the functions of the CPU, Cores, Threads, Sockets and Cache.
+- [ ] [P1] Explain the basic role of RAM and ROM in a server.
+- [ ] [P1] What is a Backplane? Explain Drive Bays and Server Storage Connectivity.
+- [ ] [P1] What is a PSU? Explain AC and DC power and the purpose of redundant PSUs.
+- [ ] [P3] What is the difference between a Microprocessor and a Microcontroller?
+
+## Concept 3: BIOS, UEFI and Server Boot Process
+
+- [ ] [P1] What is BIOS? What is the difference between BIOS and UEFI?
+- [ ] [P1] What is POST? Explain its role during server startup.
+
+## Concept 4: BMC and Out-of-Band Server Management
+
+- [ ] [P1] What is a BMC? Explain its responsibilities and how it differs from BIOS/UEFI.
+- [ ] [P2] What is IPMI? Explain its role in BMC-based management.
+- [ ] [P2] What is ipmitool? Explain its purpose and common operations.
+- [ ] [P2] What is Redfish? Explain its purpose and main HTTP Methods.
+
+## Concept 5: Firmware, CPLD and Hardware Programming
+
+- [ ] [P1] What is Firmware? Explain the difference between Firmware, Software and Device Drivers.
+- [ ] [P1] What is CPLD? Explain its role in server hardware.
+- [ ] [P2] What is CPLD Firmware? Why might it need to be updated?
+- [ ] [P2] What is DediProg? Explain hardware SPI Programmer-based firmware programming.
+
+## Concept 6: PCIe and Server Connectivity
+
+- [ ] [P2] What are PCIe Generations and Lanes? Explain their importance in servers.
+- [ ] [P3] What is the difference between PCI and PCI-X?
+
+---
+
+# 3. TESTING
+
+## Concept 1: Software Testing Fundamentals
+
+- [ ] [P1] What is Software Testing? Why is it important?
+- [ ] [P1] What is the difference between Manual Testing and Automation Testing?
+
+## Concept 2: SDLC, STLC and Testing Workflow
+
+- [ ] [P1] Explain the Software Testing Workflow from Requirement Analysis to Test Reporting. Include Test Planning, Test Design, Test Environment, Test Plan, Test Suite and Test Cycle.
+- [ ] [P2] What is SDLC? Explain its stages.
+- [ ] [P2] What is STLC? Explain its stages and difference from SDLC.
+
+## Concept 3: Test Scenarios, Test Cases and Test Design
+
+- [ ] [P1] What is the difference between a Test Scenario and a Test Case? Explain Test Case Design and its important fields.
+
+## Concept 4: Testing Types and Testing Levels
+
+- [ ] [P1] What is the difference between Functional and Non-Functional Testing? Explain important testing levels and types.
+- [ ] [P1] What is Smoke Testing? What is Sanity Testing? Explain their differences.
+- [ ] [P1] What is Regression Testing? What is Retesting? Explain their differences.
+- [ ] [P2] What is Performance Testing? Explain Load Testing, Stress Testing and Scalability Testing.
+- [ ] [P3] What is the difference between White Box, Black Box and Grey Box Testing?
+
+## Concept 5: Test Execution and Release Testing
+
+- [ ] [P1] Explain the Release Testing Scenario, including Build, DUT, SUT, Test Execution, Pass/Fail results and Defect Reporting.
+- [ ] [P2] What is Test Case Execution? Explain Test Execution Reporting.
+
+## Concept 6: Defect and Bug Management
+
+- [ ] [P2] What is the Bug Life Cycle?
+- [ ] [P2] What is a Bug Report? What is Bug Configuration?
+- [ ] [P2] What is the difference between Severity and Priority?
+
+## Concept 7: Agile and Scrum
+
+- [ ] [P2] What is Agile Methodology?
+- [ ] [P2] What is Scrum? Explain Scrum Terminology and Sprint Planning.
+
+## Concept 8: Test Design Techniques
+
+- [ ] [P3] What is Equivalence Partitioning?
+- [ ] [P3] What is Boundary Value Analysis?
+- [ ] [P3] What is Error Guessing?
+
+## Concept 9: Test Traceability and Entry/Exit Conditions
+
+- [ ] [P3] What is RTM? What are Entry Criteria and Exit Criteria?
+
+## Concept 10: Software Development Models
+
+- [ ] [P3] Explain the Waterfall Model and V-Model. What are their differences?
+
+---
+
+# 4. VIRTUALIZATION
+
+## Concept 1: Virtualization Fundamentals and Hypervisors
+
+- [ ] [P1] What is Virtualization? Explain its purpose, benefits and limitations.
+- [ ] [P1] What is a Hypervisor? Explain Type 1 and Type 2 Hypervisors and their differences.
+
+## Concept 2: VMware ESXi Architecture and Installation
+
+- [ ] [P1] What is VMware ESXi? Explain its Bare-Metal Architecture.
+- [ ] [P2] What are the steps to install VMware ESXi?
+
+## Concept 3: Virtual Machines and Components
+
+- [ ] [P1] What is a Virtual Machine? Explain its important components, including vCPU, vRAM, vNIC, VMDK and Guest OS.
+- [ ] [P1] What are the steps to create a VM and install a Guest OS in VMware ESXi?
+
+## Concept 4: Datastores and Virtual Storage
+
+- [ ] [P1] What is a Datastore? What is VMFS?
+
+## Concept 5: Virtual Networking
+
+- [ ] [P1] What is a Virtual Switch? Explain Standard vSwitch and Distributed vSwitch.
+
+## Concept 6: VM Snapshots, Clones and Templates
+
+- [ ] [P1] What is a VM Snapshot? How is it different from a Backup?
+- [ ] [P1] What is a VM Clone? What is a VM Template? Explain their differences and deployment.
+
+## Concept 7: VM Migration
+
+- [ ] [P1] What are vMotion and Storage vMotion and xv motion? Explain their differences, hot/cold migration and important prerequisites.
+
+## Concept 8: vCenter and VMware Cluster Management
+
+- [ ] [P2] What is vCenter? Why is it used?
+- [ ] [P2] What is a VMware Cluster? Explain its purpose, requirements and basic configuration.
+
+## Concept 9: VMware HA, FT and DRS
+
+- [ ] [P2] What is VMware HA? Explain its working during an ESXi host failure.
+- [ ] [P2] What is VMware Fault Tolerance (FT)? Explain its working.
+- [ ] [P2] What is VMware DRS? How does it manage resources across ESXi hosts?
+- [ ] [P2] What is the difference between HA, FT and DRS?
+
+---
+
+# 5. LINUX
+
+## Concept 1: Linux Fundamentals and Server Environment
+
+- [ ] [P1] What is Linux? Explain Linux as an Operating System and its role in a Server Environment.
+
+## Concept 2: Linux File and Directory Operations
+
+- [ ] [P1] Explain common Linux File and Directory Operations.
+- [ ] [P3] What is the difference between a Soft Link and a Hard Link?
+- [ ] [P3] How do you transfer files between Linux and Windows?
+
+## Concept 3: Linux Filesystem Hierarchy
+
+- [ ] [P1] Explain the Linux Filesystem Hierarchy and important directories.
+
+## Concept 4: Linux Permissions and Ownership
+
+- [ ] [P1] What are Linux File Permissions? Explain Read, Write, Execute, chmod and chown.
+
+## Concept 5: Linux Process and Service Management
+
+- [ ] [P1] What is Process Management in Linux?
+- [ ] [P2] What is Service Management in Linux? Explain systemctl.
+- [ ] [P2] What are Linux Run Levels and Systemd Targets?
+
+## Concept 6: Linux Booting Process
+
+- [ ] [P1] Explain the Linux Booting Process.
+
+## Concept 7: Disk Identification and Partition Management
+
+- [ ] [P1] How do you identify disks and manage partitions in Linux?
+
+## Concept 8: Linux Filesystem Creation and Mounting
+
+- [ ] [P1] What is a Linux Filesystem? Explain Filesystem Creation, Mounting and /etc/fstab.
+- [ ] [P1] df vs du
+
+## Concept 9: Linux Networking Fundamentals
+
+- [ ] [P2] Explain Linux Networking Fundamentals, including IP Address, MAC Address, Subnet Mask and Gateway.
+- [ ] [P2] What is the difference between Static and Dynamic IP Configuration? How do you configure a Static IP using nmcli?
+- [ ] [P2] What is DNS? Explain its role in Linux Networking.
+
+## Concept 10: Linux Kernel Modules
+
+- [ ] [P2] What is a Linux Kernel Module? Explain insmod and modprobe.
+
+## Concept 11: Linux Operating System Installation
+
+- [ ] [P2] What are the steps to install a Linux Operating System?
+
+---
+
+# 6. PYTHON AND PYTEST
+
+## A. CORE PYTHON
+
+### Concept 1: Python Data Types and Data Structures
+
+- [ ] [P1] What are the different built-in data types available in Python? Explain them with examples.
+- [ ] [P1] What is the difference between List, Tuple, Set and Dictionary?
+- [ ] [P1] What are dictionaries in Python? Explain important dictionary operations and methods such as get(), update(), pop(), keys(), values() and items().
+- [ ] [P2] What are some less commonly used Python built-in functions? Explain enumerate(), zip(), any(), all(), sorted(), isinstance() and id().
+
+### Concept 2: Mutability, Object References and Copying
+
+- [ ] [P1] What is the difference between mutable and immutable objects in Python? Give examples.
+- [ ] [P1] What is the difference between aliasing, shallow copy and deep copy? Explain with a nested-list example.
+- [ ] [P1] What is the difference between == and is operators in Python?
+
+### Concept 3: Python Memory Management
+
+- [ ] [P1] How does memory management work in Python? Explain memory allocation and deallocation.
+- [ ] [P1] What is reference counting? What is garbage collection? How does Python handle circular references?
+
+### Concept 4: Functions, Arguments and Scope
+
+- [ ] [P1] What is a function in Python? Explain parameters, arguments, positional arguments, keyword arguments, default arguments and variable scope.
+- [ ] [P1] What are *args and **kwargs? What is the difference between them? Explain argument packing and unpacking.
+- [ ] [P1] What is the difference between print() and return? Also explain break, continue and pass.
+
+### Concept 5: Lambda, Map, Filter and Reduce
+
+- [ ] [P1] What are lambda functions? Explain map(), filter() and reduce() with examples.
+
+### Concept 6: Iterables, Iterators and Generators
+
+- [ ] [P1] What is the difference between an iterable, iterator and generator? Explain iter(), next(), yield and return.
+
+### Concept 7: File Handling and Exception Handling
+
+- [ ] [P1] How do you handle files and exceptions in Python? Explain file modes, read(), write(), the with statement, try, except, else, finally and raise.
+
+### Concept 8: Decorators and Closures
+
+- [ ] [P2] What are decorators and closures in Python? Why do we use decorators?
+
+### Concept 9: Comprehensions
+
+- [ ] [P2] What are comprehensions in Python? Explain list, set and dictionary comprehensions.
+
+---
+
+## B. PYTHON OOP
+
+### Concept 1: OOP Fundamentals, Classes and Objects
+
+- [ ] [P1] What is Object-Oriented Programming? Why do we use OOP in Python test automation and storage validation?
+- [ ] [P1] What is a class and what is an object? Explain with an NVMe drive example.
+- [ ] [P1] What is self in Python?
+- [ ] [P1] What is the purpose of the __init__() method?
+- [ ] [P2] What is the difference between __new__() and __init__()?
+
+### Concept 2: Variables and Methods
+
+- [ ] [P1] What is the difference between instance variables and class variables?
+- [ ] [P1] What is the difference between instance methods, class methods and static methods?
+- [ ] [P2] What happens when you modify a class variable through a class name versus through an object?
+- [ ] [P2] What happens when a child class defines its own constructor? How do you initialize parent attributes?
+
+### Concept 3: Encapsulation and Access Control
+
+- [ ] [P1] What is encapsulation? Why is it important in Python?
+- [ ] [P1] How do you implement encapsulation in Python? Explain public, protected and private attributes, getters, setters and the @property decorator with a storage-device example.
+- [ ] [P3] What is name mangling in Python? Does it provide true private access?
+
+### Concept 4: Inheritance, Overriding and super()
+
+- [ ] [P1] What is inheritance? Why is it useful in a storage validation framework?
+- [ ] [P1] What is method overriding? Explain using StorageDevice, NVMeDrive and SASDrive.
+- [ ] [P1] What is super() in Python? Why and when do we use it?
+- [ ] [P2] What are the different types of inheritance in Python?
+- [ ] [P2] How does super() work in multiple inheritance? What is cooperative inheritance?
+- [ ] [P2] What is Method Resolution Order (MRO)? Why is it important?
+
+### Concept 5: Polymorphism and Duck Typing
+
+- [ ] [P1] What is polymorphism? Explain runtime polymorphism with a practical Python example.
+- [ ] [P1] What is duck typing? How can it help when validating different storage devices?
+
+### Concept 6: Abstraction and Abstract Classes
+
+- [ ] [P1] What is abstraction? Explain using an enterprise storage-device example.
+- [ ] [P1] What is an abstract class and an abstract method in Python? How do ABC and @abstractmethod help enforce a common interface?
+- [ ] [P1] What is the difference between encapsulation and abstraction?
+- [ ] [P2] Can an abstract class contain normal methods, constructors and multiple abstract methods?
+- [ ] [P2] Can an abstract method contain an implementation? How can a child class reuse that implementation using super()?
+
+### Concept 7: Composition and Inheritance Design
+
+- [ ] [P1] What is composition in Python? Explain using a StorageSystem containing a RAIDManager or HealthMonitor.
+- [ ] [P1] What is the difference between inheritance and composition? When would you use each in a storage validation framework?
+
+### Concept 8: Method Overloading and Operator Overloading
+
+- [ ] [P2] Does Python support traditional method overloading? How can you handle different arguments using default arguments, *args and **kwargs?
+- [ ] [P3] What is operator overloading? Explain __add__() using a storage-capacity example.
+
+---
+
+## C. PYTHON REGEX
+
+### Concept 1: Regex Matching and Searching
+
+- [ ] [P1] What is the difference between re.match(), re.search() and re.fullmatch()?
+
+### Concept 2: Finding Matches
+
+- [ ] [P1] What is the difference between re.findall() and re.finditer()?
+
+### Concept 3: Regex Patterns and Syntax
+
+- [ ] [P1] Explain regex character classes, quantifiers, groups, anchors and lookaheads with examples.
+- [ ] [P2] What is the difference between greedy and non-greedy matching in regular expressions?
+
+### Concept 4: Regex Validation
+
+- [ ] [P1] How do you use regular expressions for input validation? Explain the basic principles of mobile-number, email, MAC-address and IPv4-address validation.
+
+### Concept 5: Regex Extraction and Replacement
+
+- [ ] [P2] Explain re.sub() and re.split(). How do you extract and replace patterns in text?
+
+---
+
+## D. PYTEST
+
+### Concept 1: Pytest Fundamentals and Test Discovery
+
+- [ ] [P1] What is pytest? Why would you use it for storage-device validation?
+- [ ] [P1] How does pytest identify test files and test functions?
+- [ ] [P1] What is an assertion in pytest? How do you validate expected and actual results?
+
+### Concept 2: Fixtures and Resource Initialization
+
+- [ ] [P1] What is a pytest fixture? Why do we use fixtures?
+- [ ] [P1] How do you create and use a pytest fixture to initialize an NVMe drive object?
+- [ ] [P1] What are the different fixture scopes in pytest?
+- [ ] [P1] How do setup and teardown work in pytest? Explain using yield in a fixture.
+- [ ] [P2] What is an autouse fixture? When would you use it?
+
+### Concept 3: Test Parameterization and Exception Validation
+
+- [ ] [P1] What is parameterization in pytest? How would you test NVMe, SAS and SATA devices using @pytest.mark.parametrize?
+- [ ] [P1] How do you test exceptions in pytest using pytest.raises()?
+
+### Concept 4: Pytest Configuration and Shared Fixtures
+
+- [ ] [P2] What is conftest.py? Why is it useful in a larger test automation framework?
+
+### Concept 5: Pytest Markers and Test Selection
+
+- [ ] [P2] What are pytest markers? Explain skip, skipif and xfail.
+
+### Concept 6: Pytest Reports
+
+- [ ] [P2] How do you generate and use pytest reports, such as JUnit XML reports?
+
+---
+
+## E. PYTEST FRAMEWORK EXPLANATION
+
+- [ ] Explain the complete directory structure of your Python Pytest automation framework.
+- [ ] Explain the responsibilities of devices/, tests/, utils/, conftest.py, logs/ and reports/.
+- [ ] Explain how fixtures initialize the test environment and provide resources to test functions.
+- [ ] Explain the complete Pytest execution flow, starting from test discovery through setup, test execution, assertions and teardown.
+- [ ] Explain how logging, failure investigation and test reports are handled.
+- [ ] Explain how you would maintain test independence and organize a larger storage validation automation framework.
+
+---
+
+# 7. SEPARATE CODING PREPARATION
+
+## A. Python String-Based Problems
+
+- [ ] Palindrome checking.
+- [ ] Anagram checking.
+- [ ] Character-frequency counting.
+- [ ] Duplicate character removal.
+- [ ] First non-repeating character.
+
+## B. Python List and Number-Based Problems
+
+- [ ] Maximum and minimum values.
+- [ ] Second-highest distinct value.
+- [ ] List sorting and merging.
+- [ ] Number-based logic.
+- [ ] Searching and filtering.
+
+## C. Python Dictionary Problems
+
+- [ ] Dictionary frequency counting.
+- [ ] Nested dictionary processing.
+- [ ] Flattening nested dictionaries.
+
+## D. Python File Handling and Log Analysis
+
+- [ ] Reading log files.
+- [ ] Finding errors and counting occurrences.
+
+## E. Python OOP Coding
+
+- [ ] Create classes and objects.
+- [ ] Implement encapsulation.
+- [ ] Use @property and setters.
+- [ ] Implement inheritance.
+- [ ] Demonstrate method overriding.
+- [ ] Use super().
+- [ ] Implement class, instance and static methods.
+- [ ] Implement abstract classes.
+- [ ] Demonstrate polymorphism and composition.
+
+## F. Python Regex Coding
+
+- [ ] Indian mobile-number validation.
+- [ ] Email validation.
+- [ ] MAC-address validation.
+- [ ] IPv4-address validation.
+- [ ] URL validation.
+- [ ] Password-strength validation.
+- [ ] Extract numbers and dates from strings.
+- [ ] Extract device names and firmware versions.
+
+---
 # 1. STORAGE
 
 ## PRIORITY 1 — ESSENTIAL
