@@ -288,4 +288,371 @@ Finally, we prepare the Test Execution Report containing the test results, defec
 
 ---
 
+### Priority 2
+
+## Q1. What is SDLC? Explain its stages.
+
+**Answer:**
+
+SDLC stands for **Software Development Life Cycle**. It is the complete process followed by an organization to develop, release and maintain a software product.
+
+**Stages of SDLC:**
+
+1. **Idea:** Identify and analyse the product requirements or idea.
+2. **Design:** Architects and designers prepare the product architecture and design.
+3. **Coding:** Developers implement the design by writing code.
+4. **Testing:** Testers verify the product against requirements and identify defects.
+5. **Release:** The tested and approved product is released to customers.
+6. **Support:** The support team helps customers resolve product-related issues after release.
+7. **End of Life (EOL):** The product reaches the end of its supported life, and further development or support may stop.
+
+**SDLC Flow:**
+
+Idea → Design → Coding → Testing → Release → Support → End of Life (EOL)
+
+---
+
+## Q2. What is STLC? Explain its stages and difference from SDLC.
+
+**Answer:**
+
+STLC stands for **Software Testing Life Cycle**. It is the structured process followed by the testing team to plan, design, execute and report software testing activities.
+
+**Stages of STLC:**
+
+1. **Requirement Analysis:** Testers study customer requirements, identify testable functionality and clarify doubts.
+2. **Test Planning:** Decide the testing scope, approach, resources, schedule and estimation.
+3. **Test Design:** Prepare test scenarios, test cases, test data and expected results.
+4. **Test Environment Setup:** Prepare the required hardware and software environment for testing.
+5. **Test Execution:** Execute test cases, compare actual results with expected results and report defects.
+6. **Test Reporting:** Prepare test reports containing execution results, defects raised and overall testing status.
+
+**STLC Flow:**
+
+Requirement Analysis → Test Planning → Test Design → Test Environment Setup → Test Execution → Test Reporting
+
+**Difference between SDLC and STLC:**
+
+| SDLC | STLC |
+|---|---|
+| Software Development Life Cycle | Software Testing Life Cycle |
+| Focuses on developing and maintaining the software product. | Focuses on testing the software product. |
+| Includes idea, design, coding, testing, release and support. | Includes requirement analysis, planning, design, environment setup, execution and reporting. |
+| Involves developers, testers and other teams. | Primarily describes testing team activities. |
+| Produces a software product. | Produces test results, defect reports and quality evidence. |
+
+**Example:** In SDLC, a storage management application is developed and released. In STLC, testers analyse its requirements, prepare test cases, configure the test environment, execute tests and report defects.
+
+---
+
+## Q3. What is the Bug Life Cycle?
+
+**Answer:**
+
+A Bug Life Cycle describes the different stages a defect passes through from the time it is reported until it is resolved and closed.
+
+**Stages of Bug Life Cycle:**
+
+1. **New:** When a tester identifies a defect and reports it, the bug is assigned the New status.
+2. **Open:** The defect is reviewed and accepted for investigation.
+3. **Assigned:** The defect is assigned to the concerned developer.
+4. **In Progress:** The developer starts investigating and fixing the defect.
+5. **Fixed:** The developer fixes the defect and provides an updated build.
+6. **Tester Verification:** The tester executes the previously failed test case to verify the fix.
+7. **Closed:** If the defect is successfully fixed, the tester closes it.
+8. **Reopened:** If the defect still exists after the fix, the tester reopens it and assigns it back to the developer.
+
+Other possible bug resolutions include Duplicate, Invalid, Cannot Reproduce, Deferred and Won't Fix.
+
+**Bug Life Cycle Flow:**
+
+New → Open → Assigned → In Progress → Fixed → Tester Verification → Closed
+
+If the defect is not fixed, it moves to Reopened and is assigned back to the developer.
+
+---
+
+## Q4. What is a Bug Report? What is Bug Configuration?
+
+**Answer:**
+
+**Bug Report:**
+
+A Bug Report is a documented description of an identified defect. It provides the information required by the development team to understand, reproduce and investigate the issue.
+
+Important fields in a Bug Report include:
+
+1. **Bug ID:** Unique identification number of the defect.
+2. **Summary:** Brief description of the issue.
+3. **Description:** Detailed explanation of the defect.
+4. **Steps to Reproduce:** Steps required to reproduce the issue.
+5. **Environment:** Hardware and software environment in which the issue occurred.
+6. **Expected Result:** Behaviour expected from the product.
+7. **Actual Result:** Behaviour observed during testing.
+8. **Severity and Priority:** Impact of the defect and urgency of fixing it.
+9. **Attachments:** Logs, screenshots and other supporting evidence.
+
+**Bug Configuration:**
+
+Bug Configuration means recording the exact hardware and software configuration in which the defect occurred. It helps developers reproduce the issue and identify its root cause.
+
+In Storage QA, bug configuration may include:
+
+- Server model and hardware configuration.
+- BIOS, BMC and CPLD versions.
+- SSD/HDD model and firmware version.
+- RAID controller and firmware version.
+- Operating System and Kernel version.
+- Driver versions.
+- Storage and network configuration.
+
+**Difference:** A Bug Report documents the defect, whereas Bug Configuration records the specific environment and configuration in which the defect was observed.
+
+---
+
+## Q5. What is the Difference Between Severity and Priority?
+
+**Answer:**
+
+**Severity** indicates how seriously a defect affects the functionality or operation of a product. It is mainly based on the technical and functional impact of the defect.
+
+**Priority** indicates how urgently a defect needs to be fixed. It is mainly based on business impact and release requirements.
+
+**Difference between Severity and Priority:**
+
+| Severity | Priority |
+|---|---|
+| Indicates the impact of the defect. | Indicates the urgency of fixing the defect. |
+| Mainly based on technical and functional impact. | Mainly based on business and release requirements. |
+| Helps understand how serious a defect is. | Helps decide the order in which defects should be fixed. |
+
+**Examples:**
+
+1. **High Severity – High Priority:** A production storage system loses access to critical data.
+2. **Low Severity – Low Priority:** A minor spelling mistake appears on a rarely used screen.
+3. **Low Severity – High Priority:** An incorrect company logo appears on the homepage before a major product launch.
+4. **High Severity – Low Priority:** A serious failure occurs in a rarely used legacy feature that is scheduled for retirement, so its fix can be deferred.
+
+**Remember:** Severity describes the impact of a defect, whereas Priority describes how urgently it needs to be fixed.
+
+---
+
+## Q6. What is Agile Methodology?
+
+**Answer:**
+
+Agile is an iterative and incremental approach to software development in which the product is developed in small cycles through continuous collaboration between the development team and customers.
+
+In Agile, customer requirements and feedback are considered throughout the development process. Unlike the traditional sequential approach, coding and testing activities happen in parallel, and the product is developed and delivered incrementally.
+
+**Main Characteristics of Agile:**
+
+1. Development happens in small iterations.
+2. Continuous collaboration between customers and the development team.
+3. Customer feedback is considered throughout development.
+4. Coding and testing happen in parallel.
+5. Changes in requirements can be handled during development.
+6. Working software is delivered incrementally.
+
+Agile helps teams deliver working software continuously and adapt to changing customer requirements.
+
+---
+
+## Q7. What is Scrum? Explain Scrum Terminology and Sprint Planning.
+
+**Answer:**
+
+Scrum is an Agile framework that provides a structured approach for developing and delivering software through fixed-duration iterations called Sprints.
+
+It defines a set of roles, events and work items that help teams plan tasks, collaborate and track development progress.
+
+**Important Scrum Terminology:**
+
+1. **Epic:** A large requirement or functionality that can be divided into multiple User Stories.
+
+2. **Sprint:** A fixed duration of time, usually 2–3 weeks, during which the team works on assigned tasks.
+
+3. **User Story:** A requirement that describes the type of functionality or work to be completed from the user's perspective.
+
+4. **Subtask:** A smaller task created under a User Story to divide the assigned work among team members.
+
+5. **Backlog:** A collection of remaining work items that can be considered for future Sprints.
+
+6. **Story Points:** A relative estimation of the effort and complexity involved in completing a User Story.
+
+7. **Scrum Master:** Facilitates Scrum activities, conducts Scrum meetings and helps the team follow the Scrum process.
+
+**Important Scrum Meetings:**
+
+1. **Sprint Planning:** A meeting conducted before starting a Sprint to discuss and plan the work to be completed.
+2. **Daily Scrum (Daily Stand-up):** A short daily meeting where team members discuss work progress and any issues or blockers.
+3. **Sprint Review:** A meeting conducted at the end of a Sprint to review the completed work and collect feedback from stakeholders.
+4. **Sprint Retrospective:** A meeting conducted after the Sprint to discuss what went well, what went wrong and what improvements are needed for the next Sprint.
+
+**Sprint Planning Process:**
+
+1. Review and select the required User Stories from the Backlog.
+2. Create subtasks for the selected User Stories.
+3. Start working on the assigned subtasks.
+4. Update the subtasks based on work progress.
+5. Complete and close the subtasks.
+6. Close the User Stories once the required work is completed.
+
+Scrum helps teams organize their work, track progress and deliver software incrementally through continuous collaboration.
+
+---
+
+## Q8. What is Performance Testing? Explain Load Testing, Stress Testing and Scalability Testing.
+
+**Answer:**
+
+Performance Testing is a type of Non-Functional Testing used to evaluate how a system performs under different workloads and operating conditions.
+
+In Storage QA, we commonly measure the following performance metrics:
+
+1. **IOPS:** Number of input/output operations performed per second.
+2. **Throughput:** Amount of data transferred per second.
+3. **Latency:** Time taken to complete an I/O operation.
+
+**Types of Performance Testing:**
+
+1. **Load Testing:** Checks whether the product can handle the expected workload within its supported operating limits.
+
+2. **Stress Testing:** Checks how the product behaves when the workload exceeds normal or specified operating limits. It helps evaluate system stability and recovery.
+
+3. **Scalability Testing:** Checks how effectively the system handles increasing workloads, users, data or resources.
+
+**Difference:**
+
+| Load Testing | Stress Testing | Scalability Testing |
+|---|---|---|
+| Tests expected workloads. | Tests beyond normal workload limits. | Tests increasing workloads or resources. |
+| Checks whether performance requirements are met. | Checks system stability and recovery under excessive workloads. | Checks how performance changes as the system grows. |
+
+**Remember:** Load Testing checks expected workloads, Stress Testing checks behaviour under excessive workloads, and Scalability Testing checks how the system performs as workloads or resources increase.
+
+---
+
+### Priority 3
+
+## Q1. What is the difference between White Box, Black Box and Grey Box Testing?
+
+**Answer:**
+
+White Box, Black Box and Grey Box Testing are different testing methods used to identify issues or defects in software code and product functionality.
+
+**1. White Box Testing:**
+
+White Box Testing is a method of testing used to find issues or bugs in the software code by examining its internal logic and implementation.
+
+The tester must have knowledge of the developer's code.
+
+**2. Black Box Testing:**
+
+Black Box Testing is a method of testing used to find issues or bugs in software functionality without requiring knowledge of the internal source code.
+
+The tester focuses on the product functionality by providing inputs and verifying the expected outputs.
+
+**3. Grey Box Testing:**
+
+Grey Box Testing is a method of testing used to find issues in both the software code and product functionality.
+
+The tester should have knowledge of both the internal code and product functionality.
+
+**Difference:**
+
+| White Box Testing | Black Box Testing | Grey Box Testing |
+|---|---|---|
+| Requires knowledge of internal code and logic. | Does not require knowledge of internal source code. | Requires partial knowledge of internal code and design. |
+| Focuses on internal code and program flow. | Focuses on external product functionality. | Focuses on both internal implementation and external functionality. |
+| Requires programming knowledge. | Mainly requires knowledge of product requirements and functionality. | Requires knowledge of both code and product functionality. |
+
+---
+
+## Q2. What is Equivalence Partitioning?
+
+**Answer:**
+
+Equivalence Partitioning is a test case design technique in which we divide the input values into different groups or partitions that are expected to behave similarly.
+
+Instead of testing every possible input value, we select representative values from each partition and design test cases.
+
+**Example:**
+
+Suppose a password must contain a minimum of 8 characters and a maximum of 15 characters.
+
+We divide the inputs into three partitions:
+
+| Partition | Input Length | Expected Result |
+|---|---|---|
+| Below Valid Range | Less than 8 characters | Invalid |
+| Valid Range | 8–15 characters | Valid |
+| Above Valid Range | More than 15 characters | Invalid |
+
+We can select representative values such as 6, 10 and 17 characters from these partitions for testing.
+
+**Purpose:** Equivalence Partitioning reduces the number of test cases while providing effective input coverage.
+
+---
+
+## Q3. What is Boundary Value Analysis?
+
+**Answer:**
+
+Boundary Value Analysis is a test case design technique in which we test the boundary values of supported inputs to identify defects.
+
+**Example:**
+
+Suppose a password must contain a minimum of 8 characters and a maximum of 15 characters.
+
+We test the values around both boundaries:
+
+| Boundary | Test Values | Expected Result |
+|---|---|---|
+| Minimum (8) | 7, 8, 9 | Invalid, Valid, Valid |
+| Maximum (15) | 14, 15, 16 | Valid, Valid, Invalid |
+
+**Purpose:** Boundary Value Analysis helps identify defects that occur at the limits of an input range.
+
+---
+
+## Q4. What is Error Guessing?
+
+**Answer:**
+
+Error Guessing is a test case design technique in which testers use their previous experience and knowledge of the product to guess possible errors and prepare test cases.
+
+**Example:**
+
+Suppose a tester has previously worked on RAID functionality. Based on that experience, the tester can guess possible issues while testing RAID creation, such as creating a RAID group with fewer than the required minimum number of drives.
+
+**Purpose:** Error Guessing helps identify defects based on the tester's experience and knowledge of the product.
+
+---
+
+## Q5. What is RTM? Explain Entry Criteria and Exit Criteria.
+
+**Answer:**
+
+**1. RTM (Requirement Traceability Matrix):**
+
+RTM stands for **Requirement Traceability Matrix**. It is a document that maps requirements to their corresponding test cases and helps track their testing status.
+
+It helps testers identify whether all requirements are covered by test cases and verify that the required functionality has been tested.
+
+**2. Entry Criteria:**
+
+Entry Criteria are the conditions that must be satisfied before starting the testing process.
+
+**Example:** Successful installation of a build in the testing environment is an entry criterion for starting testing.
+
+**3. Exit Criteria:**
+
+Exit Criteria are the conditions that must be satisfied before stopping the testing process.
+
+**Example:** When the product is free of bugs, testing can be stopped. The testing team verifies whether the required exit criteria have been met before completing testing.
+
+---
+
+
 
