@@ -256,4 +256,185 @@ For example, suppose a VM is running on ESXi Host 1 using Datastore 1. We can us
 
 ---
 
+### Priority-2
+
+## Q1. What is vCenter? Why is it used?
+
+**Answer:**
+
+vCenter Server is VMware's centralized management platform used to manage multiple ESXi hosts and their virtual infrastructure from a single interface.
+
+In an enterprise environment, managing multiple ESXi hosts individually becomes difficult because administrators need to connect to each host separately to perform management operations. To solve this problem, VMware provides vCenter, which allows administrators to connect and manage multiple ESXi hosts centrally.
+
+We can access vCenter through a web browser using its management IP address or hostname. This opens the vSphere Client interface, where we log in using authorized credentials.
+
+Using vCenter, we can manage:
+
+1. **ESXi Hosts:** Add, monitor and manage multiple ESXi hosts.
+2. **Virtual Machines:** Create, configure, power on, power off and migrate VMs.
+3. **Clusters:** Group multiple ESXi hosts for centralized management.
+4. **Datastores:** View and manage storage resources used by virtual machines.
+5. **Virtual Networking:** Manage virtual switches and network configurations.
+6. **HA, FT and DRS:** Configure High Availability, Fault Tolerance and Distributed Resource Scheduler.
+
+The main difference is that **ESXi is the hypervisor responsible for running virtual machines, whereas vCenter centrally manages multiple ESXi hosts and their virtual infrastructure.**
+
+If vCenter becomes unavailable, existing virtual machines generally continue running because they execute on ESXi hosts. However, centralized management through vCenter becomes unavailable.
+
+---
+
+## Q2. What is a VMware Cluster? Explain its purpose, requirements and basic configuration.
+
+**Answer:**
+
+A VMware Cluster is a logical group of multiple ESXi hosts managed through vCenter. It allows administrators to manage multiple ESXi hosts together and provides centralized resource and availability management.
+
+**Purpose of a VMware Cluster:**
+
+1. **High Availability (HA):** If an ESXi host fails, HA helps restart the affected virtual machines on another healthy ESXi host in the cluster.
+2. **Resource Management (DRS):** DRS helps distribute virtual machine workloads across ESXi hosts based on available CPU and memory resources.
+3. **Centralized Management:** It allows administrators to manage multiple ESXi hosts together through vCenter.
+
+**Requirements for Creating a Cluster:**
+
+1. **Compatible ESXi Hosts:** Multiple ESXi hosts with compatible hardware and supported configurations.
+2. **Management Network:** Network connectivity between vCenter and all participating ESXi hosts.
+3. **vMotion Network:** Proper network connectivity between ESXi hosts for virtual machine migration.
+4. **Shared Storage:** Common storage accessible by multiple ESXi hosts so they can access the same virtual machine files.
+5. **Sufficient Resources:** Adequate CPU and memory resources to run virtual machines and handle workloads during host failures.
+
+**Basic Cluster Configuration:**
+
+1. Install and configure ESXi on multiple physical servers.
+2. Deploy vCenter Server and log in through the vSphere Client.
+3. Create a Datacenter in vCenter. A Datacenter is a logical container used to organize the virtual infrastructure.
+4. Create a Cluster inside the Datacenter.
+5. Add the required ESXi hosts to the cluster using their management IP addresses and credentials.
+6. Configure the required networking and shared storage access across the hosts.
+7. Enable HA and DRS based on the requirements and verify the cluster configuration.
+
+A VMware Cluster helps improve resource utilization, availability and centralized management across multiple ESXi hosts.
+
+---
+
+## Q3. What is VMware HA? Explain its working during an ESXi host failure.
+
+**Answer:**
+
+HA stands for **High Availability**. VMware HA is a feature that helps maintain the availability of virtual machines when an ESXi host fails.
+
+It is configured at the cluster level through vCenter. Its main purpose is to automatically restart affected virtual machines on another healthy ESXi host in the same cluster.
+
+**Working of VMware HA during an ESXi Host Failure:**
+
+1. **Host Monitoring:** HA uses FDM (Fault Domain Manager) agents to monitor the availability of ESXi hosts.
+2. **Network Heartbeat:** ESXi hosts exchange heartbeat signals through the management network to monitor each other's availability.
+3. **Datastore Heartbeat:** If a host stops sending network heartbeats, datastore heartbeat information helps determine whether the host has actually failed or only lost network connectivity.
+4. **Failure Detection:** Once HA determines that an ESXi host has failed, it identifies the virtual machines running on that host.
+5. **VM Restart:** HA selects another healthy ESXi host with sufficient available resources and restarts the affected virtual machines.
+6. **Restore Availability:** Once the VMs restart and their Guest OS boots successfully, the applications and services become available again.
+
+**Important:** HA does not provide uninterrupted VM execution. It restarts the affected VMs on another ESXi host, so some downtime occurs during the restart process.
+
+The main purpose of VMware HA is to reduce VM downtime and maintain service availability during ESXi host failures.
+
+---
+
+## Q4. What is VMware Fault Tolerance (FT)? Explain its working.
+
+**Answer:**
+
+FT stands for **Fault Tolerance**. VMware FT is a feature that provides continuous protection for supported virtual machines against eligible ESXi host failures.
+
+It works by maintaining two synchronized instances of the same virtual machine on two different ESXi hosts.
+
+They are:
+
+1. **Primary VM:** Runs the actual workload.
+2. **Secondary VM:** Runs on another ESXi host and remains synchronized with the Primary VM.
+
+**Working of VMware FT:**
+
+1. The Primary VM runs the workload on one ESXi host.
+2. The Secondary VM runs on another ESXi host and stays synchronized with the Primary VM through the FT logging network.
+3. If the Primary ESXi host fails, the Secondary VM automatically takes over and becomes the new Primary VM.
+4. VMware FT creates a new Secondary VM on another suitable ESXi host to restore redundancy.
+
+**Important:** Unlike HA, which restarts the affected VM on another ESXi host, FT uses a synchronized Secondary VM to continue execution without the normal VM restart interruption.
+
+VMware FT helps provide continuous protection and minimize downtime for supported virtual machines during eligible host failures.
+
+---
+
+## Q5. What is VMware DRS? How does it manage resources across ESXi hosts?
+
+**Answer:**
+
+DRS stands for **Distributed Resource Scheduler**. It is a VMware cluster feature used to manage CPU and memory resource distribution across multiple ESXi hosts.
+
+Its main purpose is to distribute virtual machine workloads efficiently and avoid resource imbalance across ESXi hosts.
+
+**Working of DRS:**
+
+1. **Resource Monitoring:** DRS monitors CPU and memory availability and virtual machine resource demands across the ESXi hosts in a cluster.
+2. **Identify Imbalance:** It identifies overloaded hosts and hosts that have sufficient available resources.
+3. **Migration Recommendation:** It identifies suitable virtual machines that can be moved from an overloaded host to another host with available resources.
+4. **VM Migration:** Depending on its automation level, DRS can recommend or automatically migrate virtual machines between ESXi hosts using vMotion.
+
+This helps improve resource utilization and workload distribution across the cluster.
+
+DRS provides three automation levels: Manual, Partially Automated and Fully Automated.
+
+---
+
+## Q6. What is the Difference Between VMware HA, FT and DRS?
+
+**Answer:**
+
+HA stands for **High Availability**, FT stands for **Fault Tolerance**, and DRS stands for **Distributed Resource Scheduler**.
+
+All three are VMware features used in virtualized environments, but their main responsibilities are different.
+
+1. **HA (High Availability):** Its main purpose is to maintain virtual machine availability during an eligible ESXi host failure. It detects the host failure and restarts the affected VMs on another healthy ESXi host in the same cluster.
+
+2. **FT (Fault Tolerance):** It provides continuous protection for supported virtual machines by maintaining synchronized Primary and Secondary VMs on different ESXi hosts. If the Primary host fails, the Secondary VM takes over without the normal VM restart interruption.
+
+3. **DRS (Distributed Resource Scheduler):** Its main purpose is to manage CPU and memory resource distribution across ESXi hosts in a cluster. It monitors resource utilization and can recommend or automatically migrate VMs between hosts using vMotion to improve workload distribution.
+
+**Main Differences:**
+
+| Feature | HA | FT | DRS |
+|---|---|---|---|
+| Main Purpose | VM Availability | Continuous VM Protection | Resource Distribution |
+| Working | Restarts affected VMs | Secondary VM takes over | Migrates VMs using vMotion |
+| Trigger | Eligible host failure | Eligible host failure | Resource imbalance |
+| Configuration | Cluster Level | Individual VM Level | Cluster Level |
+
+---
+
+## Q7. What are the Steps to Install VMware ESXi Using BMC Virtual Media?
+
+**Answer:**
+
+We can install VMware ESXi remotely on a physical server using BMC Virtual Media without requiring a physical bootable USB.
+
+The installation steps are:
+
+1. Download the required VMware ESXi ISO image from the official source.
+2. Identify the server's BMC IP address and log in through a web browser using authorized credentials.
+3. Open the Remote Console and navigate to the Virtual Media section.
+4. Select the Virtual CD/DVD option, browse and select the downloaded ESXi ISO image, and mount it.
+5. Restart the server and enter the Boot Menu.
+6. Select the virtual CD/DVD device as the boot device. The server will boot from the mounted ISO image.
+7. When the ESXi installation screen appears, press Enter and accept the license agreement.
+8. Select the installation disk, configure the keyboard layout and set the root password.
+9. Review the installation settings, confirm and start the installation.
+10. Once the installation completes, disconnect or unmount the virtual media through BMC and reboot the server.
+11. Verify that ESXi boots successfully from the installed disk.
+12. Configure the ESXi management network using DCUI, if required, and verify connectivity through its management IP address.
+
+This method allows administrators to install VMware ESXi remotely without physically accessing the server.
+
+---
+
 
