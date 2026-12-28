@@ -1,841 +1,714 @@
-# MASTER MOCK PREPARATION SYLLABUS
+# FINAL HOURLY STUDY AND REVISION SCHEDULE
+## 16-Hour Schedule — All Subjects with Pytest Integration
+
 ---
 
 # HOUR 1 — 12:30 PM to 1:30 PM
 
-### NEW LEARNING — LINUX P1 (2 QUESTIONS)
+## NEW LEARNING — LINUX P1 (2 QUESTIONS)
 
-1. [ ] What is Linux? Explain Linux as an Operating System and its role in a Server Environment.
-2. [ ] Explain common Linux File and Directory Operations.
+1. What is Linux? Explain Linux as an Operating System and its role in a Server Environment.
+   - Linux P1 — Q1
 
-### REVISION — VIRTUALIZATION P1 (8 QUESTIONS)
+2. Explain common Linux File and Directory Operations.
+   - Linux P1 — Q2
 
-1. [ ] What is Virtualization? Explain its purpose, benefits and limitations.
-2. [ ] What is a Hypervisor? Explain Type 1 and Type 2 Hypervisors and their differences.
-3. [ ] What is VMware ESXi? Explain its Bare-Metal Architecture.
-4. [ ] What is a Virtual Machine? Explain its important components, including vCPU, vRAM, vNIC, VMDK and Guest OS.
-5. [ ] What is a Datastore? What is VMFS?
-6. [ ] What is a Virtual Switch? Explain Standard vSwitch and Distributed vSwitch.
-7. [ ] What are the steps to create a VM and install a Guest OS in VMware ESXi?
-8. [ ] What is a VM Snapshot? How is it different from a Backup?
+## REVISION — VIRTUALIZATION P1 (8 QUESTIONS)
+
+1. What is Virtualization? Explain its purpose, benefits and limitations.
+   - Virtualization P1 — Q1
+
+2. What is a Hypervisor? Explain Type 1 and Type 2 Hypervisors and their differences.
+   - Virtualization P1 — Q2
+
+3. What is VMware ESXi? Explain its Bare-Metal Architecture.
+   - Virtualization P1 — Q3
+
+4. What is a Virtual Machine? Explain its important components, including vCPU, vRAM, vNIC, VMDK and Guest OS.
+   - Virtualization P1 — Q4
+
+5. What is a Datastore? What is VMFS?
+   - Virtualization P1 — Q5
+
+6. What is a Virtual Switch? Explain Standard vSwitch and Distributed vSwitch.
+   - Virtualization P1 — Q6
+
+7. What are the steps to create a VM and install a Guest OS in VMware ESXi?
+   - Virtualization P1 — Q7
+
+8. What is a VM Snapshot? How is it different from a Backup?
+   - Virtualization P1 — Q8
 
 ---
 
 # HOUR 2 — 1:30 PM to 2:30 PM
 
-### NEW LEARNING — LINUX P1 (2 QUESTIONS)
+## NEW LEARNING — LINUX P1 (2 QUESTIONS)
 
-3. [ ] Explain the Linux Filesystem Hierarchy and important directories.
-4. [ ] What are Linux File Permissions? Explain Read, Write, Execute, chmod and chown.
+1. Explain the Linux Filesystem Hierarchy and important directories.
+   - Linux P1 — Q3
 
-### REVISION — VIRTUALIZATION P1 + TESTING P1 (8 QUESTIONS)
+2. What are Linux File Permissions? Explain Read, Write, Execute, chmod and chown.
+   - Linux P1 — Q4
 
-**Virtualization P1**
+## REVISION — VIRTUALIZATION P1 + TESTING P1 (8 QUESTIONS)
 
-9. [ ] What is a VM Clone? What is a VM Template? Explain their differences and deployment.
-10. [ ] What are vMotion and Storage vMotion and xv motion? Explain their differences, hot/cold migration and important prerequisites.
+### Virtualization P1
 
-**Testing P1**
+1. What is a VM Clone? What is a VM Template? Explain their differences and deployment.
+   - Virtualization P1 — Q9
 
-1. [ ] What is Software Testing? Why is it important?
-2. [ ] What is the difference between Manual Testing and Automation Testing?
-3. [ ] Explain the Software Testing Workflow from Requirement Analysis to Test Reporting. Include Test Planning, Test Design, Test Environment, Test Plan, Test Suite and Test Cycle.
-4. [ ] What is the difference between a Test Scenario and a Test Case? Explain Test Case Design and its important fields.
-5. [ ] What is the difference between Functional and Non-Functional Testing? Explain important testing levels and types.
-6. [ ] What is Smoke Testing? What is Sanity Testing? Explain their differences.
+2. What are vMotion and Storage vMotion? Explain their differences, hot/cold migration and important prerequisites.
+   - Virtualization P1 — Q10
+
+### Testing P1
+
+3. What is Software Testing? Why is it important?
+   - Testing P1 — Q1
+
+4. What is the difference between Manual Testing and Automation Testing?
+   - Testing P1 — Q2
+
+5. Explain the Software Testing Workflow from Requirement Analysis to Test Reporting. Include Test Planning, Test Design, Test Environment, Test Plan, Test Suite and Test Cycle.
+   - Testing P1 — Q3
+
+6. What is the difference between a Test Scenario and a Test Case? Explain Test Case Design and its important fields.
+   - Testing P1 — Q4
+
+7. What is the difference between Functional and Non-Functional Testing? Explain important testing levels and types.
+   - Testing P1 — Q5
+
+8. What is Smoke Testing? What is Sanity Testing? Explain their differences.
+   - Testing P1 — Q6
 
 ---
 
 # HOUR 3 — 2:30 PM to 3:30 PM
 
-### NEW LEARNING — LINUX P1 (2 QUESTIONS)
+## NEW LEARNING — LINUX P1 (2 QUESTIONS)
 
-5. [ ] What is Process Management in Linux?
-6. [ ] Explain the Linux Booting Process.
+1. What is Process Management in Linux?
+   - Linux P1 — Q5
 
-### REVISION — TESTING P1 + SERVERS P1 (8 QUESTIONS)
+2. Explain the Linux Booting Process.
+   - Linux P1 — Q6
 
-**Testing P1**
+## REVISION — TESTING P1 + SERVERS P1 (8 QUESTIONS)
 
-7. [ ] What is Regression Testing? What is Retesting? Explain their differences.
-8. [ ] Explain the Release Testing Scenario, including Build, DUT, SUT, Test Execution, Pass/Fail results and Defect Reporting.
+### Testing P1
 
-**Servers P1**
+1. What is Regression Testing? What is Retesting? Explain their differences.
+   - Testing P1 — Q7
 
-1. [ ] What is a Server? How is it different from a Desktop Computer? Explain Rack, Tower and Blade Servers.
-2. [ ] Explain the Architecture and Major Physical Components of an Enterprise Server.
-3. [ ] Explain CPU Architecture and the functions of the CPU, Cores, Threads, Sockets and Cache.
-4. [ ] Explain the basic role of RAM and ROM in a server.
-5. [ ] What is BIOS? What is the difference between BIOS and UEFI?
-6. [ ] What is POST? Explain its role during server startup.
+2. Explain the Release Testing Scenario, including Build, DUT, SUT, Test Execution, Pass/Fail results and Defect Reporting.
+   - Testing P1 — Q8
 
----
+### Servers P1
 
-# HOUR 4 — 3:30 PM to 4:30 PM
+3. What is a Server? How is it different from a Desktop Computer? Explain Rack, Tower and Blade Servers.
+   - Servers P1 — Q1
 
-### NEW LEARNING — LINUX P1 (2 QUESTIONS)
+4. Explain the Architecture and Major Physical Components of an Enterprise Server.
+   - Servers P1 — Q2
 
-7. [ ] How do you identify disks and manage partitions in Linux?
-8. [ ] What is a Linux Filesystem? Explain Filesystem Creation, Mounting and /etc/fstab.
+5. Explain CPU Architecture and the functions of the CPU, Cores, Threads, Sockets and Cache.
+   - Servers P1 — Q3
 
-### REVISION — SERVERS P1/P3 + TESTING P2 (8 QUESTIONS)
+6. Explain the basic role of RAM and ROM in a server.
+   - Servers P1 — Q4
 
-**Servers P1**
+7. What is BIOS? What is the difference between BIOS and UEFI?
+   - Servers P1 — Q5
 
-7. [ ] What is a BMC? Explain its responsibilities and how it differs from BIOS/UEFI.
-8. [ ] What is a Backplane? Explain Drive Bays and Server Storage Connectivity.
-9. [ ] What is a PSU? Explain AC and DC power and the purpose of redundant PSUs.
-10. [ ] What is Firmware? Explain the difference between Firmware, Software and Device Drivers.
-11. [ ] What is CPLD? Explain its role in server hardware.
-
-**Servers P3**
-
-1. [ ] What is the difference between a Microprocessor and a Microcontroller?
-2. [ ] What is the difference between PCI and PCI-X?
-
-**Testing P2**
-
-1. [ ] What is SDLC? Explain its stages.
+8. What is POST? Explain its role during server startup.
+   - Servers P1 — Q6
 
 ---
 
-# HOUR 5 — 4:30 PM to 5:30 PM
+# HOUR 4 — 3:30 AM to 4:30 AM
 
-### NEW LEARNING — LINUX P1 (1 QUESTION)
+## NEW LEARNING — LINUX P1 (2 QUESTIONS)
 
-9. [ ] Explain df vs du.
+1. How do you identify disks and manage partitions in Linux?
+   - Linux P1 — Q7
 
-### REVISION — TESTING P2 (8 QUESTIONS)
+2. What is a Linux Filesystem? Explain Filesystem Creation, Mounting and /etc/fstab.
+   - Linux P1 — Q8
 
-2. [ ] What is STLC? Explain its stages and difference from SDLC.
-3. [ ] What is the Bug Life Cycle?
-4. [ ] What is a Bug Report? What is Bug Configuration?
-5. [ ] What is the difference between Severity and Priority?
-6. [ ] What is Test Case Execution? Explain Test Execution Reporting.
-7. [ ] What is Agile Methodology?
-8. [ ] What is Scrum? Explain Scrum Terminology and Sprint Planning.
-9. [ ] What is Performance Testing? Explain Load Testing, Stress Testing and Scalability Testing.
+## REVISION (10 QUESTIONS)
 
----
+### Servers P1
 
-# HOUR 6 — 5:30 PM to 6:30 PM
+1. What is a BMC? Explain its responsibilities and how it differs from BIOS/UEFI.
+   - Servers P1 — Q7
 
-### NEW LEARNING — LINUX P2 (3 QUESTIONS)
+2. What is a Backplane? Explain Drive Bays and Server Storage Connectivity.
+   - Servers P1 — Q8
 
-1. [ ] What is Service Management in Linux? Explain systemctl.
-2. [ ] What are Linux Run Levels and Systemd Targets?
-3. [ ] Explain Linux Networking Fundamentals, including IP Address, MAC Address, Subnet Mask and Gateway.
+3. What is a PSU? Explain AC and DC power and the purpose of redundant PSUs.
+   - Servers P1 — Q9
 
-### REVISION — TESTING P3 + STORAGE P1 (6 QUESTIONS)
+4. What is Firmware? Explain the difference between Firmware, Software and Device Drivers.
+   - Servers P1 — Q10
 
-**Testing P3**
+5. What is CPLD? Explain its role in server hardware.
+   - Servers P1 — Q11
 
-1. [ ] What is the difference between White Box, Black Box and Grey Box Testing?
-2. [ ] What is Equivalence Partitioning?
-3. [ ] What is Boundary Value Analysis?
+### Servers P3
 
-**Storage P1**
+6. What is the difference between a Microprocessor and a Microcontroller?
+   - Servers P3 — Q2
 
-1. [ ] What is Storage? Explain Primary Storage, Secondary Storage, Local Storage and Remote Storage.
-2. [ ] What is RAID? Why do we use RAID?
-3. [ ] Explain RAID 0, RAID 1, RAID 5 and RAID 6. What are their main characteristics?
+7. What is the difference between PCI and PCI-X?
+   - Servers P3 — Q3
 
----
+### Testing P2
 
-# HOUR 7 — 6:30 PM to 7:30 PM
+8. What is SDLC? Explain its stages.
+   - Testing P2 — Q1
 
-### NEW LEARNING — LINUX P2 (3 QUESTIONS)
+### Pytest P1
 
-4. [ ] What is the difference between Static and Dynamic IP Configuration? How do you configure a Static IP using nmcli?
-5. [ ] What is DNS? Explain its role in Linux Networking.
-6. [ ] What is a Linux Kernel Module? Explain insmod and modprobe.
+9. What is Pytest? Why would you use it for storage-device validation?
+   - Pytest P1 — Q1
 
-### REVISION — TESTING P3 + STORAGE P1 (6 QUESTIONS)
-
-**Testing P3**
-
-4. [ ] What is Error Guessing?
-5. [ ] What is RTM? What are Entry Criteria and Exit Criteria?
-6. [ ] Explain the Waterfall Model and V-Model. What are their differences?
-
-**Storage P1**
-
-4. [ ] How do you calculate RAID usable capacity?
-5. [ ] Explain Striping, Mirroring, Parity and XOR parity.
-6. [ ] What is the difference between RAID 10 and RAID 01?
+10. How does Pytest identify test files and test functions?
+    - Pytest P1 — Q2
 
 ---
 
-# HOUR 8 — 7:30 PM to 8:30 PM
+# HOUR 5 — 4:30 AM to 5:30 AM
 
-### NEW LEARNING — LINUX P2 + SERVERS P2 (3 QUESTIONS)
+## NEW LEARNING — LINUX P1 (1 QUESTION)
 
-**Linux**
+1. Explain df vs du.
+   - Additional Linux revision topic — Not separately numbered in the main question bank.
 
-7. [ ] What are the steps to install a Linux Operating System?
+## REVISION (10 QUESTIONS)
 
-**Servers**
+### Testing P2
 
-1. [ ] What is IPMI? Explain its role in BMC-based management.
-2. [ ] What is ipmitool? Explain its purpose and common operations.
+1. What is STLC? Explain its stages and difference from SDLC.
+   - Testing P2 — Q2
 
-### REVISION — STORAGE P1 (6 QUESTIONS)
+2. What is the Bug Life Cycle?
+   - Testing P2 — Q3
 
-7. [ ] What is the difference between RAID 5 and RAID 6?
-8. [ ] What is the difference between a RAID Controller and an HBA?
-9. [ ] What is the difference between Hardware RAID and Software RAID?
-10. [ ] How do you create and manage RAID? How do you identify RAID group membership?
-11. [ ] What is a Hot Spare? Explain its types and how it works during a drive failure.
-12. [ ] What is the difference between HDD and SSD?
+3. What is a Bug Report? What is Bug Configuration?
+   - Testing P2 — Q4
 
----
+4. What is the difference between Severity and Priority?
+   - Testing P2 — Q5
 
-# HOUR 9 — 8:30 PM to 9:30 PM
+5. What is Test Case Execution? Explain Test Execution Reporting.
+   - Testing P2 — Q6
 
-### NEW LEARNING — SERVERS P2 (3 QUESTIONS)
+6. What is Agile Methodology?
+   - Testing P2 — Q7
 
-3. [ ] What is Redfish? Explain its purpose and main HTTP Methods.
-4. [ ] What is CPLD Firmware? Why might it need to be updated?
-5. [ ] What is DediProg? Explain hardware SPI Programmer-based firmware programming.
+7. What is Scrum? Explain Scrum Terminology and Sprint Planning.
+   - Testing P2 — Q8
 
-### REVISION — STORAGE P1 (6 QUESTIONS)
+8. What is Performance Testing? Explain Load Testing, Stress Testing and Scalability Testing.
+   - Testing P2 — Q9
 
-13. [ ] Explain SSD Architecture and the role of the SSD Controller, NAND Flash and DRAM.
-14. [ ] What is NVMe? Why was it introduced?
-15. [ ] Explain NVMe Architecture and Working.
-16. [ ] Explain NVMe Submission Queues, Completion Queues and Doorbell Registers.
-17. [ ] What is the difference between an NVMe Controller and a Namespace?
-18. [ ] What are NVMe Admin Commands and I/O Commands? Explain their differences.
+### Pytest P1
 
----
+9. What is an assertion in Pytest? How do you validate expected and actual results?
+   - Pytest P1 — Q3
 
-# HOUR 10 — 9:30 PM to 10:30 PM
-
-### NEW LEARNING — SERVERS P2 + VIRTUALIZATION P2 (3 QUESTIONS)
-
-**Servers**
-
-6. [ ] What are PCIe Generations and Lanes? Explain their importance in servers.
-
-**Virtualization**
-
-1. [ ] What is vCenter? Why is it used?
-2. [ ] What is a VMware Cluster? Explain its purpose, requirements and basic configuration.
-
-### REVISION — STORAGE P1 (6 QUESTIONS)
-
-19. [ ] How do you identify NVMe drives, check their firmware and perform a firmware update?
-20. [ ] What is the difference between DAS, SAN and NAS?
-21. [ ] What is the difference between Block-Level and File-Level Storage?
-22. [ ] What is the difference between SATA and SAS?
-23. [ ] What is the difference between Fibre Channel and iSCSI?
-24. [ ] What is a LUN? How is it mapped to a host?
+10. What is a Pytest fixture? Why do we use fixtures?
+    - Pytest P1 — Q4
 
 ---
 
-# HOUR 11 — 10:30 PM to 11:30 PM
+# HOUR 6 — 5:30 AM to 6:30 AM
 
-### NEW LEARNING — VIRTUALIZATION P2 (3 QUESTIONS)
+## NEW LEARNING — LINUX P2 (3 QUESTIONS)
 
-3. [ ] What is VMware HA? Explain its working during an ESXi host failure.
-4. [ ] What is VMware Fault Tolerance (FT)? Explain its working.
-5. [ ] What is VMware DRS? How does it manage resources across ESXi hosts?
+1. What is Service Management in Linux? Explain systemctl.
+   - Linux P2 — Q6
 
-### REVISION — STORAGE P1/P2 (6 QUESTIONS)
+2. What are Linux Run Levels and Systemd Targets?
+   - Linux P2 — Q7
 
-25. [ ] What is Multipathing? Explain its importance in enterprise storage.
+3. Explain Linux Networking Fundamentals, including IP Address, MAC Address, Subnet Mask and Gateway.
+   - Linux P2 — Q2
 
-**Storage P2**
+## REVISION (8 QUESTIONS)
 
-1. [ ] Explain RAID 3 and RAID 4.
-2. [ ] Explain RAID 50 and RAID 60.
-3. [ ] What is RAID Initialization? Explain Rebuild and Copyback.
-4. [ ] What are ORCE and ORLM?
-5. [ ] What is a RAID Consistency Check?
+### Testing P3
+
+1. What is the difference between White Box, Black Box and Grey Box Testing?
+   - Testing P3 — Q1
+
+2. What is Equivalence Partitioning?
+   - Testing P3 — Q2
+
+3. What is Boundary Value Analysis?
+   - Testing P3 — Q3
+
+### Storage P1
+
+4. What is Storage? Explain Primary Storage, Secondary Storage, Local Storage and Remote Storage.
+   - Storage P1 — Q1
+
+5. What is RAID? Why do we use RAID?
+   - Storage P1 — Q2
+
+6. Explain RAID 0, RAID 1, RAID 5 and RAID 6. What are their main characteristics?
+   - Storage P1 — Q3
+
+### Pytest P1
+
+7. How do you create and use a Pytest fixture to initialize an NVMe drive object?
+   - Pytest P1 — Q5
+
+8. What are the different fixture scopes in Pytest?
+   - Pytest P1 — Q6
+
+---
+
+# HOUR 7 — 6:30 AM to 7:30 AM
+
+## NEW LEARNING — LINUX P2 (3 QUESTIONS)
+
+1. What is the difference between Static and Dynamic IP Configuration? How do you configure a Static IP using nmcli?
+   - Linux P2 — Q3
+
+2. What is DNS? Explain its role in Linux Networking.
+   - Linux P2 — Q4
+
+3. What is a Linux Kernel Module? Explain insmod and modprobe.
+   - Linux P2 — Q9
+
+## REVISION (8 QUESTIONS)
+
+### Testing P3
+
+1. What is Error Guessing?
+   - Testing P3 — Q4
+
+2. What is RTM? What are Entry Criteria and Exit Criteria?
+   - Testing P3 — Q5
+
+3. Explain the Waterfall Model and V-Model. What are their differences?
+   - Testing P3 — Q6
+
+### Storage P1
+
+4. How do you calculate RAID usable capacity?
+   - Storage P1 — Q4
+
+5. Explain Striping, Mirroring, Parity and XOR parity.
+   - Storage P1 — Q5
+
+6. What is the difference between RAID 10 and RAID 01?
+   - Storage P1 — Q6
+
+### Pytest P1
+
+7. How do setup and teardown work in Pytest? Explain using yield in a fixture.
+   - Pytest P1 — Q7
+
+8. What is parameterization in Pytest? How would you test NVMe, SAS and SATA devices using @pytest.mark.parametrize?
+   - Pytest P1 — Q8
+
+---
+
+# HOUR 8 — 7:30 AM to 8:30 AM
+
+## NEW LEARNING — LINUX P2 + SERVERS P2 (3 QUESTIONS)
+
+### Linux
+
+1. What are the steps to install a Linux Operating System?
+   - Linux P2 — Q11
+
+### Servers
+
+2. What is IPMI? Explain its role in BMC-based management.
+   - Servers P2 — Q2
+
+3. What is ipmitool? Explain its purpose and common operations.
+   - Servers P2 — Q3
+
+## REVISION (8 QUESTIONS)
+
+### Storage P1
+
+1. What is the difference between RAID 5 and RAID 6?
+   - Storage P1 — Q7
+
+2. What is the difference between a RAID Controller and an HBA?
+   - Storage P1 — Q8
+
+3. What is the difference between Hardware RAID and Software RAID?
+   - Storage P1 — Q9
+
+4. How do you create and manage RAID? How do you identify RAID group membership?
+   - Storage P1 — Q10
+
+5. What is a Hot Spare? Explain its types and how it works during a drive failure.
+   - Storage P1 — Q11
+
+6. What is the difference between HDD and SSD?
+   - Storage P1 — Q12
+
+### Pytest P1 and P2
+
+7. How do you test exceptions in Pytest using pytest.raises()?
+   - Pytest P1 — Q9
+
+8. What is conftest.py in Pytest?
+   - Pytest P2 — Q1
+
+---
+
+# HOUR 9 — 8:30 AM to 9:30 AM
+
+## NEW LEARNING — SERVERS P2 (3 QUESTIONS)
+
+1. What is Redfish? Explain its purpose and main HTTP Methods.
+   - Servers P2 — Q4
+
+2. What is CPLD Firmware? Why might it need to be updated?
+   - Servers P2 — Q5
+
+3. What is DediProg? Explain hardware SPI Programmer-based firmware programming.
+   - Servers P2 — Q6
+
+## REVISION (8 QUESTIONS)
+
+### Storage P1
+
+1. Explain SSD Architecture and the role of the SSD Controller, NAND Flash and DRAM.
+   - Storage P1 — Q13
+
+2. What is NVMe? Why was it introduced?
+   - Storage P1 — Q14
+
+3. Explain NVMe Architecture and Working.
+   - Storage P1 — Q15
+
+4. Explain NVMe Submission Queues, Completion Queues and Doorbell Registers.
+   - Storage P1 — Q16
+
+5. What is the difference between an NVMe Controller and a Namespace?
+   - Storage P1 — Q17
+
+6. What are NVMe Admin Commands and I/O Commands? Explain their differences.
+   - Storage P1 — Q18
+
+### Pytest P2
+
+7. Why is conftest.py useful in a larger test automation framework?
+   - Pytest P2 — Q1
+
+8. What is an autouse fixture? When would you use it?
+   - Pytest P2 — Q2
+
+---
+
+# HOUR 10 — 9:30 AM to 10:30 AM
+
+## NEW LEARNING — SERVERS P2 + VIRTUALIZATION P2 (3 QUESTIONS)
+
+### Servers
+
+1. What are PCIe Generations and Lanes? Explain their importance in servers.
+   - Servers P2 — Q9
+
+### Virtualization
+
+2. What is vCenter? Why is it used?
+   - Virtualization P2 — Q1
+
+3. What is a VMware Cluster? Explain its purpose, requirements and basic configuration.
+   - Virtualization P2 — Q2
+
+## REVISION (8 QUESTIONS)
+
+### Storage P1
+
+1. How do you identify NVMe drives, check their firmware and perform a firmware update?
+   - Storage P1 — Q19
+
+2. What is the difference between DAS, SAN and NAS?
+   - Storage P1 — Q20
+
+3. What is the difference between Block-Level and File-Level Storage?
+   - Storage P1 — Q21
+
+4. What is the difference between SATA and SAS?
+   - Storage P1 — Q22
+
+5. What is the difference between Fibre Channel and iSCSI?
+   - Storage P1 — Q23
+
+6. What is a LUN? How is it mapped to a host?
+   - Storage P1 — Q24
+
+### Pytest P2
+
+7. What are Pytest markers?
+   - Pytest P2 — Q3
+
+8. Explain skip, skipif and xfail markers.
+   - Pytest P2 — Q3
+
+---
+
+# HOUR 11 — 10:30 AM to 11:30 AM
+
+## NEW LEARNING — VIRTUALIZATION P2 (3 QUESTIONS)
+
+1. What is VMware HA? Explain its working during an ESXi host failure.
+   - Virtualization P2 — Q3
+
+2. What is VMware Fault Tolerance (FT)? Explain its working.
+   - Virtualization P2 — Q4
+
+3. What is VMware DRS? How does it manage resources across ESXi hosts?
+   - Virtualization P2 — Q5
+
+## REVISION (8 QUESTIONS)
+
+### Storage P1
+
+1. What is Multipathing? Explain its importance in enterprise storage.
+   - Storage P1 — Q25
+
+### Storage P2
+
+2. Explain RAID 3 and RAID 4.
+   - Storage P2 — Q1
+
+3. Explain RAID 50 and RAID 60.
+   - Storage P2 — Q2
+
+4. What is RAID Initialization? Explain Rebuild and Copyback.
+   - Storage P2 — Q3
+
+5. What are ORCE and ORLM?
+   - Storage P2 — Q4
+
+6. What is a RAID Consistency Check?
+   - Storage P2 — Q5
+
+### Pytest P2
+
+7. How do you generate and use JUnit XML reports using Pytest?
+   - Pytest P2 — Q8
+
+8. How do you use Pytest reports for test execution and result analysis?
+   - Pytest P2 — Q8
 
 ---
 
 # HOUR 12 — 11:30 PM to 12:30 AM
 
-### NEW LEARNING — VIRTUALIZATION P2 (2 QUESTIONS)
+## NEW LEARNING — VIRTUALIZATION P2 (2 QUESTIONS)
 
-6. [ ] What is the difference between HA, FT and DRS?
-7. [ ] What are the steps to install VMware ESXi?
+1. What is the difference between VMware HA, FT and DRS?
+   - Virtualization P2 — Q6
 
-### REVISION — STORAGE P2 (6 QUESTIONS)
+2. What are the steps to install VMware ESXi using BMC Virtual Media?
+   - Virtualization P2 — Q7
 
-6. [ ] What is Patrol Read?
-7. [ ] What is SAS WWN?
-8. [ ] Explain SCSI Architecture, SCSI Command Descriptor Block (CDB) and important SCSI Commands.
-9. [ ] Explain PCIe Architecture, Lanes, Switches and PCIe Device Enumeration.
-10. [ ] What is NVMe Namespace Management?
-11. [ ] Explain NAND Cells, Pages, Blocks and Dies. What are SLC, MLC, TLC and QLC?
+## REVISION (8 QUESTIONS)
+
+### Storage P2
+
+1. What is Patrol Read?
+   - Storage P2 — Q6
+
+2. What is SAS WWN?
+   - Storage P2 — Q9
+
+3. Explain SCSI Architecture, SCSI Command Descriptor Block (CDB) and important SCSI Commands.
+   - Storage P2 — Q10
+
+4. Explain PCIe Architecture, Lanes, Switches and PCIe Device Enumeration.
+   - Storage P2 — Q11
+
+5. What is NVMe Namespace Management?
+   - Storage P2 — Q12
+
+6. Explain NAND Cells, Pages, Blocks and Dies. What are SLC, MLC, TLC and QLC?
+   - Storage P2 — Q13
+
+### Pytest Framework
+
+7. Explain the complete directory structure of your Python Pytest automation framework.
+   - Additional Framework — Q1
+   - Related: Pytest P2 — Q9
+
+8. Explain the responsibilities of the devices/ and tests/ directories.
+   - Additional Framework — Q2
 
 ---
 
 # HOUR 13 — 12:30 AM to 1:30 AM
 
-### NEW LEARNING — LINUX P3 + STORAGE P3 (3 QUESTIONS)
+## NEW LEARNING — LINUX P3 + STORAGE P3 (3 QUESTIONS)
 
-**Linux**
+### Linux
 
-1. [ ] What is the difference between a Soft Link and a Hard Link?
-2. [ ] How do you transfer files between Linux and Windows?
+1. What is the difference between a Soft Link and a Hard Link?
+   - Linux P3 — Q1
 
-**Storage**
+2. How do you transfer files between Linux and Windows?
+   - Linux P3 — Q3
 
-1. [ ] Explain detailed SATA Architecture, ATA fundamentals, Protocol Layers and FIS types.
+### Storage
 
-### REVISION — STORAGE P2 (6 QUESTIONS)
+3. Explain detailed SATA Architecture, ATA fundamentals, Protocol Layers and FIS types.
+   - Storage P3 — Q1
 
-12. [ ] What is FTL (Flash Translation Layer)?
-13. [ ] What is Wear Leveling?
-14. [ ] What is Garbage Collection?
-15. [ ] What is Write Amplification?
-16. [ ] What is Over-Provisioning?
-17. [ ] What are TRIM and UNMAP?
+## REVISION (8 QUESTIONS)
+
+### Storage P2
+
+1. What is FTL (Flash Translation Layer)?
+   - Storage P2 — Q14
+
+2. What is Wear Leveling?
+   - Storage P2 — Q15
+
+3. What is Garbage Collection?
+   - Storage P2 — Q16
+
+4. What is Write Amplification?
+   - Storage P2 — Q17
+
+5. What is Over-Provisioning?
+   - Storage P2 — Q18
+
+6. What are TRIM and UNMAP?
+   - Storage P2 — Q19
+
+### Pytest Framework
+
+7. Explain the responsibilities of utils/, conftest.py, logs/ and reports/.
+   - Additional Framework — Q2
+
+8. Explain how fixtures initialize the test environment and provide resources to test functions.
+   - Additional Framework — Q3
+   - Related: Pytest P1 — Q4 and Q5
 
 ---
 
 # HOUR 14 — 1:30 AM to 2:30 AM
 
-### NEW LEARNING — STORAGE P3 (3 QUESTIONS)
+## NEW LEARNING — STORAGE P3 (3 QUESTIONS)
 
-2. [ ] Explain SAS Architecture Layers and SAS Primitives.
-3. [ ] Explain Fibre Channel Layers in detail.
-4. [ ] What is NVMe over Fabrics (NVMe-oF)? What is RDMA?
+1. Explain SAS Architecture Layers and SAS Primitives.
+   - Storage P3 — Q2
 
-### REVISION — STORAGE P2 (5 QUESTIONS)
+2. Explain Fibre Channel Layers in detail.
+   - Storage P3 — Q3
 
-18. [ ] What is ECC? Explain Correctable and Uncorrectable Errors.
-19. [ ] What is SMART? How do you check SSD Health?
-20. [ ] What is SSD Endurance? Explain P/E Cycles.
-21. [ ] What are TBW and DWPD?
-22. [ ] What are PLP and SPOR?
+3. What is NVMe over Fabrics (NVMe-oF)? What is RDMA?
+   - Storage P3 — Q5
+
+## REVISION (7 QUESTIONS)
+
+### Storage P2
+
+1. What is ECC? Explain Correctable and Uncorrectable Errors.
+   - Storage P2 — Q20
+
+2. What is SMART? How do you check SSD Health?
+   - Storage P2 — Q21
+
+3. What is SSD Endurance? Explain P/E Cycles.
+   - Storage P2 — Q22
+
+4. What are TBW and DWPD?
+   - Storage P2 — Q23
+
+5. What are PLP and SPOR?
+   - Storage P2 — Q24
+
+### Pytest Framework
+
+6. Explain the complete Pytest execution flow, starting from test discovery through setup, test execution, assertions and teardown.
+   - Additional Framework — Q4
+   - Related: Pytest P1 — Q1, Q2, Q4 and Q7
+
+7. Explain how logging and failure investigation are handled in your automation framework.
+   - Additional Framework — Q5
+   - Related: Pytest P2 — Q7
+   - Related: Pytest P1 — Q12
 
 ---
 
 # HOUR 15 — 2:30 AM to 3:30 AM
 
-### NEW LEARNING — STORAGE P3 (3 QUESTIONS)
+## NEW LEARNING — STORAGE P3 (3 QUESTIONS)
 
-5. [ ] Explain Storage Array Architecture, including controllers, enclosures, JBOD and expanders.
-6. [ ] What is the difference between Active-Active and Active-Passive Architecture?
-7. [ ] What are Deduplication and Compression?
+1. Explain Storage Array Architecture, including controllers, enclosures, JBOD and expanders.
+   - Storage P3 — Q6
 
-### REVISION — STORAGE P2 (5 QUESTIONS)
+2. What is the difference between Active-Active and Active-Passive Architecture?
+   - Storage P3 — Q7
 
-23. [ ] Explain iSCSI Discovery and Session Establishment.
-24. [ ] Explain Fibre Channel Architecture and its important port types, WWN and WWPN.
-25. [ ] What is SAN Zoning? Explain Soft and Hard Zoning.
-26. [ ] What is LUN Masking? What is a Host Group?
-27. [ ] What is a Storage Snapshot?
+3. What are Deduplication and Compression?
+   - Storage P3 — Q9
+
+## REVISION (7 QUESTIONS)
+
+### Storage P2
+
+1. Explain iSCSI Discovery and Session Establishment.
+   - Storage P2 — Q25
+
+2. Explain Fibre Channel Architecture and its important port types, WWN and WWPN.
+   - Storage P2 — Q26
+
+3. What is SAN Zoning? Explain Soft and Hard Zoning.
+   - Storage P2 — Q27
+
+4. What is LUN Masking? What is a Host Group?
+   - Storage P2 — Q28
+
+5. What is a Storage Snapshot?
+   - Storage P2 — Q29
+
+### Pytest Framework
+
+6. Explain how test reports are generated and how failures are analyzed.
+   - Additional Framework — Q5
+   - Related: Pytest P2 — Q7 and Q8
+
+7. How would you maintain test independence in a larger storage validation automation framework?
+   - Additional Framework — Q6
+   - Related: Pytest P1 — Q11
 
 ---
 
 # HOUR 16 — 3:30 AM to 4:30 AM
 
-### NEW LEARNING — STORAGE P3 (1 QUESTION)
+## NEW LEARNING — STORAGE P3 (1 QUESTION)
 
-8. [ ] What is Remote Copy?
+1. What is Remote Copy?
+   - Storage P3 — Q10
+   
+## REVISION — STORAGE P2 (1 QUESTION)
 
-### REVISION — STORAGE P2 (2 QUESTIONS)
+1. What is the difference between Thin and Thick Provisioning?
+   - Storage P2 — Q31
 
-29. [ ] What is the difference between Thin and Thick Provisioning?
+## PYTEST REVISION (2 QUESTIONS)
 
-### FINAL RECALL AND CATCH-UP
+1. Explain your complete Pytest storage automation framework, from test discovery and fixture initialization to execution and reporting.
+   - Additional Framework — Q1 to Q5
 
-Use the remaining time in this block to revisit whichever questions from the day were difficult to explain.
----
-# MASTER MOCK PREPARATION — CONCEPT-WISE CHECKLIST
-
-# 1. STORAGE
-
-## Concept 1: Storage Fundamentals and Storage Models
-
-- [✔ ] [P1] What is Storage? Explain Primary Storage, Secondary Storage, Local Storage and Remote Storage.
-- [✔ ] [P1] What is the difference between DAS, SAN and NAS?
-- [✔ ] [P1] What is the difference between Block-Level and File-Level Storage?
-
-## Concept 2: RAID Fundamentals and RAID Levels
-
-- [✔ ] [P1] What is RAID? Why do we use RAID?
-- [✔ ] [P1] Explain RAID 0, RAID 1, RAID 5 and RAID 6. What are their main characteristics?
-- [✔ ] [P1] How do you calculate RAID usable capacity?
-- [✔ ] [P1] Explain Striping, Mirroring, Parity and XOR parity.
-- [✔ ] [P1] What is the difference between RAID 10 and RAID 01?
-- [✔ ] [P1] What is the difference between RAID 5 and RAID 6?
-- [✔ ] [P2] Explain RAID 3 and RAID 4.
-- [✔ ] [P2] Explain RAID 50 and RAID 60.
-
-## Concept 3: RAID Controllers, Configuration and Operations
-
-- [✔ ] [P1] What is the difference between a RAID Controller and an HBA?
-- [✔ ] [P1] What is the difference between Hardware RAID and Software RAID?
-- [✔ ] [P1] How do you create and manage RAID? How do you identify RAID group membership?
-- [✔ ] [P1] What is a Hot Spare? Explain its types and how it works during a drive failure.
-- [✔ ] [P2] What is RAID Initialization? Explain Rebuild and Copyback.
-- [✔ ] [P2] What are ORCE and ORLM?
-- [✔ ] [P2] What is a RAID Consistency Check?
-- [✔ ] [P2] What is Patrol Read?
-
-## Concept 4: HDD, SSD and NAND Flash Architecture
-
-- [✔ ] [P1] What is the difference between HDD and SSD?
-- [✔ ] [P1] Explain SSD Architecture and the role of the SSD Controller, NAND Flash and DRAM.
-- [✔ ] [P2] Explain NAND Cells, Pages, Blocks and Dies. What are SLC, MLC, TLC and QLC?
-
-## Concept 5: SSD Internal Working and Flash Management
-
-- [✔ ] [P2] What is FTL (Flash Translation Layer)?
-- [✔ ] [P2] What is Wear Leveling?
-- [✔ ] [P2] What is Garbage Collection?
-- [✔ ] [P2] What is Write Amplification?
-- [✔ ] [P2] What is Over-Provisioning?
-- [✔ ] [P2] What are TRIM and UNMAP?
-- [✔ ] [P2] What is ECC? Explain Correctable and Uncorrectable Errors.
-
-## Concept 6: SSD Health, Endurance and Reliability
-
-- [✔ ] [P2] What is SMART? How do you check SSD Health?
-- [✔ ] [P2] What is SSD Endurance? Explain P/E Cycles.
-- [✔ ] [P2] What are TBW and DWPD?
-- [✔ ] [P2] What are PLP and SPOR?
-
-## Concept 7: NVMe Architecture and Working
-
-- [✔ ] [P1] What is NVMe? Why was it introduced?
-- [✔ ] [P1] Explain NVMe Architecture and Working.
-- [✔ ] [P1] Explain NVMe Submission Queues, Completion Queues and Doorbell Registers.
-- [✔ ] [P1] What is the difference between an NVMe Controller and a Namespace?
-- [✔ ] [P1] What are NVMe Admin Commands and I/O Commands? Explain their differences.
-- [✔ ] [P1] How do you identify NVMe drives, check their firmware and perform a firmware update?
-- [✔ ] [P2] What is NVMe Namespace Management?
-
-## Concept 8: PCIe Architecture and Connectivity
-
-- [✔ ] [P2] Explain PCIe Architecture, Lanes, Switches and PCIe Device Enumeration.
-
-## Concept 9: SATA and ATA Architecture
-
-- [✔ ] [P1] What is the difference between SATA and SAS?
-- [✔ ] [P3] Explain detailed SATA Architecture, ATA fundamentals, Protocol Layers and FIS types.
-
-## Concept 10: SAS and SCSI Architecture
-
-- [✔ ] [P2] What is SAS WWN?
-- [✔ ] [P2] Explain SCSI Architecture, SCSI Command Descriptor Block (CDB) and important SCSI Commands.
-- [✔ ] [P3] Explain SAS Architecture Layers and SAS Primitives.
-
-## Concept 11: Fibre Channel and iSCSI Architecture
-
-- [✔ ] [P1] What is the difference between Fibre Channel and iSCSI?
-- [✔ ] [P2] Explain iSCSI Discovery and Session Establishment.
-- [✔ ] [P2] Explain Fibre Channel Architecture and its important port types, WWN and WWPN.
-- [✔ ] [P2] What is SAN Zoning? Explain Soft and Hard Zoning.
-- [✔ ] [P3] Explain Fibre Channel Layers in detail.
-
-## Concept 12: NVMe over Fabrics
-
-- [✔ ] [P3] What is NVMe over Fabrics (NVMe-oF)? What is RDMA?
-
-## Concept 13: SAN Access, LUN Management and Multipathing
-
-- [✔ ] [P1] What is a LUN? How is it mapped to a host?
-- [✔ ] [P1] What is Multipathing? Explain its importance in enterprise storage.
-- [✔ ] [P2] What is LUN Masking? What is a Host Group?
-
-## Concept 14: Storage Array Architecture
-
-- [✔ ] [P3] Explain Storage Array Architecture, including controllers, enclosures, JBOD and expanders.
-- [✔ ] [P3] What is the difference between Active-Active and Active-Passive Architecture?
-
-## Concept 15: Enterprise Storage Features and Data Services
-
-- [✔ ] [P2] What is a Storage Snapshot?
-- [✔ ] [P2] What is the difference between Synchronous and Asynchronous Replication?
-- [✔ ] [P2] What is the difference between Thin and Thick Provisioning?
-- [✔ ] [P3] What are Deduplication and Compression?
-- [✔ ] [P3] What is Remote Copy?
-
----
-
-# 2. SERVERS
-
-## Concept 1: Server Fundamentals and Types
-
-- [✔ ] [P1] What is a Server? How is it different from a Desktop Computer? Explain Rack, Tower and Blade Servers.
-
-## Concept 2: Enterprise Server Architecture and Components
-
-- [✔ ] [P1] Explain the Architecture and Major Physical Components of an Enterprise Server.
-- [✔ ] [P1] Explain CPU Architecture and the functions of the CPU, Cores, Threads, Sockets and Cache.
-- [✔ ] [P1] Explain the basic role of RAM and ROM in a server.
-- [✔ ] [P1] What is a Backplane? Explain Drive Bays and Server Storage Connectivity.
-- [✔ ] [P1] What is a PSU? Explain AC and DC power and the purpose of redundant PSUs.
-- [✔ ] [P3] What is the difference between a Microprocessor and a Microcontroller?
-
-## Concept 3: BIOS, UEFI and Server Boot Process
-
-- [✔ ] [P1] What is BIOS? What is the difference between BIOS and UEFI?
-- [✔ ] [P1] What is POST? Explain its role during server startup.
-
-## Concept 4: BMC and Out-of-Band Server Management
-
-- [✔ ] [P1] What is a BMC? Explain its responsibilities and how it differs from BIOS/UEFI.
-- [✔ ] [P2] What is IPMI? Explain its role in BMC-based management.
-- [✔ ] [P2] What is ipmitool? Explain its purpose and common operations.
-- [✔ ] [P2] What is Redfish? Explain its purpose and main HTTP Methods.
-
-## Concept 5: Firmware, CPLD and Hardware Programming
-
-- [✔ ] [P1] What is Firmware? Explain the difference between Firmware, Software and Device Drivers.
-- [✔ ] [P1] What is CPLD? Explain its role in server hardware.
-- [✔ ] [P2] What is CPLD Firmware? Why might it need to be updated?
-- [✔ ] [P2] What is DediProg? Explain hardware SPI Programmer-based firmware programming.
-
-## Concept 6: PCIe and Server Connectivity
-
-- [✔ ] [P2] What are PCIe Generations and Lanes? Explain their importance in servers.
-- [✔ ] [P3] What is the difference between PCI and PCI-X?
-
----
-
-# 3. TESTING
-
-## Concept 1: Software Testing Fundamentals
-
-- [✔ ] [P1] What is Software Testing? Why is it important?
-- [✔ ] [P1] What is the difference between Manual Testing and Automation Testing?
-
-## Concept 2: SDLC, STLC and Testing Workflow
-
-- [✔ ] [P1] Explain the Software Testing Workflow from Requirement Analysis to Test Reporting. Include Test Planning, Test Design, Test Environment, Test Plan, Test Suite and Test Cycle.
-- [✔ ] [P2] What is SDLC? Explain its stages.
-- [✔ ] [P2] What is STLC? Explain its stages and difference from SDLC.
-
-## Concept 3: Test Scenarios, Test Cases and Test Design
-
-- [✔ ] [P1] What is the difference between a Test Scenario and a Test Case? Explain Test Case Design and its important fields.
-
-## Concept 4: Testing Types and Testing Levels
-
-- [✔ ] [P1] What is the difference between Functional and Non-Functional Testing? Explain important testing levels and types.
-- [✔ ] [P1] What is Smoke Testing? What is Sanity Testing? Explain their differences.
-- [✔ ] [P1] What is Regression Testing? What is Retesting? Explain their differences.
-- [✔ ] [P2] What is Performance Testing? Explain Load Testing, Stress Testing and Scalability Testing.
-- [✔ ] [P3] What is the difference between White Box, Black Box and Grey Box Testing?
-
-## Concept 5: Test Execution and Release Testing
-
-- [✔ ] [P1] Explain the Release Testing Scenario, including Build, DUT, SUT, Test Execution, Pass/Fail results and Defect Reporting.
-- [✔ ] [P2] What is Test Case Execution? Explain Test Execution Reporting.
-
-## Concept 6: Defect and Bug Management
-
-- [✔ ] [P2] What is the Bug Life Cycle?
-- [✔ ] [P2] What is a Bug Report? What is Bug Configuration?
-- [✔ ] [P2] What is the difference between Severity and Priority?
-
-## Concept 7: Agile and Scrum
-
-- [✔ ] [P2] What is Agile Methodology?
-- [✔ ] [P2] What is Scrum? Explain Scrum Terminology and Sprint Planning.
-
-## Concept 8: Test Design Techniques
-
-- [✔ ] [P3] What is Equivalence Partitioning?
-- [✔ ] [P3] What is Boundary Value Analysis?
-- [✔ ] [P3] What is Error Guessing?
-
-## Concept 9: Test Traceability and Entry/Exit Conditions
-
-- [✔ ] [P3] What is RTM? What are Entry Criteria and Exit Criteria?
-
-## Concept 10: Software Development Models
-
-- [✔ ] [P3] Explain the Waterfall Model and V-Model. What are their differences?
-
----
-
-# 4. VIRTUALIZATION
-
-## Concept 1: Virtualization Fundamentals and Hypervisors
-
-- [✔ ] [P1] What is Virtualization? Explain its purpose, benefits and limitations.
-- [✔ ] [P1] What is a Hypervisor? Explain Type 1 and Type 2 Hypervisors and their differences.
-
-## Concept 2: VMware ESXi Architecture and Installation
-
-- [✔ ] [P1] What is VMware ESXi? Explain its Bare-Metal Architecture.
-- [✔ ] [P2] What are the steps to install VMware ESXi?
-
-## Concept 3: Virtual Machines and Components
-
-- [✔ ] [P1] What is a Virtual Machine? Explain its important components, including vCPU, vRAM, vNIC, VMDK and Guest OS.
-- [✔ ] [P1] What are the steps to create a VM and install a Guest OS in VMware ESXi?
-
-## Concept 4: Datastores and Virtual Storage
-
-- [✔ ] [P1] What is a Datastore? What is VMFS?
-
-## Concept 5: Virtual Networking
-
-- [✔ ] [P1] What is a Virtual Switch? Explain Standard vSwitch and Distributed vSwitch.
-
-## Concept 6: VM Snapshots, Clones and Templates
-
-- [✔ ] [P1] What is a VM Snapshot? How is it different from a Backup?
-- [✔ ] [P1] What is a VM Clone? What is a VM Template? Explain their differences and deployment.
-
-## Concept 7: VM Migration
-
-- [✔ ] [P1] What are vMotion and Storage vMotion and xv motion? Explain their differences, hot/cold migration and important prerequisites.
-
-## Concept 8: vCenter and VMware Cluster Management
-
-- [✔ ] [P2] What is vCenter? Why is it used?
-- [✔ ] [P2] What is a VMware Cluster? Explain its purpose, requirements and basic configuration.
-
-## Concept 9: VMware HA, FT and DRS
-
-- [✔ ] [P2] What is VMware HA? Explain its working during an ESXi host failure.
-- [✔ ] [P2] What is VMware Fault Tolerance (FT)? Explain its working.
-- [✔ ] [P2] What is VMware DRS? How does it manage resources across ESXi hosts?
-- [✔ ] [P2] What is the difference between HA, FT and DRS?
-
----
-
-# 5. LINUX
-
-## Concept 1: Linux Fundamentals and Server Environment
-
-- [✔ ] [P1] What is Linux? Explain Linux as an Operating System and its role in a Server Environment.
-
-## Concept 2: Linux File and Directory Operations
-
-- [✔ ] [P1] Explain common Linux File and Directory Operations.
-- [✔ ] [P3] What is the difference between a Soft Link and a Hard Link?
-- [✔ ] [P3] How do you transfer files between Linux and Windows?
-
-## Concept 3: Linux Filesystem Hierarchy
-
-- [✔ ] [P1] Explain the Linux Filesystem Hierarchy and important directories.
-
-## Concept 4: Linux Permissions and Ownership
-
-- [✔ ] [P1] What are Linux File Permissions? Explain Read, Write, Execute, chmod and chown.
-
-## Concept 5: Linux Process and Service Management
-
-- [✔ ] [P1] What is Process Management in Linux?
-- [✔ ] [P2] What is Service Management in Linux? Explain systemctl.
-- [✔ ] [P2] What are Linux Run Levels and Systemd Targets?
-
-## Concept 6: Linux Booting Process
-
-- [✔ ] [P1] Explain the Linux Booting Process.
-
-## Concept 7: Disk Identification and Partition Management
-
-- [✔ ] [P1] How do you identify disks and manage partitions in Linux?
-
-## Concept 8: Linux Filesystem Creation and Mounting
-
-- [✔ ] [P1] What is a Linux Filesystem? Explain Filesystem Creation, Mounting and /etc/fstab.
-- [✔ ] [P1] df vs du
-
-## Concept 9: Linux Networking Fundamentals
-
-- [✔ ] [P2] Explain Linux Networking Fundamentals, including IP Address, MAC Address, Subnet Mask and Gateway.
-- [✔ ] [P2] What is the difference between Static and Dynamic IP Configuration? How do you configure a Static IP using nmcli?
-- [✔ ] [P2] What is DNS? Explain its role in Linux Networking.
-
-## Concept 10: Linux Kernel Modules
-
-- [✔ ] [P2] What is a Linux Kernel Module? Explain insmod and modprobe.
-
-## Concept 11: Linux Operating System Installation
-
-- [✔ ] [P2] What are the steps to install a Linux Operating System?
-
----
-
-# 6. PYTHON AND PYTEST
-
-## A. CORE PYTHON
-
-### Concept 1: Python Data Types and Data Structures
-
-- [✔ ] [P1] What are the different built-in data types available in Python? Explain them with examples.
-- [✔ ] [P1] What is the difference between List, Tuple, Set and Dictionary?
-- [✔ ] [P1] What are dictionaries in Python? Explain important dictionary operations and methods such as get(), update(), pop(), keys(), values() and items().
-- [✔ ] [P2] What are some less commonly used Python built-in functions? Explain enumerate(), zip(), any(), all(), sorted(), isinstance() and id().
-
-### Concept 2: Mutability, Object References and Copying
-
-- [✔ ] [P1] What is the difference between mutable and immutable objects in Python? Give examples.
-- [✔ ] [P1] What is the difference between aliasing, shallow copy and deep copy? Explain with a nested-list example.
-- [✔ ] [P1] What is the difference between == and is operators in Python?
-
-### Concept 3: Python Memory Management
-
-- [✔ ] [P1] How does memory management work in Python? Explain memory allocation and deallocation.
-- [✔ ] [P1] What is reference counting? What is garbage collection? How does Python handle circular references?
-
-### Concept 4: Functions, Arguments and Scope
-
-- [✔ ] [P1] What is a function in Python? Explain parameters, arguments, positional arguments, keyword arguments, default arguments and variable scope.
-- [✔ ] [P1] What are *args and **kwargs? What is the difference between them? Explain argument packing and unpacking.
-- [✔ ] [P1] What is the difference between print() and return? Also explain break, continue and pass.
-
-### Concept 5: Lambda, Map, Filter and Reduce
-
-- [✔ ] [P1] What are lambda functions? Explain map(), filter() and reduce() with examples.
-
-### Concept 6: Iterables, Iterators and Generators
-
-- [✔ ] [P1] What is the difference between an iterable, iterator and generator? Explain iter(), next(), yield and return.
-
-### Concept 7: File Handling and Exception Handling
-
-- [✔ ] [P1] How do you handle files and exceptions in Python? Explain file modes, read(), write(), the with statement, try, except, else, finally and raise.
-
-### Concept 8: Decorators and Closures
-
-- [✔ ] [P2] What are decorators and closures in Python? Why do we use decorators?
-
-### Concept 9: Comprehensions
-
-- [✔ ] [P2] What are comprehensions in Python? Explain list, set and dictionary comprehensions.
-
----
-
-## B. PYTHON OOP
-
-### Concept 1: OOP Fundamentals, Classes and Objects
-
-- [✔ ] [P1] What is Object-Oriented Programming? Why do we use OOP in Python test automation and storage validation?
-- [✔ ] [P1] What is a class and what is an object? Explain with an NVMe drive example.
-- [✔ ] [P1] What is self in Python?
-- [✔ ] [P1] What is the purpose of the __init__() method?
-- [✔ ] [P2] What is the difference between __new__() and __init__()?
-
-### Concept 2: Variables and Methods
-
-- [✔ ] [P1] What is the difference between instance variables and class variables?
-- [✔ ] [P1] What is the difference between instance methods, class methods and static methods?
-- [✔ ] [P2] What happens when you modify a class variable through a class name versus through an object?
-- [✔ ] [P2] What happens when a child class defines its own constructor? How do you initialize parent attributes?
-
-### Concept 3: Encapsulation and Access Control
-
-- [✔ ] [P1] What is encapsulation? Why is it important in Python?
-- [✔ ] [P1] How do you implement encapsulation in Python? Explain public, protected and private attributes, getters, setters and the @property decorator with a storage-device example.
-- [✔ ] [P3] What is name mangling in Python? Does it provide true private access?
-
-### Concept 4: Inheritance, Overriding and super()
-
-- [✔ ] [P1] What is inheritance? Why is it useful in a storage validation framework?
-- [✔ ] [P1] What is method overriding? Explain using StorageDevice, NVMeDrive and SASDrive.
-- [✔ ] [P1] What is super() in Python? Why and when do we use it?
-- [✔ ] [P2] What are the different types of inheritance in Python?
-- [✔ ] [P2] How does super() work in multiple inheritance? What is cooperative inheritance?
-- [✔ ] [P2] What is Method Resolution Order (MRO)? Why is it important?
-
-### Concept 5: Polymorphism and Duck Typing
-
-- [✔ ] [P1] What is polymorphism? Explain runtime polymorphism with a practical Python example.
-- [✔ ] [P1] What is duck typing? How can it help when validating different storage devices?
-
-### Concept 6: Abstraction and Abstract Classes
-
-- [✔ ] [P1] What is abstraction? Explain using an enterprise storage-device example.
-- [✔ ] [P1] What is an abstract class and an abstract method in Python? How do ABC and @abstractmethod help enforce a common interface?
-- [✔ ] [P1] What is the difference between encapsulation and abstraction?
-- [✔ ] [P2] Can an abstract class contain normal methods, constructors and multiple abstract methods?
-- [✔ ] [P2] Can an abstract method contain an implementation? How can a child class reuse that implementation using super()?
-
-### Concept 7: Composition and Inheritance Design
-
-- [✔ ] [P1] What is composition in Python? Explain using a StorageSystem containing a RAIDManager or HealthMonitor.
-- [✔ ] [P1] What is the difference between inheritance and composition? When would you use each in a storage validation framework?
-
-### Concept 8: Method Overloading and Operator Overloading
-
-- [✔ ] [P2] Does Python support traditional method overloading? How can you handle different arguments using default arguments, *args and **kwargs?
-- [✔ ] [P3] What is operator overloading? Explain __add__() using a storage-capacity example.
-
----
-
-## C. PYTHON REGEX
-
-### Concept 1: Regex Matching and Searching
-
-- [✔ ] [P1] What is the difference between re.match(), re.search() and re.fullmatch()?
-
-### Concept 2: Finding Matches
-
-- [✔ ] [P1] What is the difference between re.findall() and re.finditer()?
-
-### Concept 3: Regex Patterns and Syntax
-
-- [✔ ] [P1] Explain regex character classes, quantifiers, groups, anchors and lookaheads with examples.
-- [✔ ] [P2] What is the difference between greedy and non-greedy matching in regular expressions?
-
-### Concept 4: Regex Validation
-
-- [✔ ] [P1] How do you use regular expressions for input validation? Explain the basic principles of mobile-number, email, MAC-address and IPv4-address validation.
-
-### Concept 5: Regex Extraction and Replacement
-
-- [✔ ] [P2] Explain re.sub() and re.split(). How do you extract and replace patterns in text?
-
----
-
-## D. PYTEST
-
-### Concept 1: Pytest Fundamentals and Test Discovery
-
-- [✔ ] [P1] What is pytest? Why would you use it for storage-device validation?
-- [✔ ] [P1] How does pytest identify test files and test functions?
-- [✔ ] [P1] What is an assertion in pytest? How do you validate expected and actual results?
-
-### Concept 2: Fixtures and Resource Initialization
-
-- [✔ ] [P1] What is a pytest fixture? Why do we use fixtures?
-- [✔ ] [P1] How do you create and use a pytest fixture to initialize an NVMe drive object?
-- [✔ ] [P1] What are the different fixture scopes in pytest?
-- [✔ ] [P1] How do setup and teardown work in pytest? Explain using yield in a fixture.
-- [✔ ] [P2] What is an autouse fixture? When would you use it?
-
-### Concept 3: Test Parameterization and Exception Validation
-
-- [✔ ] [P1] What is parameterization in pytest? How would you test NVMe, SAS and SATA devices using @pytest.mark.parametrize?
-- [✔ ] [P1] How do you test exceptions in pytest using pytest.raises()?
-
-### Concept 4: Pytest Configuration and Shared Fixtures
-
-- [✔ ] [P2] What is conftest.py? Why is it useful in a larger test automation framework?
-
-### Concept 5: Pytest Markers and Test Selection
-
-- [✔ ] [P2] What are pytest markers? Explain skip, skipif and xfail.
-
-### Concept 6: Pytest Reports
-
-- [✔ ] [P2] How do you generate and use pytest reports, such as JUnit XML reports?
-
----
-
-## E. PYTEST FRAMEWORK EXPLANATION
-
-- [✔ ] Explain the complete directory structure of your Python Pytest automation framework.
-- [✔ ] Explain the responsibilities of devices/, tests/, utils/, conftest.py, logs/ and reports/.
-- [✔ ] Explain how fixtures initialize the test environment and provide resources to test functions.
-- [✔ ] Explain the complete Pytest execution flow, starting from test discovery through setup, test execution, assertions and teardown.
-- [✔ ] Explain how logging, failure investigation and test reports are handled.
-- [✔ ] Explain how you would maintain test independence and organize a larger storage validation automation framework.
+2. How would you organize and maintain a scalable framework for testing NVMe, SAS and SATA devices?
+   - Additional Framework — Q6
+   - Related: Pytest P2 — Q9
+   - Related: Pytest P1 — Q5, Q8, Q10 and Q11
 
 ---
 
