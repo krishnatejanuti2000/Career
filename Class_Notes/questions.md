@@ -1,7 +1,352 @@
 # MASTER MOCK PREPARATION SYLLABUS
 ---
-### concept wise questions 
 
+# HOUR 1 — 12:30 PM to 1:30 PM
+
+### NEW LEARNING — LINUX P1 (2 QUESTIONS)
+
+1. [ ] What is Linux? Explain Linux as an Operating System and its role in a Server Environment.
+2. [ ] Explain common Linux File and Directory Operations.
+
+### REVISION — VIRTUALIZATION P1 (8 QUESTIONS)
+
+1. [ ] What is Virtualization? Explain its purpose, benefits and limitations.
+2. [ ] What is a Hypervisor? Explain Type 1 and Type 2 Hypervisors and their differences.
+3. [ ] What is VMware ESXi? Explain its Bare-Metal Architecture.
+4. [ ] What is a Virtual Machine? Explain its important components, including vCPU, vRAM, vNIC, VMDK and Guest OS.
+5. [ ] What is a Datastore? What is VMFS?
+6. [ ] What is a Virtual Switch? Explain Standard vSwitch and Distributed vSwitch.
+7. [ ] What are the steps to create a VM and install a Guest OS in VMware ESXi?
+8. [ ] What is a VM Snapshot? How is it different from a Backup?
+
+---
+
+# HOUR 2 — 1:30 PM to 2:30 PM
+
+### NEW LEARNING — LINUX P1 (2 QUESTIONS)
+
+3. [ ] Explain the Linux Filesystem Hierarchy and important directories.
+4. [ ] What are Linux File Permissions? Explain Read, Write, Execute, chmod and chown.
+
+### REVISION — VIRTUALIZATION P1 + TESTING P1 (8 QUESTIONS)
+
+**Virtualization P1**
+
+9. [ ] What is a VM Clone? What is a VM Template? Explain their differences and deployment.
+10. [ ] What are vMotion and Storage vMotion and xv motion? Explain their differences, hot/cold migration and important prerequisites.
+
+**Testing P1**
+
+1. [ ] What is Software Testing? Why is it important?
+2. [ ] What is the difference between Manual Testing and Automation Testing?
+3. [ ] Explain the Software Testing Workflow from Requirement Analysis to Test Reporting. Include Test Planning, Test Design, Test Environment, Test Plan, Test Suite and Test Cycle.
+4. [ ] What is the difference between a Test Scenario and a Test Case? Explain Test Case Design and its important fields.
+5. [ ] What is the difference between Functional and Non-Functional Testing? Explain important testing levels and types.
+6. [ ] What is Smoke Testing? What is Sanity Testing? Explain their differences.
+
+---
+
+# HOUR 3 — 2:30 PM to 3:30 PM
+
+### NEW LEARNING — LINUX P1 (2 QUESTIONS)
+
+5. [ ] What is Process Management in Linux?
+6. [ ] Explain the Linux Booting Process.
+
+### REVISION — TESTING P1 + SERVERS P1 (8 QUESTIONS)
+
+**Testing P1**
+
+7. [ ] What is Regression Testing? What is Retesting? Explain their differences.
+8. [ ] Explain the Release Testing Scenario, including Build, DUT, SUT, Test Execution, Pass/Fail results and Defect Reporting.
+
+**Servers P1**
+
+1. [ ] What is a Server? How is it different from a Desktop Computer? Explain Rack, Tower and Blade Servers.
+2. [ ] Explain the Architecture and Major Physical Components of an Enterprise Server.
+3. [ ] Explain CPU Architecture and the functions of the CPU, Cores, Threads, Sockets and Cache.
+4. [ ] Explain the basic role of RAM and ROM in a server.
+5. [ ] What is BIOS? What is the difference between BIOS and UEFI?
+6. [ ] What is POST? Explain its role during server startup.
+
+---
+
+# HOUR 4 — 3:30 PM to 4:30 PM
+
+### NEW LEARNING — LINUX P1 (2 QUESTIONS)
+
+7. [ ] How do you identify disks and manage partitions in Linux?
+8. [ ] What is a Linux Filesystem? Explain Filesystem Creation, Mounting and /etc/fstab.
+
+### REVISION — SERVERS P1/P3 + TESTING P2 (8 QUESTIONS)
+
+**Servers P1**
+
+7. [ ] What is a BMC? Explain its responsibilities and how it differs from BIOS/UEFI.
+8. [ ] What is a Backplane? Explain Drive Bays and Server Storage Connectivity.
+9. [ ] What is a PSU? Explain AC and DC power and the purpose of redundant PSUs.
+10. [ ] What is Firmware? Explain the difference between Firmware, Software and Device Drivers.
+11. [ ] What is CPLD? Explain its role in server hardware.
+
+**Servers P3**
+
+1. [ ] What is the difference between a Microprocessor and a Microcontroller?
+2. [ ] What is the difference between PCI and PCI-X?
+
+**Testing P2**
+
+1. [ ] What is SDLC? Explain its stages.
+
+---
+
+# HOUR 5 — 4:30 PM to 5:30 PM
+
+### NEW LEARNING — LINUX P1 (1 QUESTION)
+
+9. [ ] Explain df vs du.
+
+### REVISION — TESTING P2 (8 QUESTIONS)
+
+2. [ ] What is STLC? Explain its stages and difference from SDLC.
+3. [ ] What is the Bug Life Cycle?
+4. [ ] What is a Bug Report? What is Bug Configuration?
+5. [ ] What is the difference between Severity and Priority?
+6. [ ] What is Test Case Execution? Explain Test Execution Reporting.
+7. [ ] What is Agile Methodology?
+8. [ ] What is Scrum? Explain Scrum Terminology and Sprint Planning.
+9. [ ] What is Performance Testing? Explain Load Testing, Stress Testing and Scalability Testing.
+
+---
+
+# HOUR 6 — 5:30 PM to 6:30 PM
+
+### NEW LEARNING — LINUX P2 (3 QUESTIONS)
+
+1. [ ] What is Service Management in Linux? Explain systemctl.
+2. [ ] What are Linux Run Levels and Systemd Targets?
+3. [ ] Explain Linux Networking Fundamentals, including IP Address, MAC Address, Subnet Mask and Gateway.
+
+### REVISION — TESTING P3 + STORAGE P1 (6 QUESTIONS)
+
+**Testing P3**
+
+1. [ ] What is the difference between White Box, Black Box and Grey Box Testing?
+2. [ ] What is Equivalence Partitioning?
+3. [ ] What is Boundary Value Analysis?
+
+**Storage P1**
+
+1. [ ] What is Storage? Explain Primary Storage, Secondary Storage, Local Storage and Remote Storage.
+2. [ ] What is RAID? Why do we use RAID?
+3. [ ] Explain RAID 0, RAID 1, RAID 5 and RAID 6. What are their main characteristics?
+
+---
+
+# HOUR 7 — 6:30 PM to 7:30 PM
+
+### NEW LEARNING — LINUX P2 (3 QUESTIONS)
+
+4. [ ] What is the difference between Static and Dynamic IP Configuration? How do you configure a Static IP using nmcli?
+5. [ ] What is DNS? Explain its role in Linux Networking.
+6. [ ] What is a Linux Kernel Module? Explain insmod and modprobe.
+
+### REVISION — TESTING P3 + STORAGE P1 (6 QUESTIONS)
+
+**Testing P3**
+
+4. [ ] What is Error Guessing?
+5. [ ] What is RTM? What are Entry Criteria and Exit Criteria?
+6. [ ] Explain the Waterfall Model and V-Model. What are their differences?
+
+**Storage P1**
+
+4. [ ] How do you calculate RAID usable capacity?
+5. [ ] Explain Striping, Mirroring, Parity and XOR parity.
+6. [ ] What is the difference between RAID 10 and RAID 01?
+
+---
+
+# HOUR 8 — 7:30 PM to 8:30 PM
+
+### NEW LEARNING — LINUX P2 + SERVERS P2 (3 QUESTIONS)
+
+**Linux**
+
+7. [ ] What are the steps to install a Linux Operating System?
+
+**Servers**
+
+1. [ ] What is IPMI? Explain its role in BMC-based management.
+2. [ ] What is ipmitool? Explain its purpose and common operations.
+
+### REVISION — STORAGE P1 (6 QUESTIONS)
+
+7. [ ] What is the difference between RAID 5 and RAID 6?
+8. [ ] What is the difference between a RAID Controller and an HBA?
+9. [ ] What is the difference between Hardware RAID and Software RAID?
+10. [ ] How do you create and manage RAID? How do you identify RAID group membership?
+11. [ ] What is a Hot Spare? Explain its types and how it works during a drive failure.
+12. [ ] What is the difference between HDD and SSD?
+
+---
+
+# HOUR 9 — 8:30 PM to 9:30 PM
+
+### NEW LEARNING — SERVERS P2 (3 QUESTIONS)
+
+3. [ ] What is Redfish? Explain its purpose and main HTTP Methods.
+4. [ ] What is CPLD Firmware? Why might it need to be updated?
+5. [ ] What is DediProg? Explain hardware SPI Programmer-based firmware programming.
+
+### REVISION — STORAGE P1 (6 QUESTIONS)
+
+13. [ ] Explain SSD Architecture and the role of the SSD Controller, NAND Flash and DRAM.
+14. [ ] What is NVMe? Why was it introduced?
+15. [ ] Explain NVMe Architecture and Working.
+16. [ ] Explain NVMe Submission Queues, Completion Queues and Doorbell Registers.
+17. [ ] What is the difference between an NVMe Controller and a Namespace?
+18. [ ] What are NVMe Admin Commands and I/O Commands? Explain their differences.
+
+---
+
+# HOUR 10 — 9:30 PM to 10:30 PM
+
+### NEW LEARNING — SERVERS P2 + VIRTUALIZATION P2 (3 QUESTIONS)
+
+**Servers**
+
+6. [ ] What are PCIe Generations and Lanes? Explain their importance in servers.
+
+**Virtualization**
+
+1. [ ] What is vCenter? Why is it used?
+2. [ ] What is a VMware Cluster? Explain its purpose, requirements and basic configuration.
+
+### REVISION — STORAGE P1 (6 QUESTIONS)
+
+19. [ ] How do you identify NVMe drives, check their firmware and perform a firmware update?
+20. [ ] What is the difference between DAS, SAN and NAS?
+21. [ ] What is the difference between Block-Level and File-Level Storage?
+22. [ ] What is the difference between SATA and SAS?
+23. [ ] What is the difference between Fibre Channel and iSCSI?
+24. [ ] What is a LUN? How is it mapped to a host?
+
+---
+
+# HOUR 11 — 10:30 PM to 11:30 PM
+
+### NEW LEARNING — VIRTUALIZATION P2 (3 QUESTIONS)
+
+3. [ ] What is VMware HA? Explain its working during an ESXi host failure.
+4. [ ] What is VMware Fault Tolerance (FT)? Explain its working.
+5. [ ] What is VMware DRS? How does it manage resources across ESXi hosts?
+
+### REVISION — STORAGE P1/P2 (6 QUESTIONS)
+
+25. [ ] What is Multipathing? Explain its importance in enterprise storage.
+
+**Storage P2**
+
+1. [ ] Explain RAID 3 and RAID 4.
+2. [ ] Explain RAID 50 and RAID 60.
+3. [ ] What is RAID Initialization? Explain Rebuild and Copyback.
+4. [ ] What are ORCE and ORLM?
+5. [ ] What is a RAID Consistency Check?
+
+---
+
+# HOUR 12 — 11:30 PM to 12:30 AM
+
+### NEW LEARNING — VIRTUALIZATION P2 (2 QUESTIONS)
+
+6. [ ] What is the difference between HA, FT and DRS?
+7. [ ] What are the steps to install VMware ESXi?
+
+### REVISION — STORAGE P2 (6 QUESTIONS)
+
+6. [ ] What is Patrol Read?
+7. [ ] What is SAS WWN?
+8. [ ] Explain SCSI Architecture, SCSI Command Descriptor Block (CDB) and important SCSI Commands.
+9. [ ] Explain PCIe Architecture, Lanes, Switches and PCIe Device Enumeration.
+10. [ ] What is NVMe Namespace Management?
+11. [ ] Explain NAND Cells, Pages, Blocks and Dies. What are SLC, MLC, TLC and QLC?
+
+---
+
+# HOUR 13 — 12:30 AM to 1:30 AM
+
+### NEW LEARNING — LINUX P3 + STORAGE P3 (3 QUESTIONS)
+
+**Linux**
+
+1. [ ] What is the difference between a Soft Link and a Hard Link?
+2. [ ] How do you transfer files between Linux and Windows?
+
+**Storage**
+
+1. [ ] Explain detailed SATA Architecture, ATA fundamentals, Protocol Layers and FIS types.
+
+### REVISION — STORAGE P2 (6 QUESTIONS)
+
+12. [ ] What is FTL (Flash Translation Layer)?
+13. [ ] What is Wear Leveling?
+14. [ ] What is Garbage Collection?
+15. [ ] What is Write Amplification?
+16. [ ] What is Over-Provisioning?
+17. [ ] What are TRIM and UNMAP?
+
+---
+
+# HOUR 14 — 1:30 AM to 2:30 AM
+
+### NEW LEARNING — STORAGE P3 (3 QUESTIONS)
+
+2. [ ] Explain SAS Architecture Layers and SAS Primitives.
+3. [ ] Explain Fibre Channel Layers in detail.
+4. [ ] What is NVMe over Fabrics (NVMe-oF)? What is RDMA?
+
+### REVISION — STORAGE P2 (5 QUESTIONS)
+
+18. [ ] What is ECC? Explain Correctable and Uncorrectable Errors.
+19. [ ] What is SMART? How do you check SSD Health?
+20. [ ] What is SSD Endurance? Explain P/E Cycles.
+21. [ ] What are TBW and DWPD?
+22. [ ] What are PLP and SPOR?
+
+---
+
+# HOUR 15 — 2:30 AM to 3:30 AM
+
+### NEW LEARNING — STORAGE P3 (3 QUESTIONS)
+
+5. [ ] Explain Storage Array Architecture, including controllers, enclosures, JBOD and expanders.
+6. [ ] What is the difference between Active-Active and Active-Passive Architecture?
+7. [ ] What are Deduplication and Compression?
+
+### REVISION — STORAGE P2 (5 QUESTIONS)
+
+23. [ ] Explain iSCSI Discovery and Session Establishment.
+24. [ ] Explain Fibre Channel Architecture and its important port types, WWN and WWPN.
+25. [ ] What is SAN Zoning? Explain Soft and Hard Zoning.
+26. [ ] What is LUN Masking? What is a Host Group?
+27. [ ] What is a Storage Snapshot?
+
+---
+
+# HOUR 16 — 3:30 AM to 4:30 AM
+
+### NEW LEARNING — STORAGE P3 (1 QUESTION)
+
+8. [ ] What is Remote Copy?
+
+### REVISION — STORAGE P2 (2 QUESTIONS)
+
+29. [ ] What is the difference between Thin and Thick Provisioning?
+
+### FINAL RECALL AND CATCH-UP
+
+Use the remaining time in this block to revisit whichever questions from the day were difficult to explain.
+---
 # MASTER MOCK PREPARATION — CONCEPT-WISE CHECKLIST
 
 # 1. STORAGE
