@@ -1,6 +1,6 @@
 # FINAL HOURLY STUDY AND REVISION SCHEDULE
 ## 16-Hour Schedule — All Subjects with Pytest Integration
-
+## order: 13,14,15,8,9,4,10,11,12,6,7,3,2,1,5,16
 ---
 
 # HOUR 1 — 12:30 PM to 1:30 PM
