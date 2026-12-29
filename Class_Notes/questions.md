@@ -1,3 +1,332 @@
+## DECEMBER 29, 2026 – JANUARY 1, 2027
+
+# TUESDAY — DECEMBER 29
+
+## 1. STORAGE
+
+### Revision — Previously Learned
+
+**Priority 1**
+
+1. Q1 — What is Storage? Explain Primary Storage, Secondary Storage, Local Storage and Remote Storage.
+2. Q2 — What is RAID? Why do we use RAID?
+3. Q3 — Explain RAID 0, RAID 1, RAID 5 and RAID 6. What are their main characteristics?
+4. Q4 — How do you calculate RAID usable capacity?
+5. Q5 — Explain Striping, Mirroring, Parity and XOR parity.
+
+### New Learning
+
+**Priority 1**
+
+6. Q20 — What is the difference between DAS, SAN and NAS?
+7. Q21 — What is the difference between Block-Level and File-Level Storage?
+8. Q22 — What is the difference between SATA and SAS?
+
+## 2. SERVERS
+
+**Priority 1**
+
+1. Q1 — What is a Server? How is it different from a Desktop Computer? Explain Rack, Tower and Blade Servers.
+2. Q2 — Explain the Architecture and Major Physical Components of an Enterprise Server.
+
+## 3. NETWORKING
+
+### Fundamentals
+
+1. What is a Network?
+2. What is an IP Address?
+3. What is a MAC Address?
+4. What is the difference between an IP Address and a MAC Address?
+
+
+## 4. LINUX
+
+**Priority 1**
+
+1. Q1 — What is Linux? Explain Linux as an Operating System and its role in a Server Environment.
+2. Q2 — Explain common Linux File and Directory Operations.
+
+## 5. PYTEST
+
+### Pytest Fundamentals
+
+1. Q1 — What is pytest? Why would you use it for storage-device validation?
+2. Q2 — How does pytest identify test files and test functions?
+
+
+---
+
+# WEDNESDAY — DECEMBER 30
+
+## 1. STORAGE
+
+### Revision — Previously Learned
+
+**Priority 1**
+
+1. Q6 — What is the difference between RAID 10 and RAID 01?
+2. Q7 — What is the difference between RAID 5 and RAID 6?
+3. Q8 — What is the difference between a RAID Controller and an HBA?
+4. Q9 — What is the difference between Hardware RAID and Software RAID?
+5. Q10 — How do you create and manage RAID? How do you identify RAID group membership?
+6. Q11 — What is a Hot Spare? Explain its types and how it works during a drive failure.
+
+**Priority 2**
+
+7. Q1 — Explain RAID 3 and RAID 4.
+8. Q2 — Explain RAID 50 and RAID 60.
+9. Q3 — What is RAID Initialization? Explain Rebuild and Copyback.
+10. Q4 — What are ORCE and ORLM?
+11. Q5 — What is a RAID Consistency Check?
+
+### New Learning
+
+**Priority 1**
+
+12. Q23 — What is the difference between Fibre Channel and iSCSI?
+13. Q24 — What is a LUN? How is it mapped to a host?
+14. Q25 — What is Multipathing? Explain its importance in enterprise storage.
+
+**Priority 2**
+
+15. Q7 — What are SAS Expanders? Explain Edge and Fan-out Expanders.
+16. Q8 — What are SAS PHYs and Ports? Explain Narrow and Wide Ports.
+17. Q9 — What is SAS WWN?
+
+**Priority 3**
+
+18. Q1 — Explain detailed SATA Architecture, ATA fundamentals, Protocol Layers and FIS types.
+19. Q2 — Explain SAS Architecture Layers and SAS Primitives.
+20. Q3 — Explain Fibre Channel Layers in detail.
+
+## 2. SERVERS
+
+**Priority 1**
+
+1. Q5 — What is BIOS? What is the difference between BIOS and UEFI?
+2. Q6 — What is POST? Explain its role during server startup.
+3. Q7 — What is a BMC? Explain its responsibilities and how it differs from BIOS/UEFI.
+
+## 3. LINUX
+
+**Priority 1**
+
+1. Q3 — Explain the Linux Filesystem Hierarchy and important directories.
+2. Q4 — What are Linux File Permissions? Explain Read, Write, Execute, chmod and chown.
+3. Q5 — What is Process Management in Linux?
+4. Q6 — Explain the Linux Booting Process.
+
+**Priority 2**
+
+5. Q3 — What is the difference between Static and Dynamic IP Configuration? How do you configure a Static IP using nmcli?
+   - Include DHCP, static IP and dynamic IP.
+6. Q7 — What are Linux Run Levels and Systemd Targets?
+7. Q8 — Which Linux Logs are important for Troubleshooting?
+8. Q11 — What are the steps to install a Linux Operating System?
+   - Include bootable USB installation using Rufus.
+
+## 4. PYTEST
+
+### Pytest Fundamentals
+
+1. Q3 — What is an assertion in pytest? How do you validate expected and actual results?
+2. Q4 — What is a pytest fixture? Why do we use fixtures?
+3. Q5 — How do you create and use a pytest fixture to initialize an NVMe drive object?
+4. Q6 — What are the different fixture scopes in pytest?
+5. Q7 — How do setup and teardown work in pytest? Explain using yield in a fixture.
+6. Q8 — What is parameterization in pytest? How would you test NVMe, SAS and SATA devices using @pytest.mark.parametrize?
+
+### Additional Pytest Questions
+
+7. Q1 — What is conftest.py? Why is it useful in a larger test automation framework?
+8. Q2 — What is an autouse fixture? When would you use it?
+
+
+---
+
+# THURSDAY — DECEMBER 31
+
+## 1. STORAGE
+
+### Revision — Previously Learned
+
+**Priority 1**
+
+1. Q12 — What is the difference between HDD and SSD?
+2. Q13 — Explain SSD Architecture and the role of the SSD Controller, NAND Flash and DRAM.
+3. Q14 — What is NVMe? Why was it introduced?
+4. Q15 — Explain NVMe Architecture and Working.
+5. Q16 — Explain NVMe Submission Queues, Completion Queues and Doorbell Registers.
+
+**Priority 2**
+
+6. Q6 — What is Patrol Read?
+7. Q12 — What is NVMe Namespace Management?
+8. Q13 — Explain NAND Cells, Pages, Blocks and Dies. What are SLC, MLC, TLC and QLC?
+9. Q14 — What is FTL (Flash Translation Layer)?
+10. Q15 — What is Wear Leveling?
+11. Q16 — What is Garbage Collection?
+
+### New Learning
+
+**Priority 2**
+
+12. Q10 — Explain SCSI Architecture, SCSI Command Descriptor Block (CDB) and important SCSI Commands.
+13. Q11 — Explain PCIe Architecture, Lanes, Switches and PCIe Device Enumeration.
+14. Q25 — Explain iSCSI Discovery and Session Establishment.
+15. Q26 — Explain Fibre Channel Architecture and its important port types, WWN and WWPN.
+16. Q27 — What is SAN Zoning? Explain Soft and Hard Zoning.
+17. Q28 — What is LUN Masking? What is a Host Group?
+18. Q29 — What is a Storage Snapshot?
+19. Q30 — What is the difference between Synchronous and Asynchronous Replication?
+
+**Priority 3**
+
+20. Q4 — What is FCoE (Fibre Channel over Ethernet)?
+
+## 2. SERVERS
+
+**Priority 1**
+
+1. Q8 — What is a Backplane? Explain Drive Bays and Server Storage Connectivity.
+2. Q10 — What is Firmware? Explain the difference between Firmware, Software and Device Drivers.
+3. Q11 — What is CPLD? Explain its role in server hardware.
+
+**Priority 2**
+
+4. Q2 — What is IPMI? Explain its role in BMC-based management.
+
+## 3. LINUX
+
+**Priority 1**
+
+1. Q7 — How do you identify disks and manage partitions in Linux?
+   - Include MBR vs GPT, disk identification and partition management.
+2. Q8 — What is a Linux Filesystem? Explain Filesystem Creation, Mounting and /etc/fstab.
+
+**Priority 2**
+
+3. Q1 — How do you manage Users and Groups in Linux?
+4. Q2 — Explain Linux Networking Fundamentals, including IP Address, MAC Address, Subnet Mask and Gateway.
+   - Cover Subnet Mask and Default Gateway.
+   - Recall IP Address and MAC Address from December 29.
+5. Q5 — How do you install and manage packages using RPM, DNF, APT and dpkg?
+6. Q6 — What is Service Management in Linux? Explain systemctl.
+
+**Priority 3**
+
+7. Q1 — What is the difference between a Soft Link and a Hard Link?
+
+## 4. PYTEST
+
+### Pytest Fundamentals
+
+1. Q9 — How do you test exceptions in pytest using pytest.raises()?
+2. Q10 — How do you integrate Python classes and objects into pytest test automation?
+3. Q11 — How do you ensure test cases execute independently without sharing unwanted object or device state?
+4. Q12 — How do you capture and validate application or storage-device logs using pytest?
+
+### Additional Pytest Questions
+
+5. Q3 — What are pytest markers? Explain skip, skipif and xfail.
+6. Q4 — How can one fixture depend on another fixture?
+7. Q5 — What are commonly used pytest command-line options such as -v, -s, -k and -m?
+8. Q6 — How would you mock or replace hardware-dependent operations when testing storage validation logic without accessing a physical SSD?
+
+
+---
+
+# FRIDAY — JANUARY 1
+
+## 1. STORAGE
+
+### Revision — Previously Learned
+
+**Priority 1**
+
+1. Q17 — What is the difference between an NVMe Controller and a Namespace?
+2. Q18 — What are NVMe Admin Commands and I/O Commands? Explain their differences.
+3. Q19 — How do you identify NVMe drives, check their firmware and perform a firmware update?
+
+**Priority 2**
+
+4. Q17 — What is Write Amplification?
+5. Q18 — What is Over-Provisioning?
+6. Q19 — What are TRIM and UNMAP?
+7. Q20 — What is ECC? Explain Correctable and Uncorrectable Errors.
+8. Q21 — What is SMART? How do you check SSD Health?
+9. Q22 — What is SSD Endurance? Explain P/E Cycles.
+10. Q23 — What are TBW and DWPD?
+11. Q24 — What are PLP and SPOR?
+12. Q31 — What is the difference between Thin and Thick Provisioning?
+
+### New Learning
+
+**Priority 3**
+
+13. Q5 — What is NVMe over Fabrics (NVMe-oF)? What is RDMA?
+14. Q6 — Explain Storage Array Architecture, including controllers, enclosures, JBOD and expanders.
+15. Q7 — What is the difference between Active-Active and Active-Passive Architecture?
+16. Q8 — What is a Storage Pool? Explain Storage Pool Management.
+17. Q9 — What are Deduplication and Compression?
+18. Q10 — What is Remote Copy?
+
+## 2. SERVERS
+
+**Priority 2**
+
+1. Q3 — What is ipmitool? Explain its purpose and common operations.
+2. Q4 — What is Redfish? Explain its purpose and main HTTP Methods.
+3. Q9 — What are PCIe Generations and Lanes? Explain their importance in servers.
+
+## 3. LINUX
+
+**Priority 1**
+
+1. Q9 — How do you verify Multipathing and perform basic Storage Troubleshooting in Linux?
+
+**Priority 2**
+
+2. Q4 — What is DNS? Explain its role in Linux Networking.
+3. Q9 — What is a Linux Kernel Module? Explain insmod and modprobe.
+4. Q10 — Explain Advanced Linux File Permissions, including SUID, SGID, Sticky Bit, ACL and umask.
+
+**Priority 3**
+
+1. Q3 — How do you transfer files between Linux and Windows?
+
+## 4. NETWORKING
+
+1. DNS — Revise DNS resolution and its role in Linux networking.
+   - Reference: Linux → Priority 2 → Q4.
+2. ping — How do you use the ping command to verify network connectivity?
+
+## 5. PYTEST
+
+### Additional Pytest Questions
+
+1. Q7 — How do you debug a failed pytest test and identify its root cause?
+2. Q8 — How do you generate and use pytest reports, such as JUnit XML reports?
+3. Q9 — How would you organize test files, test classes and reusable fixtures in a larger storage validation automation framework?
+
+### Pytest Framework Explanation
+
+1. Q1 — Explain the complete directory structure of your Python Pytest automation framework.
+2. Q2 — Explain the responsibilities of devices/, tests/, utils/, conftest.py, logs/ and reports/.
+3. Q3 — Explain how fixtures initialize the test environment and provide resources to test functions.
+4. Q4 — Explain the complete Pytest execution flow, starting from test discovery through setup, test execution, assertions and teardown.
+5. Q5 — Explain how logging, failure investigation and test reports are handled.
+6. Q6 — Explain how you would maintain test independence and organize a larger storage validation automation framework.
+
+
+---
+
+# FINAL COMPLETION TARGET
+
+**Friday night — January 1, 2027**
+---
+
+
 # FINAL HOURLY STUDY AND REVISION SCHEDULE
 ## 16-Hour Schedule — All Subjects with Pytest Integration
 ## order: 13,14,15,8,9,4,10,11,12,6,7,3,2,1,5,16
